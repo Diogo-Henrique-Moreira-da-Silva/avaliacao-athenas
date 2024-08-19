@@ -1,21 +1,21 @@
-# Nome do projeto
+# Atenas Buffet
 
 Escreva um ou dois parágrafos resumindo o objetivo do seu projeto.
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
-* Nome completo do aluno 5
-* Nome completo do aluno 6
+* Rayssa Pierre da Silva Ramiro
+* Lorena Aparecida de Paula Pereira
+* Débora Campos Sigaud
+* Diogo Henrique Moreira da Silva
+* Matheus Felipe Correa da Silva
+* Sofia Vasconcelos Moreira e Silva
 
 ## Professor
 
-* Nome completo do professor 1
-* Nome completo do professor 2
-* Nome completo do professor 3
+* Aline Norberta de Brito
+* Eveline Alonso Veloso
+* Juliana Amaral Baroni de Carvalho
 
 ## Instruções de utilização
 

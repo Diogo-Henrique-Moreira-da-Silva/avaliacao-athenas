@@ -7,7 +7,7 @@
 
 **Débora Campos Sigaud, email do aluno 3**
 
-**Diogo Hnerique Moreira da Silva, dhmsilva@sga.pucminas.br**
+**Diogo Henrique Moreira da Silva, dhmsilva@sga.pucminas.br**
 
 **Matheus Felipe Correa da Silva, email do aluno 5**
 

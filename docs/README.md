@@ -3,7 +3,7 @@
 
 **Rayssa Pierre da Silva Ramiro, rayssa.pierre@sga.pucminas.br**
 
-**Lorena Aparecida de Paula Pereira, email do aluno **
+**Lorena Aparecida de Paula Pereira, email do aluno 2**
 
 **Débora Campos Sigaud, email do aluno 3**
 

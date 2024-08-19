@@ -81,7 +81,7 @@ _1.3.1.1 Automatizar Processos Administrativos
 
 ### 1.4 Justificativas
 
-_A tarefa de criar um buffet costuma ser um grande desafio e com a crescente demanda por experiências personalizadas e de alta qualidade, a eficiência operacional tornou-se um diferencial competitivo crucial. Foi com base nessas necessidades que desenvolvemos um programa específico para buffets, embora já existam soluções no mercado buscamos criar uma alternativa que atenda completamente às necessidades especificas de cada tipo de evento. 
+A tarefa de criar um buffet costuma ser um grande desafio e com a crescente demanda por experiências personalizadas e de alta qualidade, a eficiência operacional tornou-se um diferencial competitivo crucial. Foi com base nessas necessidades que desenvolvemos um programa específico para buffets, embora já existam soluções no mercado buscamos criar uma alternativa que atenda completamente às necessidades especificas de cada tipo de evento. 
 
 Este programa foi desenvolvido com foco especial em quatro pilares: 
 

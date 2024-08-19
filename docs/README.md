@@ -85,13 +85,13 @@ _A tarefa de criar um buffet costuma ser um grande desafio e com a crescente dem
 
 Este programa foi desenvolvido com foco especial em quatro pilares: 
 
-Otimização de Processo  
+- Otimização de Processo  
 
-Centralização de Informação  
+- Centralização de Informação  
 
-Acompanhamento em Tempo Real 
+- Acompanhamento em Tempo Real 
 
-Personalização e Flexibilidade 
+- Personalização e Flexibilidade 
 
 Com esses focos, buscamos não apenas criar uma ferramenta, mas oferecer uma solução que atenda de forma completa e diferenciada às necessidades dos buffets, permitindo que eles se destaquem em um mercado altamente competitivo. _
 

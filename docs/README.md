@@ -5,7 +5,7 @@
 
 **Lorena Aparecida de Paula Pereira, email do aluno 2**
 
-**Débora Campos Sigaud, email do aluno 3**
+**Débora Campos Sigaud, dcsigaud@sga.pucminas.br**
 
 **Diogo Henrique Moreira da Silva, dhmsilva@sga.pucminas.br**
 

@@ -55,7 +55,7 @@ Por isso, surgiu a necessidade de criar uma solução tecnológica que reunisse 
 
 ### 1.3 Objetivo geral
 
-_O objetivo deste trabalho é desenvolver um sistema web para automatizar e integrar os processos de gestão de um buffet, facilitando a administração de pedidos, organização de eventos, controle financeiro e comunicação com os clientes, visando aumentar a eficiência e reduzir a desorganização no gerenciamento manual._
+O objetivo deste trabalho é desenvolver um sistema web para automatizar e integrar os processos de gestão de um buffet, facilitando a administração de pedidos, organização de eventos, controle financeiro e comunicação com os clientes, visando aumentar a eficiência e reduzir a desorganização no gerenciamento manual.
 
 #### 1.3.1 Objetivos específicos
 

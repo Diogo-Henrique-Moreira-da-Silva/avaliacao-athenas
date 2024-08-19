@@ -1,27 +1,27 @@
-# TITULO DO PROJETO
+# Atenas Buffet
 
 
-**Nome completo do Aluno 1, email do aluno 1**
+**Rayssa Pierre da Silva Ramiro, rayssa.pierre@sga.pucminas.br**
 
-**Nome completo do Aluno 2, email do aluno 2**
+**Lorena Aparecida de Paula Pereira, email do aluno 2**
 
-**Nome completo do Aluno 3, email do aluno 3**
+**Débora Campos Sigaud, email do aluno 3**
 
-**Nome completo do Aluno 4, email do aluno 4**
+**Diogo Hnerique Moreira da Silva, email do aluno 4**
 
-**Nome completo do Aluno 5, email do aluno 5**
+**Matheus Felipe Correa da Silva, email do aluno 5**
 
-**Nome completo do Aluno 6, email do aluno 6**
+**Sofia Vasconcelos Moreira e Silva, email do aluno 6**
 
 ---
 
 Professores:
 
-** Prof. Nome do Prof 1 **
+** Prof. Aline Norberta de Brito **
 
-** Prof. Nome do Prof 2 **
+** Prof. Eveline Alonso Veloso **
 
-** Prof. Nome do Prof 3 **
+** Prof. Juliana Amaral Baroni de Carvalho **
 
 ---
 
@@ -49,10 +49,9 @@ A citação de pesquisas quantitativas é bem aceita aqui (corretamente referenc
 
 ### 1.2 Problema
 
-_Em seguida o aluno deve caminhar a contextualização para descrever o **problema** que o trabalho trata. 
-O **problema** pode ser algo vivido em uma empresa específica. Neste caso, o aluno deve rapidamente apresentar 
-o cenário de problema da empresa. A empresa só deve ser citada explicitamente se o aluno tiver autorização 
-para tal._
+_Este trabalho trata da criação de um site para organizar melhor a gestão de um buffet, usando como exemplo o BOOM Festas. A dona do buffet tinha dificuldades para gerenciar tudo apenas pelo WhatsApp, o que acabou causando desorganização. A ausência de um sistema estruturado complicava a administração dos pedidos, a organização dos eventos, o controle das finanças e a comunicação com os clientes. Isso resultava em trabalho duplicado, atrasos e, às vezes, perda de informações importantes.
+
+Por isso, surgiu a necessidade de criar uma solução tecnológica que reunisse todas as operações do buffet em um único sistema. O objetivo é automatizar as tarefas, melhorar a eficiência e proporcionar uma experiência mais organizada tanto para a gestão do buffet quanto para os clientes._
 
 ### 1.3 Objetivo geral
 
@@ -61,17 +60,56 @@ O objetivo deve ser bem direto, específico e definido com verbos de ação (ela
 
 #### 1.3.1 Objetivos específicos
 
-_Apresente também alguns (pelo menos 2) **objetivos específicos** dependendo de onde você vai querer 
-concentrar sua prática investigativa, ou como você irá aprofundar seu trabalho._
+_1.3.1.1 Automatizar Processos Administrativos 
+
+- Intuito de facilitar o controle de reserva e agendamentos de eventos. 
+- Automatizar a emissão de contratos, orçamentos e gastos. 
+
+1.3.1.2 Gerenciar Cardápios e Estoques 
+
+- Permitir a criação e customização de cardápios de acordo com o evento.	- Gerenciar pedidos de fornecedores e entrada de mercadorias. 
+
+1.3.1.3 Agendar e Organizar Eventos 
+
+- Oferecer um calendário integrado para gerenciar datas de eventos, reuniões com clientes e outras obrigações. 
+
+1.3.1.4 Análise de Desempenho e Relatórios 
+
+- Gerar relatórios financeiros e operacionais. 
+
+- Analisar a lucratividade por evento, cliente e tipo de serviço. _
 
 ### 1.4 Justificativas
 
-_Mostre também as **justificativas** para o 
-desenvolvimento do seu trabalho e, caso deseje, destaque alguma contribuição do trabalho._
+_A tarefa de criar um buffet costuma ser um grande desafio e com a crescente demanda por experiências personalizadas e de alta qualidade, a eficiência operacional tornou-se um diferencial competitivo crucial. Foi com base nessas necessidades que desenvolvemos um programa específico para buffets, embora já existam soluções no mercado buscamos criar uma alternativa que atenda completamente às necessidades especificas de cada tipo de evento. 
+
+Este programa foi desenvolvido com foco especial em quatro pilares: 
+
+Otimização de Processo  
+
+Centralização de Informação  
+
+Acompanhamento em Tempo Real 
+
+Personalização e Flexibilidade 
+
+Com esses focos, buscamos não apenas criar uma ferramenta, mas oferecer uma solução que atenda de forma completa e diferenciada às necessidades dos buffets, permitindo que eles se destaquem em um mercado altamente competitivo. _
 
 ## 2. Participantes do processo
 
-_Apresente aqui os perfis dos usuários-chave do sistema. Diversas são as informações que podem ser relevantes para a definição dos perfis dos usuários, tais como idade, gênero, aspectos culturais, nível de educação, entre outros. A pesquisa de mercado pode ser uma ferramenta poderosa para se identificar e caracterizar os perfis de usuários. Apresente claramente o papel a ser desempenhado por cada usuário._
+_Os participantes principais do processo de um evento incluem os clientes e os terceirizados do evento. Sendo eles: 
+
+Clientes: Pessoas que contratam a empresa para organizar o evento. 
+
+Consultores de Eventos: Responsáveis por entender as necessidades dos clientes e planejar o evento. 
+
+Equipe de Logística: Cuida da montagem, desmontagem e logística do evento. 
+
+Equipe de Catering: Responsável pela comida e bebida do evento. 
+
+Equipe de Limpeza: Garante que o local do evento esteja limpo antes, durante e após o evento. 
+
+Gerentes de Eventos: Supervisionam todo o processo e garantem que tudo ocorra conforme o planejado. _
 
 ## 3. Modelagem do processo de negócio
 

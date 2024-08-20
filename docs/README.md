@@ -43,9 +43,10 @@ _Apresente uma frase introdutória definindo o que será apresentado._
 
 ### 1.1 Contextualização
 
-_Na **contextualização**, o aluno deve dizer do que se trata o trabalho, em que área ou contexto se insere.
-A **contextualização** deve ser desenvolvida de algo mais genérico para algo mais específico. 
-A citação de pesquisas quantitativas é bem aceita aqui (corretamente referenciadas)._
+_A organização de eventos é uma atividade multifacetada que envolve planejamento, coordenação e execução de variados tipos de eventos, como por exemplo conferências, feiras, festas, casamentos e entre outros. No cenário atual, caracterizado pela crescente digitalização e pela demanda por soluções mais eficazes, a utilização de ferramentas tecnológicas avançadas tornou-se essencial para atender às necessidades dos organizadores de eventos. 
+Neste contexto, a plataforma "Athena Eventos" é uma solução inovadora que responde diretamente às necessidades emergentes do setor. A Athena Eventos se diferencia por oferecer com excelência um conjunto de recursos projetados para otimizar a gestão, a comunicação e a promoção de eventos. O foco da plataforma está em proporcionar eficiência em planejamento, organização e gestão de eventos, atendendo a uma demanda crescente por ferramentas digitais que simplifiquem a complexa tarefa de organizar eventos de diversos portes e tipos.
+A Athena Eventos não se limita a oferecer uma plataforma simples; ela se destaca ao integrar funcionalidades que facilitam a criação, o gerenciamento e execução de eventos. A plataforma é projetada para atender a uma demanda crescente por ferramentas digitais que não apenas facilitam, mas também aprimoram a complexidade da organização de eventos de diferentes portes e tipos. Com uma interface intuitiva, a Athena Eventos permite que os organizadores criem sites exclusivos para seus eventos, oferecendo uma experiência única aos participantes. Com a Athena Eventos, os organizadores podem contar com uma solução completa e inovadora para tornar a gestão de eventos mais eficiente e agradável, proporcionando a satisfação do público. 
+
 
 ### 1.2 Problema
 

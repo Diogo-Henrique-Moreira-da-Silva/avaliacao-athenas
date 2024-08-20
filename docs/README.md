@@ -43,7 +43,7 @@ _Apresente uma frase introdutória definindo o que será apresentado._
 
 ### 1.1 Contextualização
 
-_A organização de eventos é uma atividade multifacetada que envolve planejamento, coordenação e execução de variados tipos de eventos, como por exemplo conferências, feiras, festas, casamentos e entre outros. No cenário atual, caracterizado pela crescente digitalização e pela demanda por soluções mais eficazes, a utilização de ferramentas tecnológicas avançadas tornou-se essencial para atender às necessidades dos organizadores de eventos. 
+A organização de eventos é uma atividade multifacetada que envolve planejamento, coordenação e execução de variados tipos de eventos, como por exemplo conferências, feiras, festas, casamentos e entre outros. No cenário atual, caracterizado pela crescente digitalização e pela demanda por soluções mais eficazes, a utilização de ferramentas tecnológicas avançadas tornou-se essencial para atender às necessidades dos organizadores de eventos. 
 
 Neste contexto, a plataforma "Athena Eventos" é uma solução inovadora que responde diretamente às necessidades emergentes do setor. A Athena Eventos se diferencia por oferecer com excelência um conjunto de recursos projetados para otimizar a gestão, a comunicação e a promoção de eventos. O foco da plataforma está em proporcionar eficiência em planejamento, organização e gestão de eventos, atendendo a uma demanda crescente por ferramentas digitais que simplifiquem a complexa tarefa de organizar eventos de diversos portes e tipos.
 
@@ -52,7 +52,7 @@ A Athena Eventos não se limita a oferecer uma plataforma simples; ela se destac
 
 ### 1.2 Problema
 
-_Este trabalho trata da criação de um site para organizar melhor a gestão de um buffet, usando como exemplo o BOOM Festas. A dona do buffet tinha dificuldades para gerenciar tudo apenas pelo WhatsApp, o que acabou causando desorganização. A ausência de um sistema estruturado complicava a administração dos pedidos, a organização dos eventos, o controle das finanças e a comunicação com os clientes. Isso resultava em trabalho duplicado, atrasos e, às vezes, perda de informações importantes.
+Este trabalho trata da criação de um site para organizar melhor a gestão de um buffet, usando como exemplo o BOOM Festas. A dona do buffet tinha dificuldades para gerenciar tudo apenas pelo WhatsApp, o que acabou causando desorganização. A ausência de um sistema estruturado complicava a administração dos pedidos, a organização dos eventos, o controle das finanças e a comunicação com os clientes. Isso resultava em trabalho duplicado, atrasos e, às vezes, perda de informações importantes.
 
 Por isso, surgiu a necessidade de criar uma solução tecnológica que reunisse todas as operações do buffet em um único sistema. O objetivo é automatizar as tarefas, melhorar a eficiência e proporcionar uma experiência mais organizada tanto para a gestão do buffet quanto para os clientes._
 
@@ -62,7 +62,7 @@ O objetivo deste trabalho é desenvolver um sistema web para automatizar e integ
 
 #### 1.3.1 Objetivos específicos
 
-_1.3.1.1 Automatizar Processos Administrativos 
+1.3.1.1 Automatizar Processos Administrativos 
 
 - Intuito de facilitar o controle de reserva e agendamentos de eventos. 
 - Automatizar a emissão de contratos, orçamentos e gastos. 
@@ -99,7 +99,7 @@ Com esses focos, buscamos não apenas criar uma ferramenta, mas oferecer uma sol
 
 ## 2. Participantes do processo
 
-_Os participantes principais do processo de um evento incluem os clientes e os terceirizados do evento. Sendo eles: 
+Os participantes principais do processo de um evento incluem os clientes e os terceirizados do evento. Sendo eles: 
 
 Clientes: Pessoas que contratam a empresa para organizar o evento. 
 

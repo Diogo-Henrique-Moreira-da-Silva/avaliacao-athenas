@@ -9,7 +9,7 @@
 
 **Diogo Henrique Moreira da Silva, dhmsilva@sga.pucminas.br**
 
-**Matheus Felipe Correa da Silva, email do aluno 5**
+**Matheus Felipe Correa da Silva, matheusfelipecorreasilva@hotmail.com**
 
 **Sofia Vasconcelos Moreira e Silva, email do aluno 6**
 

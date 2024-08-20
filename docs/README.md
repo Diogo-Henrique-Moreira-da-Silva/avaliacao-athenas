@@ -3,7 +3,8 @@
 
 **Rayssa Pierre da Silva Ramiro, rayssa.pierre@sga.pucminas.br**
 
-**Lorena Aparecida de Paula Pereira, email do aluno 2**
+**Lorena Aparecida de Paula Pereira,
+lappereira@sga.pucminas.br**
 
 **Débora Campos Sigaud, dcsigaud@sga.pucminas.br**
 
@@ -39,15 +40,15 @@ mostrar algum resultado relevante do trabalho (até 10 linhas)._
 
 ## 1. Introdução
 
-A seguir, será apresentado o projeto do site 'Atenas Buffet', detalhando suas funcionalidades, design e recursos técnicos desenvolvidos para proporcionar uma experiência interativa e intuitiva aos usuários, refletindo a elegância e a sofisticação dos serviços oferecidos pelo buffet.
+A seguir, será apresentado o projeto do site 'Athenas Buffet', detalhando suas funcionalidades, design e recursos técnicos desenvolvidos para proporcionar uma experiência interativa e intuitiva aos usuários, refletindo a elegância e a sofisticação dos serviços oferecidos pelo buffet.
 
 ### 1.1 Contextualização
 
 A organização de eventos é uma atividade multifacetada que envolve planejamento, coordenação e execução de variados tipos de eventos, como por exemplo conferências, feiras, festas, casamentos e entre outros. No cenário atual, caracterizado pela crescente digitalização e pela demanda por soluções mais eficazes, a utilização de ferramentas tecnológicas avançadas tornou-se essencial para atender às necessidades dos organizadores de eventos. 
 
-Neste contexto, a plataforma "Athena Eventos" é uma solução inovadora que responde diretamente às necessidades emergentes do setor. A Athena Eventos se diferencia por oferecer com excelência um conjunto de recursos projetados para otimizar a gestão, a comunicação e a promoção de eventos. O foco da plataforma está em proporcionar eficiência em planejamento, organização e gestão de eventos, atendendo a uma demanda crescente por ferramentas digitais que simplifiquem a complexa tarefa de organizar eventos de diversos portes e tipos.
+Neste contexto, a plataforma "Athenas Eventos" é uma solução inovadora que responde diretamente às necessidades emergentes do setor. A Athenas Buffet se diferencia por oferecer com excelência um conjunto de recursos projetados para otimizar a gestão, a comunicação e a promoção de eventos. O foco da plataforma está em proporcionar eficiência em planejamento, organização e gestão de eventos, atendendo a uma demanda crescente por ferramentas digitais que simplifiquem a complexa tarefa de organizar eventos de diversos portes e tipos.
 
-A Athena Eventos não se limita a oferecer uma plataforma simples; ela se destaca ao integrar funcionalidades que facilitam a criação, o gerenciamento e execução de eventos. A plataforma é projetada para atender a uma demanda crescente por ferramentas digitais que não apenas facilitam, mas também aprimoram a complexidade da organização de eventos de diferentes portes e tipos. Com uma interface intuitiva, a Athena Eventos permite que os organizadores criem sites exclusivos para seus eventos, oferecendo uma experiência única aos participantes. Com a Athena Eventos, os organizadores podem contar com uma solução completa e inovadora para tornar a gestão de eventos mais eficiente e agradável, proporcionando a satisfação do público. 
+A Athenas Buffet não se limita a oferecer uma plataforma simples; ela se destaca ao integrar funcionalidades que facilitam a criação, o gerenciamento e execução de eventos. A plataforma é projetada para atender a uma demanda crescente por ferramentas digitais que não apenas facilitam, mas também aprimoram a complexidade da organização de eventos de diferentes portes e tipos. Com uma interface intuitiva, a Athenas Eventos permite que os organizadores tenha uma administração e gerenciamento dos eventos em uma unica plataforma , oferecendo uma experiência única aos participantes, com isso os organizadores podem contar com uma solução completa e inovadora para tornar a gestão de eventos mais eficiente e agradável, proporcionando a satisfação do público. 
 
 
 ### 1.2 Problema

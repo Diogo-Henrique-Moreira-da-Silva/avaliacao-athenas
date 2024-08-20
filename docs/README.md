@@ -39,7 +39,7 @@ mostrar algum resultado relevante do trabalho (até 10 linhas)._
 
 ## 1. Introdução
 
-_Apresente uma frase introdutória definindo o que será apresentado._
+A seguir, será apresentado o projeto do site 'Atenas Buffet', detalhando suas funcionalidades, design e recursos técnicos desenvolvidos para proporcionar uma experiência interativa e intuitiva aos usuários, refletindo a elegância e a sofisticação dos serviços oferecidos pelo buffet.
 
 ### 1.1 Contextualização
 

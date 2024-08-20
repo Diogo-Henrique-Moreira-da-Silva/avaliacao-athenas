@@ -100,19 +100,7 @@ Com esses focos, buscamos não apenas criar uma ferramenta, mas oferecer uma sol
 
 ## 2. Participantes do processo
 
-Os participantes principais do processo de um evento incluem os clientes e os terceirizados do evento. Sendo eles: 
-
-Clientes: Pessoas que contratam a empresa para organizar o evento. 
-
-Consultores de Eventos: Responsáveis por entender as necessidades dos clientes e planejar o evento. 
-
-Equipe de Logística: Cuida da montagem, desmontagem e logística do evento. 
-
-Equipe de Catering: Responsável pela comida e bebida do evento. 
-
-Equipe de Limpeza: Garante que o local do evento esteja limpo antes, durante e após o evento. 
-
-Gerentes de Eventos: Supervisionam todo o processo e garantem que tudo ocorra conforme o planejado. _
+Os principais participantes do processo de um evento incluem os clientes, que contratam a empresa, e os terceirizados, como consultores de eventos, responsáveis por entender as necessidades e planejar; a equipe de logística, que cuida da montagem, desmontagem e logística; a equipe de catering, que providencia comida e bebida; e os gerentes de eventos, que supervisionam todo o processo para garantir que tudo ocorra conforme o planejado.
 
 ## 3. Modelagem do processo de negócio
 

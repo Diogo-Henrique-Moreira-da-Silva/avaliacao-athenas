@@ -44,11 +44,9 @@ A seguir, será apresentado o projeto do site 'Athenas Buffet', detalhando suas 
 
 ### 1.1 Contextualização
 
-A organização de eventos é uma atividade multifacetada que envolve planejamento, coordenação e execução de variados tipos de eventos, como por exemplo conferências, feiras, festas, casamentos e entre outros. No cenário atual, caracterizado pela crescente digitalização e pela demanda por soluções mais eficazes, a utilização de ferramentas tecnológicas avançadas tornou-se essencial para atender às necessidades dos organizadores de eventos. 
+A organização de eventos é uma atividade multifacetada que envolve planejamento, coordenação e execução de vários tipos de eventos, como conferências, feiras, festas e casamentos. No cenário atual, caracterizado pela crescente digitalização e pela demanda por soluções mais eficazes, a utilização de ferramentas tecnológicas avançadas tornou-se essencial para atender às necessidades dos organizadores de eventos. Essas ferramentas ajudam a evitar problemas como a marcação de eventos diferentes no mesmo local e data.
 
-Neste contexto, a plataforma "Athenas Eventos" é uma solução inovadora que responde diretamente às necessidades emergentes do setor. A Athenas Buffet se diferencia por oferecer com excelência um conjunto de recursos projetados para otimizar a gestão, a comunicação e a promoção de eventos. O foco da plataforma está em proporcionar eficiência em planejamento, organização e gestão de eventos, atendendo a uma demanda crescente por ferramentas digitais que simplifiquem a complexa tarefa de organizar eventos de diversos portes e tipos.
-
-A Athenas Buffet não se limita a oferecer uma plataforma simples; ela se destaca ao integrar funcionalidades que facilitam a criação, o gerenciamento e execução de eventos. A plataforma é projetada para atender a uma demanda crescente por ferramentas digitais que não apenas facilitam, mas também aprimoram a complexidade da organização de eventos de diferentes portes e tipos. Com uma interface intuitiva, a Athenas Eventos permite que os organizadores tenha uma administração e gerenciamento dos eventos em uma unica plataforma , oferecendo uma experiência única aos participantes, com isso os organizadores podem contar com uma solução completa e inovadora para tornar a gestão de eventos mais eficiente e agradável, proporcionando a satisfação do público. 
+Um exemplo de como a falta de um sistema eficiente pode causar transtornos é o incidente ocorrido no Buffet Santa Bagunça em São Paulo no dia 08/08/2015. Neste caso, a falta de uma ferramenta adequada resultou na marcação de duas festas no mesmo dia e local, levando a uma série de problemas e frustrações para os envolvidos. Esse tipo de situação evidencia a importância de um sistema de gerenciamento de eventos para garantir que não haja conflitos de agendamento e para melhorar a coordenação e comunicação entre todas as partes envolvidas.
 
 
 ### 1.2 Problema
@@ -164,6 +162,7 @@ http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
 **[1.5]** - _RUSSELL, Stuart J.; NORVIG, Peter. **Inteligência artificial**. Rio de Janeiro: Elsevier, c2013. xxi, 988 p. ISBN 9788535237016._
 
+**[1.6]** - https://www.reclameaqui.com.br/santa-bagunca-buffet/2-festas-marcadas-para-o-mesmo-dia-e-horario_14438541/
 
 
 # APÊNDICES

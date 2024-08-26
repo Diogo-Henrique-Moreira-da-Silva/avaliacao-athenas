@@ -94,7 +94,7 @@ Este programa foi desenvolvido com foco especial em quatro pilares:
 
 - Personalização e Flexibilidade 
 
-Com esses focos, buscamos não apenas criar uma ferramenta, mas oferecer uma solução que atenda de forma completa e diferenciada às necessidades dos buffets, permitindo que eles se destaquem em um mercado altamente competitivo. _
+Com esses focos, buscamos não apenas criar uma ferramenta, mas oferecer uma solução que atenda de forma completa e diferenciada às necessidades dos buffets, permitindo que eles se destaquem em um mercado altamente competitivo.
 
 ## 2. Participantes do processo
 

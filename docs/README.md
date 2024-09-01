@@ -110,6 +110,18 @@ _Apresente uma descrição textual de como os sistemas atuais resolvem o problem
 
 _Apresente aqui uma descrição da sua proposta abordando seus limites e suas ligações com as estratégias e objetivos do negócio. Apresente aqui as oportunidades de melhorias._
 
+
+As estratégias incluem a Automação de Processos em áreas administrativas como reservas, agendamentos, contratos e orçamentos, o que minimiza erros e aumenta a eficiência. A Centralização de Informações é fundamental para consolidar dados de clientes, eventos, finanças e inventário em um único sistema, proporcionando uma gestão mais eficiente e uma visão unificada das operações. Além disso, um Calendário Organizado é essencial para gerenciar datas de eventos, reuniões e outras obrigações, evitando conflitos de agendamento e melhorando a coordenação.
+
+Outra estratégia é o Acompanhamento e Análise de Desempenho, que envolve a geração de relatórios financeiros e operacionais detalhados para permitir uma análise contínua do desempenho do buffet, auxiliando na tomada de decisões estratégicas. Por fim, a Flexibilidade e Personalização é crucial, permitindo que a solução seja adaptada às necessidades específicas de cada evento, o que pode diferenciar o buffet no mercado competitivo.
+
+
+
+
+
+
+
+
 ### 3.3. Modelagem dos processos
 
 [PROCESSO 1 - Nome do Processo](processo-1-nome-do-processo.md "Detalhamento do Processo 1.")

@@ -116,6 +116,7 @@ As estratégias incluem a Automação de Processos em áreas administrativas com
 
 Outra estratégia é o Acompanhamento e Análise de Desempenho, que envolve a geração de relatórios financeiros e operacionais detalhados para permitir uma análise contínua do desempenho do buffet, auxiliando na tomada de decisões estratégicas. Por fim, a Flexibilidade e Personalização é crucial, permitindo que a solução seja adaptada às necessidades específicas de cada evento, o que pode diferenciar o buffet no mercado competitivo.
 
+No entanto, é importante reconhecer alguns limites deste sistema. A complexidade na customização pode apresentar desafios, especialmente para buffets com necessidades muito específicas, exigindo desenvolvimentos adicionais que podem ter impactos negativos para os prazos e custos. Além disso, a curva de aprendizado para novos usuários, mesmo com uma interface intuitiva, pode demandar tempo e recursos para treinamento, o que pode representar um desafio inicial para a equipe.
 
 
 

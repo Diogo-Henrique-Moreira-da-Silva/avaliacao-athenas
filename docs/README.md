@@ -118,6 +118,10 @@ Outra estratégia é o Acompanhamento e Análise de Desempenho, que envolve a ge
 
 No entanto, é importante reconhecer alguns limites deste sistema. A complexidade na customização pode apresentar desafios, especialmente para buffets com necessidades muito específicas, exigindo desenvolvimentos adicionais que podem ter impactos negativos para os prazos e custos. Além disso, a curva de aprendizado para novos usuários, mesmo com uma interface intuitiva, pode demandar tempo e recursos para treinamento, o que pode representar um desafio inicial para a equipe.
 
+As melhorias propostas incluem a implementação de **Sistemas de Automação** mais avançados para processos administrativos, como reservas e orçamentos, visando reduzir ainda mais o risco de erros e aumentar a eficiência operacional. Além disso, a **Integração de Dados** pode ser aprimorada, centralizando informações de clientes, eventos e finanças em um único sistema para facilitar a gestão e proporcionar uma visão mais completa das operações.
+
+Outra melhoria é a otimização do **Calendário de Eventos**, implementando funcionalidades que evitem conflitos de agendamento e melhorem a coordenação entre as partes envolvidas. Por fim, o desenvolvimento de **Relatórios de Desempenho** mais detalhados e frequentes pode auxiliar na análise contínua das operações, permitindo ajustes estratégicos mais ágeis e eficientes, enquanto **Personalizações Adicionais** no serviço oferecido aos clientes podem diferenciar ainda mais o buffet no mercado.
+
 
 
 

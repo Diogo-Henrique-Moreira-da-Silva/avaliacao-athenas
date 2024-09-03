@@ -104,7 +104,7 @@ Os principais participantes do processo de um evento incluem os clientes, que co
 
 ### 3.1. Análise da situação atual
 
-_Apresente uma descrição textual de como os sistemas atuais resolvem o problema que se propõe a resolver.  Caso sua proposta seja inovadora e não existam processos claramente definidos, **apresente como as tarefas que o seu sistema pretende implementar são executadas atualmente**, mesmo que não se utilize tecnologia computacional._
+Atualmente, a gestão de buffets é realizada de forma fragmentada e manual, utilizando planilhas para controle de estoque e finanças, comunicação por e-mail ou telefone para organizar eventos, e agendas físicas ou digitais para gerenciamento de datas. Contratos e pagamentos são processados separadamente, muitas vezes sem integração entre as etapas, o que pode gerar inconsistências e erros. A coleta de feedback é informal e descentralizada, limitando a capacidade de análise e melhoria contínua. O sistema proposto visa unificar e automatizar esses processos, oferecendo uma solução centralizada para uma gestão mais eficiente e organizada.
 
 ### 3.2. Descrição geral da proposta de solução
 

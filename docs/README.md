@@ -42,7 +42,8 @@ mostrar algum resultado relevante do trabalho (até 10 linhas)._
 
 A seguir, será apresentado o projeto do site 'Athenas Buffet', detalhando suas funcionalidades, design e recursos técnicos desenvolvidos para proporcionar uma experiência interativa e intuitiva aos usuários, refletindo a elegância e a sofisticação dos serviços oferecidos pelo buffet.
 
-### [1.1 Contextualização]([URL_DO_LINK](https://www.reclameaqui.com.br/santa-bagunca-buffet/2-festas-marcadas-para-o-mesmo-dia-e-horario_14438541/))
+### [1.1 Contextualização](https://www.reclameaqui.com.br/santa-bagunca-buffet/2-festas-marcadas-para-o-mesmo-dia-e-horario_14438541/)
+
 
 
 A organização de eventos é uma atividade multifacetada que envolve planejamento, coordenação e execução de vários tipos de eventos, como conferências, feiras, festas e casamentos. No cenário atual, caracterizado pela crescente digitalização e pela demanda por soluções mais eficazes, a utilização de ferramentas tecnológicas avançadas tornou-se essencial para atender às necessidades dos organizadores de eventos. Essas ferramentas ajudam a evitar problemas como a marcação de eventos diferentes no mesmo local e data.

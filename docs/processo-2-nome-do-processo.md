@@ -1,9 +1,10 @@
-### 3.3.2 Processo 2 – NOME DO PROCESSO
+### 3.3.2 Processo 2 – Solicitação de Orçamento
 
 _Apresente aqui o nome e as oportunidades de melhoria para o processo 2. 
 Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN._
 
-![Exemplo de um Modelo BPMN do PROCESSO 2](images/process.png "Modelo BPMN do Processo 2.")
+![Exemplo de um Modelo BPMN do PROCESSO 2](![Solicitação de Orçamento](https://github.com/user-attachments/assets/19ee5de3-8293-4392-b0da-43aadb4eb739)
+")
 
 
 #### Detalhamento das atividades

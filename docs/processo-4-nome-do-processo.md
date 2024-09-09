@@ -63,6 +63,7 @@ Em seguida, apresente o modelo do processo 4, descrito no padrão BPMN._
 **Comandos**:
 - **Finalizar processo**: O gerente encerra o processo após responder ao feedback do cliente.
 
+---
 
 _Os tipos de dados a serem utilizados são:_
 

@@ -8,8 +8,61 @@ Em seguida, apresente o modelo do processo 4, descrito no padrão BPMN._
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 4. 
-Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+### Atividade 1: Enviar formulário feedback
+**Responsável**: Gerente do Buffet  
+**Descrição**: O gerente do buffet envia um formulário de feedback ao cliente logo após o término do evento.  
+**Objetivo**: Coletar feedback do cliente sobre a qualidade dos serviços prestados.  
+**Campos**:
+- **Destinatário**: E-mail do cliente para onde o formulário será enviado.
+- **Data de envio**: A data em que o formulário foi enviado.
+- **Hora de envio**: A hora exata em que o formulário foi disparado.
+
+**Comandos**:
+- **Enviar**: Envia o formulário para o cliente, desencadeando a próxima atividade (Receber formulário).
+
+---
+
+### Atividade 2: Receber formulário
+**Responsável**: Cliente  
+**Descrição**: O cliente recebe o formulário de feedback enviado pelo gerente do buffet.  
+**Objetivo**: Verificar se o cliente está disposto a preencher o formulário de feedback.  
+**Campos**:
+- **Data de recebimento**: Data em que o formulário foi recebido pelo cliente.
+- **Hora de recebimento**: Hora em que o formulário foi recebido.
+
+**Comandos**:
+- **Confirmar recebimento**: Verifica se o cliente recebeu o formulário e segue para a próxima decisão (Responder feedback?).
+
+---
+
+### Atividade 3: Preencher e enviar formulário
+**Responsável**: Cliente  
+**Descrição**: O cliente decide se preenche ou não o formulário de feedback. Se o cliente escolher preenchê-lo, ele será enviado ao gerente.  
+**Objetivo**: Capturar a avaliação e opiniões do cliente sobre o evento.  
+**Campos**:
+- **Nome do Cliente**: Nome do cliente que está preenchendo o formulário.
+- **Data de preenchimento**: Data em que o cliente está respondendo o formulário.
+- **Hora de preenchimento**: Hora em que o formulário foi preenchido.
+- **Avaliação**: Uma nota de 0 a 10 para o serviço prestado.
+- **Comentários**: Comentários adicionais sobre a experiência do cliente.
+
+**Comandos**:
+- **Enviar formulário**: Após preenchido, o cliente submete o formulário, enviando os dados ao gerente.
+
+---
+
+### Atividade 4: Responder
+**Responsável**: Gerente do Buffet  
+**Descrição**: O gerente recebe e responde ao feedback do cliente.  
+**Objetivo**: Agradecer o cliente pelo feedback e encerrar o processo.  
+**Campos**:
+- **Data de resposta**: Data em que o gerente responde ao cliente.
+- **Hora de resposta**: Hora em que a resposta foi enviada.
+- **Agradecimento**: Mensagem de agradecimento personalizada enviada ao cliente, geralmente expressando gratidão pelo feedback.
+
+**Comandos**:
+- **Finalizar processo**: O gerente encerra o processo após responder ao feedback do cliente.
+
 
 _Os tipos de dados a serem utilizados são:_
 

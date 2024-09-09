@@ -3,7 +3,7 @@
 _Apresente aqui o nome e as oportunidades de melhoria para o processo 2. 
 Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN._
 
-![Exemplo de um Modelo BPMN do PROCESSO 2](![Solicitação de Orçamento](https://github.com/user-attachments/assets/19ee5de3-8293-4392-b0da-43aadb4eb739)
+![Solicitação de Orçamento](https://github.com/user-attachments/assets/19ee5de3-8293-4392-b0da-43aadb4eb739)
 ")
 
 

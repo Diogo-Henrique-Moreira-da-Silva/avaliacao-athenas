@@ -1,7 +1,40 @@
 ### 3.3.4 Processo 4 – Feedback Pós-Eventos
 
-_Apresente aqui o nome e as oportunidades de melhoria para o processo 4. 
-Em seguida, apresente o modelo do processo 4, descrito no padrão BPMN._
+## Diagrama BPMN do Processo 4
+
+### Nome do Processo 4: Feedback Pós-Eventos
+
+### Descrição Geral
+O processo de feedback pós-evento é uma etapa essencial para coletar informações sobre a satisfação dos clientes após a realização de um evento. Ele é realizado pelo gerente do buffet e tem como objetivo avaliar o desempenho dos serviços prestados e identificar possíveis áreas de melhoria, com base nas respostas fornecidas pelos clientes.
+
+### Oportunidades de Melhoria
+- **Automatização Completa do Processo:** O envio do formulário de feedback, assim como o acompanhamento das respostas, pode ser automatizado por meio de um sistema de CRM. Isso garantirá que o processo ocorra sem a necessidade de ações manuais, aumentando a eficiência e reduzindo o tempo de resposta.
+- **Notificações Automáticas:** Caso o cliente não responda ao formulário em um período específico (ex.: 7 dias), o sistema pode enviar lembretes automáticos, aumentando a chance de receber feedback.
+- **Integração com Redes Sociais ou Plataformas de Avaliação:** O feedback poderia ser compartilhado em redes sociais ou plataformas de avaliação de eventos, ajudando a divulgar o trabalho da empresa e captar novos clientes.
+- **Personalização do Feedback:** Melhorar a personalização das perguntas de feedback com base no tipo de evento realizado, tornando o processo mais relevante para o cliente e gerando insights mais valiosos para o buffet.
+- **Relatórios Automáticos:** Implementar uma ferramenta de análise de dados para consolidar automaticamente as respostas em relatórios de desempenho, facilitando a visualização de métricas de satisfação ao longo do tempo.
+
+### Modelo do Processo 4 – Feedback Pós-Evento
+1. **Enviar formulário de feedback:**
+   - O processo se inicia com o gerente do buffet enviando o formulário de feedback para o cliente.
+   - Isso pode ser feito manualmente ou por meio de um sistema automatizado de envio de e-mails.
+   
+2. **Receber formulário:**
+   - O cliente recebe o formulário e pode decidir se vai respondê-lo ou não. O sistema deve registrar quando o cliente visualiza o formulário.
+   
+3. **Decisão (Responder feedback?):**
+   - Caso o cliente decida não responder, o processo é encerrado automaticamente.
+   - Se o cliente optar por responder, o processo continua.
+   
+4. **Preencher e enviar formulário:**
+   - O cliente preenche o formulário com sua avaliação e comentários sobre o evento.
+   - Os campos típicos incluem: satisfação geral, qualidade do serviço, organização do evento, entre outros.
+   
+5. **Responder:**
+   - O gerente recebe o feedback e pode optar por enviar uma resposta de agradecimento ao cliente, finalizando o processo.
+   
+6. **Encerramento do processo:**
+   - O processo é encerrado com a resposta ao cliente ou quando o cliente não responde ao formulário.
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/feedback_pos_evento.png )
 

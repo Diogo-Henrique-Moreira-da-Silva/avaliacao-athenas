@@ -37,31 +37,54 @@ _* **Link** - campo que armazena uma URL_
 
 _* **Tabela** - campo formado por uma matriz de valores_
 
-**Nome da atividade 1**
+**Enviar formulário feedback**
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| **Campo**       | **Tipo**       | **Restrições**                        | **Valor default** |
+| --------------- | -------------- | ------------------------------------- | ----------------- |
+| Destinatário    | Caixa de Texto | Formato de e-mail                     | -                 |
+| Data de envio   | Data           | Deve ser maior ou igual à data do evento | -              |
+| Hora de envio   | Hora           | -                                     | -                 |
 
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
+| **Comandos**    | **Destino**                 | **Tipo** |
+| --------------- | --------------------------- | -------- |
+| Enviar          | Atividade "Receber formulário" | default  |
 
 
-**Nome da atividade 2**
+**Receber formulário**
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| **Campo**       | **Tipo**       | **Restrições**                        | **Valor default** |
+| --------------- | -------------- | ------------------------------------- | ----------------- |
+| Data de recebimento | Data           | Deve ser maior ou igual à data de envio | -                 |
+| Hora de recebimento | Hora           | -                                     | -                 |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| **Comandos**    | **Destino**                    | **Tipo** |
+| --------------- | ------------------------------ | -------- |
+| Confirmar recebimento | Atividade "Preencher e enviar formulário" | default  |
+
+
+**Preencher e enviar formulário**
+
+| **Campo**       | **Tipo**       | **Restrições**                        | **Valor default** |
+| --------------- | -------------- | ------------------------------------- | ----------------- |
+| Nome do Cliente | Caixa de Texto | Obrigatório                           | -                 |
+| Data de preenchimento | Data       | -                                     | -                 |
+| Hora de preenchimento | Hora       | -                                     | -                 |
+| Avaliação      | Número         | De 0 a 10                             | -                 |
+| Comentários    | Área de Texto  | Máximo 500 caracteres                 | -                 |
+
+| **Comandos**    | **Destino**                    | **Tipo** |
+| --------------- | ------------------------------ | -------- |
+| Enviar formulário | Atividade "Responder"         | default  |
+
+**Responder**
+
+| **Campo**       | **Tipo**       | **Restrições**                        | **Valor default** |
+| --------------- | -------------- | ------------------------------------- | ----------------- |
+| Data de resposta | Data           | -                                     | -                 |
+| Hora de resposta | Hora           | -                                     | -                 |
+| Agradecimento   | Área de Texto  | Máximo 200 caracteres                 | "Obrigado por seu feedback" |
+
+| **Comandos**    | **Destino**                    | **Tipo** |
+| --------------- | ------------------------------ | -------- |
+| Finalizar processo | Fim do processo              | default  |
+

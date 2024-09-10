@@ -3,7 +3,8 @@
 _Apresente aqui o nome e as oportunidades de melhoria para o processo 3. 
 Em seguida, apresente o modelo do processo 3, descrito no padrão BPMN._
 
-[Garçom](https://github.com/user-attachments/assets/eebea272-8d08-4a04-a280-d3f454c07302)
+
+![Garçom](https://github.com/user-attachments/assets/61a3379e-dc41-4ed5-ba05-2abd43722bf7)
 
 
 

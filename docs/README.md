@@ -66,21 +66,18 @@ O objetivo deste trabalho é desenvolver um sistema web para automatizar e integ
 1.3.1.1 Automatizar Processos Administrativos 
 
 - Intuito de facilitar o controle de reserva e agendamentos de eventos. 
-- Automatizar a emissão de contratos, orçamentos e gastos. 
 
-1.3.1.2 Gerenciar Cardápios e Estoques 
+1.3.1.2 Gerenciar Cardápios
 
-- Permitir a criação e customização de cardápios de acordo com o evento.	- Gerenciar pedidos de fornecedores e entrada de mercadorias. 
+- Permitir a criação e customização de cardápios de acordo com o evento.
 
-1.3.1.3 Agendar e Organizar Eventos 
+1.3.1.3 Agendar Eventos 
 
 - Oferecer um calendário integrado para gerenciar datas de eventos, reuniões com clientes e outras obrigações. 
 
-1.3.1.4 Análise de Desempenho e Relatórios 
+1.3.1.4 Gerenciar Estoque
 
-- Gerar relatórios financeiros e operacionais. 
-
-- Analisar a lucratividade por evento, cliente e tipo de serviço. _
+- Gerenciar pedidos de fornecedores e entrada de mercadorias. 
 
 ### 1.4 Justificativas
 

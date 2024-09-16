@@ -30,6 +30,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 #### Detalhamento das atividades
 
 ## Descrição das Propriedades das Atividades do Processo 1
+# Processo de Seleção do Menu
 
 ### Atividade: Preencher formulário para o menu
 - **Responsável**: Cliente

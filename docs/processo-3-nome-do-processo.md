@@ -1,5 +1,6 @@
 ### 3.3.3 Processo 3 – Seleção de Garçons
-
+### Descrição Geral
+O processo de Seleção de Garçons é uma fase crítica para assegurar que a equipe de atendimento do evento esteja qualificada e preparada para atender as expectativas do cliente. Conduzido pelo gerente do buffet, esse processo inclui a análise de perfis e a escolha de profissionais adequados para o tipo de evento. O objetivo é garantir que os garçons selecionados possuam as habilidades e a experiência necessárias para proporcionar um atendimento eficiente e de alta qualidade.
 ## Oportunidades de Melhoria:
 
 1. **Automatização de tarefas**:

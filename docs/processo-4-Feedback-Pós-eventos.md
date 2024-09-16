@@ -3,7 +3,7 @@
 ### Descrição Geral
 O processo de feedback pós-evento é uma etapa essencial para coletar informações sobre a satisfação dos clientes após a realização de um evento. Ele é realizado pelo gerente do buffet e tem como objetivo avaliar o desempenho dos serviços prestados e identificar possíveis áreas de melhoria, com base nas respostas fornecidas pelos clientes.
 
-### Oportunidades de Melhoria
+## Oportunidades de Melhoria
 
 1. **Automatização Completa do Processo**:
    - **Problema atual**: O envio de formulários de feedback e o acompanhamento das respostas são manuais, o que pode aumentar o tempo de resposta e a carga de trabalho.

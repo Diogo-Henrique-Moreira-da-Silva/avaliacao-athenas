@@ -25,7 +25,7 @@
 
 #### Detalhamento das atividades
 
-## Descrição das Propriedades das Atividades do Processo 1
+## Descrição das Propriedades das Atividades do Processo 2
 
 
 1. **Entrar no site**  

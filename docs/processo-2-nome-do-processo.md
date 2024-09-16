@@ -29,94 +29,114 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 ## Descrição das Propriedades das Atividades do Processo 2
 
 
-1. **Entrar no site**  
-   - **Descrição**: O cliente acessa o site do buffet para iniciar o processo de solicitação de orçamento.  
-   - **Propriedades**:
-     - Campo: *Link para o site*  
-     - Tipo de dado: *Link*
-     - Ação: Início do processo
-     - Valor default: URL do site
+# Processo de Solicitação de Orçamento
 
-2. **Possui cadastro?**  
-   - **Descrição**: O sistema verifica se o cliente já possui um cadastro na plataforma.  
-   - **Propriedades**:
-     - Campo: *Checkbox de cadastro*
-     - Tipo de dado: *Seleção única*
-     - Restrições: "Sim" ou "Não"
+### Atividade: Entrar no site
+- **Responsável**: Cliente
+- **Descrição**: O cliente acessa o site do buffet para iniciar o processo de solicitação de orçamento.
+- **Entrada**: Nenhuma (cliente entra no site diretamente).
+- **Saída**: Acesso ao sistema de solicitação de orçamento.
+- **Tipo de Campo**: 
+  - Link para o site: Link
 
-3. **Realizar login**  
-   - **Descrição**: Caso o cliente já tenha um cadastro, ele deve realizar o login para continuar.  
-   - **Propriedades**:
-     - Campo: *Caixa de texto para e-mail*  
-     - Tipo de dado: *Caixa de texto*
-     - Restrições: Formato de e-mail
-     - Campo: *Caixa de texto para senha*  
-     - Tipo de dado: *Caixa de texto*
-     - Restrições: Mínimo de 8 caracteres
+---
 
-4. **Realizar cadastro**  
-   - **Descrição**: Se o cliente não possui cadastro, ele deve criar uma conta no sistema.  
-   - **Propriedades**:
-     - Campo: *Nome completo*  
-     - Tipo de dado: *Caixa de texto*
-     - Restrições: Mínimo de 3 caracteres
-     - Campo: *E-mail*  
-     - Tipo de dado: *Caixa de texto*
-     - Restrições: Formato de e-mail
-     - Campo: *Telefone*  
-     - Tipo de dado: *Número*
-     - Restrições: Apenas números
-     - Campo: *Senha*  
-     - Tipo de dado: *Caixa de texto*
-     - Restrições: Mínimo de 8 caracteres
+### Atividade: Verificar cadastro
+- **Responsável**: Sistema
+- **Descrição**: O sistema verifica automaticamente se o cliente já possui cadastro na plataforma.
+- **Entrada**: Informações de cadastro do cliente.
+- **Saída**: Validação do cadastro (sim ou não).
+- **Tipo de Campo**: 
+  - Checkbox de cadastro: Seleção única ("Sim" ou "Não")
 
-5. **Escolher um buffet**  
-   - **Descrição**: O cliente escolhe um dos buffets disponíveis para solicitar o orçamento.  
-   - **Propriedades**:
-     - Campo: *Seleção de buffet*  
-     - Tipo de dado: *Seleção única*
-     - Opções: Lista de buffets disponíveis
+---
 
-6. **Responder formulário de orçamento**  
-   - **Descrição**: O cliente preenche um formulário com informações sobre o evento e solicita um orçamento.  
-   - **Propriedades**:
-     - Campo: *Data do evento*  
-     - Tipo de dado: *Data*
-     - Restrições: Formato dd-mm-aaaa
-     - Campo: *Número de pessoas*  
-     - Tipo de dado: *Número*
-     - Restrições: Apenas números
-     - Campo: *Orçamento*  
-     - Tipo de dado: *Caixa de texto*
-     - Restrições: Mínimo de 20 caracteres
+### Atividade: Realizar login
+- **Responsável**: Cliente
+- **Descrição**: Se o cliente já possui cadastro, ele realiza o login no sistema para continuar o processo.
+- **Entrada**: E-mail e senha do cliente.
+- **Saída**: Cliente autenticado e acesso ao sistema.
+- **Tipo de Campo**: 
+  - E-mail: Caixa de texto (formato e-mail)
+  - Senha: Caixa de texto (mínimo 8 caracteres)
 
-7. **Entrar em contato com o cliente**  
-   - **Descrição**: Após o envio do formulário, o gerente do buffet entra em contato com o cliente para discutir o orçamento.  
-   - **Propriedades**:
-     - Campo: *Método de contato*  
-     - Tipo de dado: *Seleção única*
-     - Opções: E-mail, Telefone
+---
 
-8. **Aceitar orçamento?**  
-   - **Descrição**: O cliente decide se aceita ou recusa o orçamento oferecido pelo buffet.  
-   - **Propriedades**:
-     - Campo: *Decisão sobre orçamento*  
-     - Tipo de dado: *Seleção única*
-     - Opções: Sim, Não
+### Atividade: Realizar cadastro
+- **Responsável**: Cliente
+- **Descrição**: Caso o cliente não tenha cadastro, ele cria uma nova conta no sistema.
+- **Entrada**: Dados do cliente (nome, e-mail, telefone, senha).
+- **Saída**: Conta criada no sistema.
+- **Tipo de Campo**:
+  - Nome completo: Caixa de texto (mínimo 3 caracteres)
+  - E-mail: Caixa de texto (formato e-mail)
+  - Telefone: Número
+  - Senha: Caixa de texto (mínimo 8 caracteres)
 
-9. **Negar orçamento**  
-   - **Descrição**: Caso o cliente recuse o orçamento, o processo é encerrado.  
-   - **Propriedades**:
-     - Campo: *Mensagem de encerramento*  
-     - Tipo de dado: *Caixa de texto*
-     - Valor default: Orçamento recusado
+---
 
-10. **Enviar aceitação**  
-    - **Descrição**: Se o cliente aceitar o orçamento, uma mensagem de confirmação é enviada.  
-    - **Propriedades**:
-      - Campo: *Mensagem de confirmação*  
-      - Tipo de dado: *Caixa de texto*
-      - Valor default: Orçamento aceito
+### Atividade: Escolher um buffet
+- **Responsável**: Cliente
+- **Descrição**: O cliente escolhe um dos buffets disponíveis para solicitar o orçamento.
+- **Entrada**: Lista de buffets disponíveis.
+- **Saída**: Buffet selecionado para solicitação.
+- **Tipo de Campo**: 
+  - Seleção de buffet: Seleção única
+
+---
+
+### Atividade: Preencher formulário de orçamento
+- **Responsável**: Cliente
+- **Descrição**: O cliente preenche o formulário com as informações necessárias para a solicitação de orçamento.
+- **Entrada**: Dados do evento (data, número de convidados, orçamento disponível).
+- **Saída**: Formulário preenchido e enviado ao gerente do buffet.
+- **Tipo de Campo**:
+  - Data do evento: Campo de data (formato dd-mm-aaaa)
+  - Número de pessoas: Número
+  - Orçamento: Caixa de texto (mínimo 20 caracteres)
+
+---
+
+### Atividade: Entrar em contato com o cliente
+- **Responsável**: Gerente do Buffet
+- **Descrição**: Após o envio do formulário, o gerente entra em contato com o cliente para discutir detalhes do orçamento.
+- **Entrada**: Formulário preenchido pelo cliente.
+- **Saída**: Comunicação estabelecida com o cliente.
+- **Tipo de Campo**:
+  - Método de contato: Seleção única (E-mail, Telefone)
+
+---
+
+### Atividade: Aceitar orçamento?
+- **Responsável**: Cliente
+- **Descrição**: O cliente decide se aceita ou recusa o orçamento fornecido pelo buffet.
+- **Entrada**: Orçamento enviado pelo gerente.
+- **Saída**: Decisão do cliente sobre o orçamento (aceitar ou recusar).
+- **Tipo de Campo**:
+  - Decisão sobre orçamento: Seleção única (Sim, Não)
+
+---
+
+### Atividade: Negar orçamento
+- **Responsável**: Cliente
+- **Descrição**: Caso o cliente recuse o orçamento, o processo de solicitação é encerrado.
+- **Entrada**: Decisão do cliente.
+- **Saída**: Orçamento recusado e encerramento do processo.
+- **Tipo de Campo**:
+  - Mensagem de encerramento: Caixa de texto (Orçamento recusado)
+
+---
+
+### Atividade: Enviar aceitação
+- **Responsável**: Sistema
+- **Descrição**: Se o cliente aceitar o orçamento, uma mensagem de confirmação é enviada automaticamente.
+- **Entrada**: Decisão do cliente.
+- **Saída**: Mensagem de confirmação enviada ao cliente.
+- **Tipo de Campo**:
+  - Mensagem de confirmação: Caixa de texto (Orçamento aceito)
+
+---
+
 
 
 _Os tipos de dados a serem utilizados são:_

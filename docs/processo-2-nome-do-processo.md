@@ -1,13 +1,22 @@
 ### 3.3.2 Processo 2 – Solicitação de Orçamento
 
 ## Oportunidades de Melhoria:
-1. **Automatização do Contato com o Cliente**: Automatizar o envio de e-mails ou mensagens de confirmação para os clientes ao final do processo, evitando a necessidade de contato manual por parte do gerente.
-   
-2. **Simplificação do Cadastro**: Implementar a possibilidade de cadastro rápido utilizando integração com redes sociais ou login via e-mail único, agilizando o processo de acesso ao sistema.
-   
-3. **Preenchimento Automático do Formulário**: Inserir uma funcionalidade para preencher automaticamente o formulário de orçamento com dados de eventos anteriores do cliente, caso ele já tenha solicitado orçamentos antes, otimizando o tempo de preenchimento.
+1. **Automatização do Contato com o Cliente:**
+ - **Problema atual:** O contato final com o cliente é feito manualmente, o que pode gerar atrasos e aumentar a carga de trabalho do gerente. 
 
-4. **Feedback Automático**: Após o envio do orçamento, incluir um sistema de feedback automatizado para que o cliente avalie sua experiência durante o processo de solicitação.
+- **Solução:** Automatizar o envio de e-mails ou mensagens de confirmação para os clientes ao término do processo, evitando a necessidade de contato manual.
+
+2. **Simplificação do Cadastro:**
+- **Problema atual:** O processo de cadastro de novos clientes é demorado e pode desencorajar potenciais usuários do sistema. 
+- **Solução:** Implementar uma opção de cadastro rápido através de integração com redes sociais ou login via e-mail único, facilitando o acesso ao sistema e agilizando o processo.
+
+3. **Preenchimento Automático do Formulário:**
+- **Problema atual:** O cliente precisa preencher manualmente todas as informações a cada solicitação de orçamento, mesmo que já tenha realizado pedidos anteriormente. 
+- **Solução:** Introduzir uma funcionalidade de preenchimento automático do formulário de orçamento utilizando dados de eventos anteriores, otimizando o tempo de preenchimento e simplificando o processo.
+
+4. **Feedback Automático:** 
+- **Problema atual:** Não há um sistema padronizado para que o cliente forneça feedback sobre sua experiência após a solicitação do orçamento. 
+- **Solução:** Incluir uma funcionalidade de feedback automatizado logo após o envio do orçamento, permitindo ao cliente avaliar sua experiência e melhorando o acompanhamento da satisfação do cliente.
 
 ---
 

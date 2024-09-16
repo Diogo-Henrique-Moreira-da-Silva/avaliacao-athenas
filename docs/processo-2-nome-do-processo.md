@@ -25,6 +25,8 @@
 
 #### Detalhamento das atividades
 
+## Descrição das Propriedades das Atividades do Processo 1
+
 
 1. **Entrar no site**  
    - **Descrição**: O cliente acessa o site do buffet para iniciar o processo de solicitação de orçamento.  

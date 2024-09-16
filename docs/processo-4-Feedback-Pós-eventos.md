@@ -28,7 +28,7 @@ O processo de feedback pós-evento é uma etapa essencial para coletar informaç
 ---
 ## Diagrama BPMN do Processo 4
 
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/feedback_pos_evento.png )
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/feedback_pos_eventos.png )
 
 
 

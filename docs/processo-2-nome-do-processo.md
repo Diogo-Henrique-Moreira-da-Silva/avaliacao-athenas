@@ -1,6 +1,6 @@
 ### 3.3.2 Processo 2 – Solicitação de Orçamento
 
-#### Oportunidades de Melhoria:
+## Oportunidades de Melhoria:
 1. **Automatização do Contato com o Cliente**: Automatizar o envio de e-mails ou mensagens de confirmação para os clientes ao final do processo, evitando a necessidade de contato manual por parte do gerente.
    
 2. **Simplificação do Cadastro**: Implementar a possibilidade de cadastro rápido utilizando integração com redes sociais ou login via e-mail único, agilizando o processo de acesso ao sistema.

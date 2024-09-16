@@ -1,42 +1,40 @@
 ### 3.3.4 Processo 4 – Feedback Pós-Eventos
 
-## Diagrama BPMN do Processo 4
-
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/feedback_pos_evento.png )
-
-### Nome do Processo 4: Feedback Pós-Eventos
-
 ### Descrição Geral
 O processo de feedback pós-evento é uma etapa essencial para coletar informações sobre a satisfação dos clientes após a realização de um evento. Ele é realizado pelo gerente do buffet e tem como objetivo avaliar o desempenho dos serviços prestados e identificar possíveis áreas de melhoria, com base nas respostas fornecidas pelos clientes.
 
 ### Oportunidades de Melhoria
-- **Automatização Completa do Processo:** O envio do formulário de feedback, assim como o acompanhamento das respostas, pode ser automatizado por meio de um sistema de CRM. Isso garantirá que o processo ocorra sem a necessidade de ações manuais, aumentando a eficiência e reduzindo o tempo de resposta.
-- **Notificações Automáticas:** Caso o cliente não responda ao formulário em um período específico (ex.: 7 dias), o sistema pode enviar lembretes automáticos, aumentando a chance de receber feedback.
-- **Integração com Redes Sociais ou Plataformas de Avaliação:** O feedback poderia ser compartilhado em redes sociais ou plataformas de avaliação de eventos, ajudando a divulgar o trabalho da empresa e captar novos clientes.
-- **Personalização do Feedback:** Melhorar a personalização das perguntas de feedback com base no tipo de evento realizado, tornando o processo mais relevante para o cliente e gerando insights mais valiosos para o buffet.
-- **Relatórios Automáticos:** Implementar uma ferramenta de análise de dados para consolidar automaticamente as respostas em relatórios de desempenho, facilitando a visualização de métricas de satisfação ao longo do tempo.
 
-### Modelo do Processo 4 – Feedback Pós-Evento
-1. **Enviar formulário de feedback:**
-   - O processo se inicia com o gerente do buffet enviando o formulário de feedback para o cliente.
-   - Isso pode ser feito manualmente ou por meio de um sistema automatizado de envio de e-mails.
-   
-2. **Receber formulário:**
-   - O cliente recebe o formulário e pode decidir se vai respondê-lo ou não. O sistema deve registrar quando o cliente visualiza o formulário.
-   
-3. **Decisão (Responder feedback?):**
-   - Caso o cliente decida não responder, o processo é encerrado automaticamente.
-   - Se o cliente optar por responder, o processo continua.
-   
-4. **Preencher e enviar formulário:**
-   - O cliente preenche o formulário com sua avaliação e comentários sobre o evento.
-   - Os campos típicos incluem: satisfação geral, qualidade do serviço, organização do evento, entre outros.
-   
-5. **Responder:**
-   - O gerente recebe o feedback e pode optar por enviar uma resposta de agradecimento ao cliente, finalizando o processo.
-   
-6. **Encerramento do processo:**
-   - O processo é encerrado com a resposta ao cliente ou quando o cliente não responde ao formulário.
+1. **Automatização Completa do Processo**:
+   - **Problema atual**: O envio de formulários de feedback e o acompanhamento das respostas são manuais, o que pode aumentar o tempo de resposta e a carga de trabalho.
+   - **Solução**: Automatizar o envio do formulário de feedback e o acompanhamento das respostas por meio de um sistema de CRM, garantindo maior eficiência e rapidez no processo.
+
+2. **Notificações Automáticas**:
+   - **Problema atual**: Caso o cliente não responda ao formulário, o acompanhamento manual pode ser demorado ou esquecido.
+   - **Solução**: Implementar lembretes automáticos caso o cliente não responda ao formulário dentro de um período específico (ex.: 7 dias), aumentando a taxa de respostas.
+
+3. **Integração com Redes Sociais ou Plataformas de Avaliação**:
+   - **Problema atual**: O feedback recebido não é compartilhado externamente, perdendo oportunidades de marketing.
+   - **Solução**: Permitir que o cliente compartilhe seu feedback em redes sociais ou plataformas de avaliação, promovendo a empresa e atraindo novos clientes.
+
+4. **Personalização do Feedback**:
+   - **Problema atual**: O formulário de feedback é genérico, o que pode diminuir a relevância das respostas.
+   - **Solução**: Personalizar as perguntas de feedback de acordo com o tipo de evento, aumentando a relevância das respostas e gerando insights mais precisos para o buffet.
+
+5. **Relatórios Automáticos**:
+   - **Problema atual**: A análise dos feedbacks é manual e demorada, dificultando a visualização de tendências.
+   - **Solução**: Implementar uma ferramenta de análise que consolide automaticamente as respostas em relatórios, facilitando a visualização de métricas de satisfação ao longo do tempo.
+
+---
+## Diagrama BPMN do Processo 4
+
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/feedback_pos_evento.png )
+
+
+
+
+
+
 
 
 

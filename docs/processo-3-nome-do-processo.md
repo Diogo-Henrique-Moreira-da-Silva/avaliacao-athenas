@@ -46,6 +46,8 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 
 #### Detalhamento das atividades
 
+# Processo de Seleção de Garçons
+
 ### Atividade: Preencher formulário de procura
 - **Responsável**: Gerente do Buffet
 - **Descrição**: Criar um documento formal com os requisitos e expectativas para a vaga de garçom, que servirá como base para as próximas etapas do processo de seleção.
@@ -57,12 +59,16 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
   - Experiência exigida: Caixa de seleção
   - Disponibilidade: Caixa de seleção múltipla
 
+---
+
 ### Atividade: Publicar vaga
 - **Responsável**: Gerente do Buffet
 - **Descrição**: Divulgar a vaga de garçom utilizando as informações do formulário de procura para atrair candidatos.
 - **Entrada**: Formulário de procura preenchido.
 - **Saída**: Vaga publicada em portais de emprego, redes sociais, etc.
 - **Tipo de Campo**: N/A
+
+---
 
 ### Atividade: Enviar candidatura
 - **Responsável**: Garçom (Candidato)
@@ -71,12 +77,16 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 - **Saída**: Candidatura enviada para o gerente.
 - **Tipo de Campo**: Arquivo (currículo e carta de apresentação)
 
+---
+
 ### Atividade: O candidato é apto para a vaga?
 - **Responsável**: Gerente do Buffet
 - **Descrição**: Avaliar se o perfil do candidato corresponde aos requisitos definidos no formulário de procura, verificando se ele é adequado para a vaga.
 - **Entrada**: Candidatura enviada.
 - **Saída**: Decisão (sim ou não).
 - **Tipo de Campo**: Seleção binária (sim/não)
+
+---
 
 ### Atividade: Negar candidatura
 - **Responsável**: Gerente do Buffet
@@ -85,12 +95,15 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 - **Saída**: Comunicação de negativa ao candidato.
 - **Tipo de Campo**: Caixa de texto (mensagem personalizada)
 
+---
+
 ### Atividade: Aceitar candidatura
 - **Responsável**: Gerente do Buffet
 - **Descrição**: Se o candidato for considerado apto, oferecer a vaga e iniciar o processo de contratação.
 - **Entrada**: Decisão positiva da avaliação.
 - **Saída**: Oferta de emprego ao candidato.
 - **Tipo de Campo**: Caixa de seleção (aceitar/rejeitar oferta)
+
 
 
 _Os tipos de dados a serem utilizados são:_

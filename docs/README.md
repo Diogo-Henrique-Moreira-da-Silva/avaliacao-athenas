@@ -107,29 +107,32 @@ Atualmente, a gestão de buffets é realizada de forma fragmentada e manual, uti
 
 ### 3.2. Descrição geral da proposta de solução
 
-A proposta para o desenvolvimento do site "Athenas Buffet" tem como objetivo criar uma solução web abrangente que integre e otimize a gestão dos diversos aspectos envolvidos na operação de um buffet. A plataforma será desenhada para oferecer uma abordagem integrada, facilitando a administração e organização dos eventos com foco na automação, centralização de informações e análise de dados. Entre as estratégias principais estão a Automação de Processos para áreas como reservas, agendamentos, contratos e orçamentos, e a Centralização de Informações, que consolidará dados de clientes, eventos, finanças e inventário em um único sistema. Além disso, será implementado um Calendário Organizado para gerenciar datas de eventos, reuniões e outras obrigações, evitando conflitos de agendamento.
+Entendi, o buffet é quem escolhe os garçons. Vou ajustar o texto com base nisso:
 
-Outro aspecto importante da proposta é o Acompanhamento e Análise de Desempenho. A plataforma permitirá a geração de relatórios financeiros e operacionais detalhados, o que facilitará a análise contínua do desempenho do buffet e auxiliará na tomada de decisões estratégicas. A Flexibilidade e Personalização também são componentes essenciais, permitindo que a solução seja adaptada às necessidades específicas de cada evento, o que pode diferenciar o buffet em um mercado competitivo. Essa abordagem integrada busca não apenas otimizar as operações internas, mas também melhorar a experiência dos clientes.
+---
 
-No entanto, é fundamental reconhecer alguns limites do sistema proposto. A complexidade na customização pode se tornar um desafio, especialmente para buffets com necessidades muito específicas. Isso pode exigir desenvolvimentos adicionais, impactando negativamente prazos e custos. Além disso, a curva de aprendizado para novos usuários, mesmo com uma interface intuitiva, pode demandar tempo e recursos para treinamento, representando um desafio inicial para a equipe. Esses fatores precisam ser considerados cuidadosamente para garantir uma transição suave e eficiente para o novo sistema.
+A proposta para o site "Athenas Buffet" é criar uma plataforma que torne a gestão de eventos mais eficiente e fácil. O site terá as seguintes funções principais:
 
-As oportunidades de melhoria para mitigar esses desafios incluem a implementação de sistemas de automação mais avançados, que podem reduzir ainda mais o risco de erros e aumentar a eficiência operacional. A integração de dados também pode ser aprimorada, consolidando todas as informações em um único sistema para proporcionar uma visão mais completa e detalhada das operações. Além disso, o calendário de eventos pode ser otimizado com funcionalidades adicionais para evitar conflitos de agendamento e melhorar a coordenação. Finalmente, o desenvolvimento de relatórios de desempenho mais detalhados e frequentes pode ajudar na análise contínua das operações, permitindo ajustes estratégicos mais rápidos e eficientes, enquanto personalizações adicionais nos serviços oferecidos podem diferenciar ainda mais o buffet no mercado.
+1. **Solicitação de Orçamento**: O cliente começa escolhendo o buffet desejado e solicita um orçamento diretamente no site. O sistema calculará automaticamente os custos com base nas opções selecionadas e enviará uma proposta personalizada.
 
+2. **Escolha do Menu**: Após receber o orçamento, o cliente poderá revisar e escolher os itens do menu de forma simples e direta, personalizando suas opções de pratos e bebidas conforme suas preferências.
 
+3. **Seleção de Garçom pelo Buffet**: Com o menu definido, o buffet selecionará a equipe de garçons ou serviço para o evento. O site permitirá que o buffet escolha os profissionais adequados, considerando suas especialidades e disponibilidade.
 
+4. **Feedback Pós-Evento**: Após a realização do evento, o cliente poderá fornecer sua opinião sobre os serviços prestados. Esse feedback ajudará a melhorar a qualidade do atendimento e dos serviços oferecidos.
 
-
+O site integrará essas funções de maneira prática, facilitando a gestão de eventos e proporcionando uma experiência aprimorada tanto para os clientes quanto para o buffet.
 
 
 ### 3.3. Modelagem dos processos
 
 [PROCESSO 1 - Seleção do Menu](processo-1-nome-do-processo.md "Detalhamento do Processo 1.")
 
-[PROCESSO 2 - Nome do Processo](processo-2-nome-do-processo.md "Detalhamento do Processo 2.")
+[PROCESSO 2 - Solicitação de Orçamento](processo-2-nome-do-processo.md "Detalhamento do Processo 2.")
 
-[PROCESSO 3 - Nome do Processo](processo-3-nome-do-processo.md "Detalhamento do Processo 3.")
+[PROCESSO 3 - Seleção de Garçom](processo-3-nome-do-processo.md "Detalhamento do Processo 3.")
 
-[PROCESSO 4 - Nome do Processo](processo-4-nome-do-processo.md "Detalhamento do Processo 4.")
+[PROCESSO 4 - Feedback Pós-Evento](processo-4-nome-do-processo.md "Detalhamento do Processo 4.")
 
 ## 4. Projeto da solução
 

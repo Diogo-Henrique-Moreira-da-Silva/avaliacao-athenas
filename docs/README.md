@@ -107,10 +107,6 @@ Atualmente, a gestão de buffets é realizada de forma fragmentada e manual, uti
 
 ### 3.2. Descrição geral da proposta de solução
 
-Entendi, o buffet é quem escolhe os garçons. Vou ajustar o texto com base nisso:
-
----
-
 A proposta para o site "Athenas Buffet" é criar uma plataforma que torne a gestão de eventos mais eficiente e fácil. O site terá as seguintes funções principais:
 
 1. **Solicitação de Orçamento**: O cliente começa escolhendo o buffet desejado e solicita um orçamento diretamente no site. O sistema calculará automaticamente os custos com base nas opções selecionadas e enviará uma proposta personalizada.

@@ -40,7 +40,8 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 
 ---
 
-![Garçom](https://github.com/user-attachments/assets/61a3379e-dc41-4ed5-ba05-2abd43722bf7)
+![Garçom (1)](https://github.com/user-attachments/assets/6784c72a-20d4-41b5-8587-0fcd616541e4)
+
 
 ## Descrição das Propriedades das Atividades do Processo 3
 

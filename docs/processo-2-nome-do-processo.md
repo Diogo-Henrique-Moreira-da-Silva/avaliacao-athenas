@@ -21,7 +21,8 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 ---
 
-![Solicitação de Orçamento](https://github.com/user-attachments/assets/19ee5de3-8293-4392-b0da-43aadb4eb739)
+![Solicitação de Orçamento](https://github.com/user-attachments/assets/e53ea22e-3398-4f8e-8e51-3d9b0bdf8f12)
+
 
 
 #### Detalhamento das atividades

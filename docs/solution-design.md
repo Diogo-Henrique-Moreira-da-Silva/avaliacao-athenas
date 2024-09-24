@@ -4,7 +4,8 @@
 
 _Apresente o modelo de dados por meio de um modelo relacional que contemple todos os conceitos e atributos apresentados na modelagem dos processos._ 
 
-![Exemplo de um modelo relacional](images/modeloRelacional.png "Exemplo de Modelo Relacional.")
+![Modelo_relacional](https://github.com/user-attachments/assets/079a44a0-3d35-4716-8bd3-276295f0870f)
+
 ---
 
 ### 4.2. Tecnologias

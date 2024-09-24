@@ -1,4 +1,7 @@
 ### 3.3.2 Processo 2 – Solicitação de Orçamento
+
+![Solicitação de Orçamento (1)](https://github.com/user-attachments/assets/53b73bf1-cc6c-4f75-b884-9ecfc0f361f9)
+
 ### Descrição Geral
 O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativa detalhada dos custos relacionados aos serviços oferecidos pelo buffet. Realizado pelo gerente, essa etapa envolve a coleta de informações sobre o evento, como o número de convidados, data e tipo de menu, para gerar um orçamento preciso. O objetivo é fornecer uma visão clara e transparente dos custos, permitindo ao cliente tomar decisões informadas sobre a contratação dos serviços.
 ## Oportunidades de Melhoria:
@@ -20,9 +23,6 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 - **Solução:** Incluir uma funcionalidade de feedback automatizado logo após o envio do orçamento, permitindo ao cliente avaliar sua experiência e melhorando o acompanhamento da satisfação do cliente.
 
 ---
-
-![Solicitação de Orçamento](https://github.com/user-attachments/assets/e53ea22e-3398-4f8e-8e51-3d9b0bdf8f12)
-
 
 
 #### Detalhamento das atividades

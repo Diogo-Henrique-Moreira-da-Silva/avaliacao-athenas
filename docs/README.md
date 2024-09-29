@@ -124,11 +124,11 @@ O site integrará essas funções de maneira prática, facilitando a gestão de 
 
 [PROCESSO 1 - Seleção do Menu](processo-1-Seleção-de-Menu.md "Detalhamento do Processo 1.")
 
-[PROCESSO 2 - Solicitação de Orçamento](processo-2-nome-do-processo.md "Detalhamento do Processo 2.")
+[PROCESSO 2 - Solicitação de Orçamento](processo-2-Solicitação-de-Orçamento.md "Detalhamento do Processo 2.")
 
-[PROCESSO 3 - Seleção de Garçom](processo-3-nome-do-processo.md "Detalhamento do Processo 3.")
+[PROCESSO 3 - Seleção de Garçom](processo-3-Seleção-de-Garçons.md "Detalhamento do Processo 3.")
 
-[PROCESSO 4 - Feedback Pós-Evento](processo-4-nome-do-processo.md "Detalhamento do Processo 4.")
+[PROCESSO 4 - Feedback Pós-Evento](processo-4-Feedback-Pós-eventos.md "Detalhamento do Processo 4.")
 
 ## 4. Projeto da solução
 

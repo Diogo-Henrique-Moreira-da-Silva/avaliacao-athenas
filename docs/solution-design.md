@@ -33,7 +33,7 @@ No projeto **Athenas Buffet**, utilizaremos uma combinação de tecnologias mode
 
 
 | **Dimensão**   | **Tecnologia**  |       **IDE**      | **Framework**| **Bibliotecas**|
-| ---            | ---             |  ---               | ---          |                |
+| ---            | ---             |  ---               | ---          | ---            |
 | SGBD           | MySQL           |     A decidir      |              |                |
 | Front end      | HTML+CSS+JS     | Visual Studio Code |   Boostrap   |                |
 | Back end       | Java SpringBoot | Visual Studio Code |              |                |

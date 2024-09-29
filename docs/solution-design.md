@@ -11,12 +11,35 @@ _Apresente o modelo de dados por meio de um modelo relacional que contemple todo
 
 ### 4.2. Tecnologias
 
-_Descreva qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços Web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas._
 
-| **Dimensão**   | **Tecnologia**  |
-| ---            | ---             |
-| SGBD           | MySQL           |
-| Front end      | HTML+CSS+JS     |
-| Back end       | Java SpringBoot |
-| Deploy         | Github Pages    |
+No projeto **Athenas Buffet**, utilizaremos uma combinação de tecnologias modernas, frameworks e ferramentas de desenvolvimento para garantir uma aplicação eficiente, intuitiva e de alta performance.
+
+### **Front-end:**
+- **HTML**: Será responsável pela estruturação das páginas web, garantindo uma organização semântica e otimizada.
+- **CSS**: Será utilizado para criar uma identidade visual atraente e responsiva.
+- **JavaScript**: Será implementado para adicionar interatividade e dinamismo ao front-end.
+- **Bootstrap**: Será o framework de front-end utilizado para acelerar o desenvolvimento de interfaces responsivas e amigáveis.
+
+### **Back-end:**
+- **Java**: Será escolhido para a construção da lógica de negócios e gerenciamento de dados, garantindo uma aplicação robusta, segura e escalável.
+
+### **Banco de dados:**
+- **MySQL**: Será utilizado para o armazenamento, gerenciamento e recuperação de dados de forma eficiente, garantindo integridade e performance no controle das informações do sistema.
+
+### **IDE de Desenvolvimento:**
+- **Visual Studio Code**: Será a principal IDE utilizada para o desenvolvimento do front-end e back-end, oferecendo suporte a uma vasta gama de extensões e recursos que otimizam o fluxo de trabalho.
+
+
+
+
+| **Dimensão**   | **Tecnologia**  |       **IDE**      | **Framework**|
+| ---            | ---             |  ---               | ---          |
+| SGBD           | MySQL           |     A decidir      |              |
+| Front end      | HTML+CSS+JS     | Visual Studio Code |   Boostrap   |  
+| Back end       | Java SpringBoot | Visual Studio Code |              |
+| Deploy         | Github Pages    |                    |              |
+
+
+
+
 

@@ -1,6 +1,6 @@
 ### 3.3.4 Processo 4 – Feedback Pós-Eventos
 
-![Exemplo de um Modelo BPMN do PROCESSO 1](images/SelecaodeMenu.png)
+![Exemplo de um Modelo BPMN do PROCESSO 1](images/feedback_pos_eventos.png)
 
 ### Descrição Geral
 O processo de feedback pós-evento é uma etapa essencial para coletar informações sobre a satisfação dos clientes após a realização de um evento. Ele é realizado pelo gerente do buffet e tem como objetivo avaliar o desempenho dos serviços prestados e identificar possíveis áreas de melhoria, com base nas respostas fornecidas pelos clientes.

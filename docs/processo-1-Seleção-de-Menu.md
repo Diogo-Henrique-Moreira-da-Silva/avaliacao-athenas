@@ -139,7 +139,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Limite de orçamento        | Número        |              |               |
 | Data e Hora de envio       | Data e Hora   |              |               |
 | Tipo de menu               | Seleção única |              |               |
-| Observações                | Área de Texto |              |               |
+| Descrição                  | Área de Texto |              |               |
 
 **Comandos**:
 

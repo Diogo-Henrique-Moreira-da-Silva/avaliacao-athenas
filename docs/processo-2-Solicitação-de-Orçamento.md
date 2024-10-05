@@ -177,12 +177,13 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 |-----------------|----------------------------------|----------|
 | selecionar      | Responder formulário de orçamento| default  |
 
-**Responder formulário de orçamento**
-| Campo           | Tipo            | Restrições                     | Valor default |
-|-----------------|-----------------|--------------------------------|---------------|
-| data do evento  | Data            | Formato: dd-mm-aaaa            |               |
-| número de pessoas | Número         | Somente números                |               |
-| orçamento       | Caixa de Texto  | Mínimo de 20 caracteres         |               |
+**Preencher dados di evento**
+| Campo            | Tipo            | Restrições                     | Valor default |
+|------------------|-----------------|--------------------------------|---------------|
+| data do evento   | Data            | Formato: dd-mm-aaaa            |               |
+| Local do evento  | Area de texto   | Campo Obrigatorio              |               |
+| número de pessoas| Número          | Somente números                |               |
+| orçamento        | Caixa de Texto  | Mínimo de 20 caracteres        |               |
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|

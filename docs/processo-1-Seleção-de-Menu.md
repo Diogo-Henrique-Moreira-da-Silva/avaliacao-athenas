@@ -81,43 +81,19 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 - **Tipo de Campo**: N/A
 
 
-_Os tipos de dados a serem utilizados são:_
 
-_* **Área de texto** - campo texto de múltiplas linhas_
+**Preencher dados do evento**
 
-_* **Caixa de texto** - campo texto de uma linha_
-
-_* **Número** - campo numérico_
-
-_* **Data** - campo do tipo data (dd-mm-aaaa)_
-
-_* **Hora** - campo do tipo hora (hh:mm:ss)_
-
-_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
-
-_* **Imagem** - campo contendo uma imagem_
-
-_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
-
-_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
-
-_* **Arquivo** - campo de upload de documento_
-
-_* **Link** - campo que armazena uma URL_
-
-_* **Tabela** - campo formado por uma matriz de valores_
-
-
-** Preencher Formulário para o Menu (Cliente)**
-
-| Campo                     | Tipo          | Restrições               | Valor default |
-|---------------------------|---------------|--------------------------|---------------|
+| Campo                     | Tipo           | Restrições               | Valor default |
+|---------------------------|----------------|--------------------------|---------------|
 | Nome                      | Caixa de Texto | Obrigatório              |               |
-| E-mail                    | Caixa de Texto | Formato de e-mail         |               |
+| E-mail                    | Caixa de Texto | Formato de e-mail        |               |
+| Telefone                  | Número         |                          |               |
 | Data do evento            | Data           | Obrigatório              |               |
 | Hora do evento            | Hora           |                          |               |
 | Quantidade de convidados  | Número         | Obrigatório              |               |
-| Tipo de menu              | Seleção única  | Opções: Vegetariano, Carnívoro, etc. |        |
+| Tipo de menu              | Seleção única  | Opções: Vegetariano, Carnívoro, etc. |   |
+| Valor do orçamento        | Número         |                          |               |
 | Observações               | Área de Texto  |                          |               |
 
 **Comandos**:
@@ -125,6 +101,21 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Nome do botão/link | Atividade/processo de destino       | Tipo     |
 |--------------------|-------------------------------------|----------|
 | Enviar formulário   | Analisar Formulário (Gerente do Buffet) | default |
+
+**Analisar formulário (Gerente do Buffet)**
+
+| Campo                     | Tipo           | Restrições              | Valor default |
+|---------------------------|----------------|-------------------------|---------------|
+| Nome                      | Caixa de Texto | Não edítavel            |               |
+| Telefone                  | Número         | Não Edítavel            |               |
+| E-mail                    | Caixa de Texto | Não edítavel            |               |
+| Data do evento            | Data           | Não edítavel            |               |
+| Hora do evento            | Hora           | Não edítavel            |               |
+| Quantidade de convidados  | Número         | Não edítavel            |               |
+| Tipo de menu              | Seleção única  | Não edítavel            |               |
+| Valor do orçamento        | Número         | Não edítavel            |               |
+| Observações               | Área de Texto  | Não edítavel            |               |
+
 
 
 ** Escolher o Restaurante (Cliente)**
@@ -141,11 +132,14 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Confirmar restaurante | Confirmar com o restaurante (Gerente do Buffet) | default |
 
 **Postar busca por Restaurante (Gerente do Buffet)**
-| Campo                      | Tipo         | Restrições   | Valor default |
-|----------------------------|--------------|--------------|---------------|
-| Requisitos de menu          | Área de Texto |              |               |
-| Limite de orçamento         | Número       |              |               |
-| Data e Hora de envio        | Data e Hora  |              |               |
+| Campo                      | Tipo          | Restrições   | Valor default |
+|----------------------------|---------------|--------------|---------------|
+| Quantidade de convidados   | Número        |              |               |
+| Requisitos de menu         | Área de Texto |              |               |
+| Limite de orçamento        | Número        |              |               |
+| Data e Hora de envio       | Data e Hora   |              |               |
+| Tipo de menu               | Seleção única |              |               |
+| Observações                | Área de Texto |              |               |
 
 **Comandos**:
 
@@ -153,12 +147,22 @@ _* **Tabela** - campo formado por uma matriz de valores_
 |--------------------|-----------------------------------|----------|
 | Enviar pedido       | Enviar orçamento para o restaurante (Restaurante) | default |
 
+**Analisar Pedido (Restaurante)**
+| Campo                      | Tipo          | Restrições    | Valor default |
+|----------------------------|---------------|---------------|---------------|
+| Quantidade de convidados   | Número        |Não edítavel   |               |
+| Requisitos de menu         | Área de Texto |Não edítavel   |               |
+| Limite de orçamento        | Número        |Não edítavel   |               |
+| Data e Hora de envio       | Data e Hora   |Não edítavel   |               |
+| Tipo de menu               | Seleção única |Não edítavel   |               |
+| Observações                | Área de Texto |Não edítavel   |               |
+
 **Enviar orçamento para o Buffet (Restaurante)**
 | Campo                      | Tipo         | Restrições   | Valor default |
 |----------------------------|--------------|--------------|---------------|
-| Valor do orçamento          | Número       |              |               |
-| Condições de pagamento      | Área de Texto |              |               |
-| Arquivo de proposta         | Arquivo      | Formatos: PDF, DOCX |         |
+| Valor do orçamento         | Número       |              |               |
+| Condições de pagamento     | Área de Texto|              |               |
+| Arquivo de proposta        | Arquivo      | Formatos: PDF, DOCX |         |
 
 **Comandos**:
 
@@ -169,8 +173,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 **Confirmar com o Restaurante (Cliente)**
 | Campo                      | Tipo         | Restrições   | Valor default |
 |----------------------------|--------------|--------------|---------------|
-| Restaurante escolhido       | Seleção única | Obrigatório  |               |
-| Data de confirmação         | Data e Hora  | Obrigatório  |               |
+| Restaurante escolhido      | Seleção única | Obrigatório  |               |
+| Data de confirmação        | Data e Hora  | Obrigatório  |               |
 
 **Comandos**:
 

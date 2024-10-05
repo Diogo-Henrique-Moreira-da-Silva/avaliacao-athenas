@@ -94,7 +94,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Quantidade de convidados  | Número         | Obrigatório              |               |
 | Tipo de menu              | Seleção única  | Opções: Vegetariano, Carnívoro, etc. |   |
 | Valor do orçamento        | Número         |                          |               |
-| Observações               | Área de Texto  |                          |               |
+| Descrição                 | Área de Texto  |                          |               |
 
 **Comandos**:
 
@@ -114,7 +114,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Quantidade de convidados  | Número         | Não edítavel            |               |
 | Tipo de menu              | Seleção única  | Não edítavel            |               |
 | Valor do orçamento        | Número         | Não edítavel            |               |
-| Observações               | Área de Texto  | Não edítavel            |               |
+| Descrição                 | Área de Texto  | Não edítavel            |               |
 
 
 
@@ -155,7 +155,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Limite de orçamento        | Número        |Não edítavel   |               |
 | Data e Hora de envio       | Data e Hora   |Não edítavel   |               |
 | Tipo de menu               | Seleção única |Não edítavel   |               |
-| Observações                | Área de Texto |Não edítavel   |               |
+| Descrição                  | Área de Texto |Não edítavel   |               |
 
 **Enviar orçamento para o Buffet (Restaurante)**
 | Campo                      | Tipo         | Restrições   | Valor default |

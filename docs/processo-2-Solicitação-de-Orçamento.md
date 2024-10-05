@@ -196,13 +196,13 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 
 **Escolher um buffet**
-| Campo           | Tipo            | Restrições                     | Valor default |
-|-----------------|-----------------|--------------------------------|---------------|
-| buffet          | Seleção única    | Lista de buffets disponíveis   |               |
+| Campo           | Tipo            | Restrições                    | Valor default |
+|-----------------|-----------------|-------------------------------|---------------|
+| Nome            | Seleção única   | Lista de buffets disponíveis  |               |
 
-| Comandos        | Destino                        | Tipo     |
-|-----------------|--------------------------------|----------|
-| selecionar      | Responder formulário de orçamento | default |
+| Comandos        | Destino                          | Tipo     |
+|-----------------|----------------------------------|----------|
+| selecionar      | Responder formulário de orçamento| default  |
 
 **Responder formulário de orçamento**
 | Campo           | Tipo            | Restrições                     | Valor default |
@@ -219,7 +219,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 ** Entrar em contato com o cliente**
 | Campo           | Tipo            | Restrições                     | Valor default |
 |-----------------|-----------------|--------------------------------|---------------|
-| contato         | Seleção única    | Formato de contato: e-mail/telefone |      |
+| contato         | Seleção única   | Formato de contato: e-mail/telefone |         |
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|

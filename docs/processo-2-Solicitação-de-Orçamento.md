@@ -152,14 +152,29 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | cadastrar       | Início do processo de cadastro |          |
 
 
-
 **Realizar cadastro**
+
+| Campo           | Tipo            | Restrições                      | Valor default |
+|-----------------|-----------------|---------------------------------|---------------|
+| nome completo   | Caixa de Texto   | Mínimo de 3 caracteres         |               |
+| CPF/NPJ         | Caixa de Texto   | Mínimo de 3 caracteres         |               |
+| e-mail          | Caixa de Texto   | Formato de e-mail              |               |
+| telefone        | Número           | Somente números                |               |
+| senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| Endereço        | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+
+
+| Comandos        | Destino                        | Tipo     |
+|-----------------|--------------------------------|----------|
+| cadastrar       | Início do processo de login    | default  |
+| cancelar        | Fim do processo                | cancel   |
+
+
+**Realizar login**
 
 | Campo           | Tipo            | Restrições                     | Valor default |
 |-----------------|-----------------|--------------------------------|---------------|
-| nome completo   | Caixa de Texto   | Mínimo de 3 caracteres         |               |
 | e-mail          | Caixa de Texto   | Formato de e-mail              |               |
-| telefone        | Número           | Somente números                |               |
 | senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
 
 | Comandos        | Destino                        | Tipo     |
@@ -177,7 +192,8 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 |-----------------|----------------------------------|----------|
 | selecionar      | Responder formulário de orçamento| default  |
 
-**Preencher dados di evento**
+
+**Preencher dados de evento**
 | Campo            | Tipo            | Restrições                     | Valor default |
 |------------------|-----------------|--------------------------------|---------------|
 | data do evento   | Data            | Formato: dd-mm-aaaa            |               |

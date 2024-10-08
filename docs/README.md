@@ -122,9 +122,9 @@ O site integrará essas funções de maneira prática, facilitando a gestão de 
 
 ### 3.3. Modelagem dos processos
 
-[PROCESSO 1 - Seleção do Menu](processo-1-Seleção-de-Menu.md "Detalhamento do Processo 1.")
+[PROCESSO 1 -Solicitação de Orçamento](processo-1-Solicitação-de-Orçamento.md "Detalhamento do Processo 1.")
 
-[PROCESSO 2 - Solicitação de Orçamento](processo-2-Solicitação-de-Orçamento.md "Detalhamento do Processo 2.")
+[PROCESSO 2 - Seleção do Menu](processo-2-Seleção-de-Menu.md "Detalhamento do Processo 2.")
 
 [PROCESSO 3 - Seleção de Garçom](processo-3-Seleção-de-Garçons.md "Detalhamento do Processo 3.")
 

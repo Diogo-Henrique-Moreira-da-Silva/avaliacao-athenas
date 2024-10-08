@@ -139,29 +139,20 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 ---
 
 
-**Entrar no site**
-
-| Campo           | Tipo          | Restrições                     | Valor default |
-|-----------------|---------------|--------------------------------|---------------|
-| login           | Caixa de Texto| Formato de e-mail              |               |
-| senha           | Caixa de Texto| Mínimo de 8 caracteres         |               |
-
-| Comandos        | Destino                        | Tipo     |
-|-----------------|--------------------------------|----------|
-| entrar          | Fim do Processo 1              | default  |
-| cadastrar       | Início do processo de cadastro |          |
-
 
 **Realizar cadastro**
 
 | Campo           | Tipo            | Restrições                      | Valor default |
 |-----------------|-----------------|---------------------------------|---------------|
 | nome completo   | Caixa de Texto   | Mínimo de 3 caracteres         |               |
-| CPF/NPJ         | Caixa de Texto   | Mínimo de 3 caracteres         |               |
+| CPF/CNPJ         | Caixa de Texto   | Mínimo de 11 caracteres       |               |
 | e-mail          | Caixa de Texto   | Formato de e-mail              |               |
 | telefone        | Número           | Somente números                |               |
 | senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
-| Endereço        | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| CEP             | Número           | Somente números                |               |
+| Rua             | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| Numero          | Número           | Mínimo de 2 caracteres         |               |
 
 
 | Comandos        | Destino                        | Tipo     |

@@ -195,7 +195,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Estado                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | cidade                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | CEP                        | Número          | Campo Obrigatorio              |               |
-| Lagradouro                 | Caixa de Texto  | Mínimo de 8 caracteres         |               |
+| Logradouro                 | Caixa de Texto  | Mínimo de 8 caracteres         |               |
 | Bairro                     | Caixa de Texto  | Mínimo de 8 caracteres         |               |
 | Numero                     | Número          | Campo Obrigatorio              |               |
 | Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |

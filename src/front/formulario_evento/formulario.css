@@ -1,0 +1,89 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #1a1f36; /* Azul escuro */
+    color: #ffffff; /* Texto branco */
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    color: #ffd700; /* Dourado */
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-family: 'Georgia', serif;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #2e3a5c; /* Azul um pouco mais claro */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo dos rótulos */
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Estilo dos campos de texto */
+input[type="text"], 
+input[type="number"], 
+input[type="date"], 
+input[type="time"], 
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #ffd700; /* Borda dourada */
+    border-radius: 5px;
+    background-color: #1a1f36; /* Fundo azul escuro */
+    color: #ffffff; /* Texto branco */
+    font-size: 16px;
+}
+
+/* Estilo dos botões */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffd700; /* Fundo dourado */
+    border: none;
+    border-radius: 5px;
+    color: #1a1f36; /* Texto azul escuro */
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #e6c300; 
+}
+
+
+#outroTipo,
+#outroServico {
+    display: none;
+}
+
+
+h1 {
+    text-align: center;
+    color: #ffd700; 
+    font-size: 36px;
+    margin-top: 20px;
+    font-family: 'Georgia', serif;
+}
+
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #ffffff;
+    font-size: 14px;
+}

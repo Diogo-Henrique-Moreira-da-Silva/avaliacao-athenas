@@ -1,4 +1,4 @@
-### 3.3.1 Processo 1 – Seleção do Menu
+### 3.3.1 Processo 2 – Seleção do Menu
 
 ![Exemplo de um Modelo BPMN do PROCESSO 1](images/SelecaodeMenu.png)
 

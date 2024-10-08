@@ -1,4 +1,4 @@
-### 3.3.2 Processo 2 – Solicitação de Orçamento
+### 3.3.2 Processo 1 – Solicitação de Orçamento
 
 ![Solicitação de Orçamento (1)](https://github.com/user-attachments/assets/53b73bf1-cc6c-4f75-b884-9ecfc0f361f9)
 
@@ -139,27 +139,33 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 ---
 
 
-**Entrar no site**
-
-| Campo           | Tipo          | Restrições                     | Valor default |
-|-----------------|---------------|--------------------------------|---------------|
-| login           | Caixa de Texto| Formato de e-mail              |               |
-| senha           | Caixa de Texto| Mínimo de 8 caracteres         |               |
-
-| Comandos        | Destino                        | Tipo     |
-|-----------------|--------------------------------|----------|
-| entrar          | Fim do Processo 1              | default  |
-| cadastrar       | Início do processo de cadastro |          |
-
-
 
 **Realizar cadastro**
 
-| Campo           | Tipo            | Restrições                     | Valor default |
-|-----------------|-----------------|--------------------------------|---------------|
+| Campo           | Tipo            | Restrições                      | Valor default |
+|-----------------|-----------------|---------------------------------|---------------|
 | nome completo   | Caixa de Texto   | Mínimo de 3 caracteres         |               |
+| CPF/CNPJ         | Caixa de Texto   | Mínimo de 11 caracteres       |               |
 | e-mail          | Caixa de Texto   | Formato de e-mail              |               |
 | telefone        | Número           | Somente números                |               |
+| senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| CEP             | Número           | Somente números                |               |
+| Rua             | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| Numero          | Número           | Mínimo de 2 caracteres         |               |
+
+
+| Comandos        | Destino                        | Tipo     |
+|-----------------|--------------------------------|----------|
+| cadastrar       | Início do processo de login    | default  |
+| cancelar        | Fim do processo                | cancel   |
+
+
+**Realizar login**
+
+| Campo           | Tipo            | Restrições                     | Valor default |
+|-----------------|-----------------|--------------------------------|---------------|
+| e-mail          | Caixa de Texto   | Formato de e-mail              |               |
 | senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
 
 | Comandos        | Destino                        | Tipo     |
@@ -177,7 +183,8 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 |-----------------|----------------------------------|----------|
 | selecionar      | Responder formulário de orçamento| default  |
 
-**Preencher dados di evento**
+
+**Preencher dados de evento**
 | Campo            | Tipo            | Restrições                     | Valor default |
 |------------------|-----------------|--------------------------------|---------------|
 | data do evento   | Data            | Formato: dd-mm-aaaa            |               |

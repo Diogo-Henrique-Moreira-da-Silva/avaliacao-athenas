@@ -27,7 +27,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 #### Detalhamento das atividades
 
-## Descrição das Propriedades das Atividades do Processo 2
+## Descrição das Propriedades das Atividades do Processo 1
 
 
 # Processo de Solicitação de Orçamento
@@ -185,12 +185,24 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 
 **Preencher dados de evento**
-| Campo            | Tipo            | Restrições                     | Valor default |
-|------------------|-----------------|--------------------------------|---------------|
-| data do evento   | Data            | Formato: dd-mm-aaaa            |               |
-| Local do evento  | Area de texto   | Campo Obrigatorio              |               |
-| número de pessoas| Número          | Somente números                |               |
-| orçamento        | Caixa de Texto  | Mínimo de 20 caracteres        |               |
+| Campo             | Tipo            | Restrições                     | Valor default |
+|----------------------------|-----------------|--------------------------------|---------------|
+| Tipo de eventos            | Seleção única   | "Casamento, Aniversario, Formatura, Corpotativo Outro"|               |
+| data do evento             | Data            | Formato: dd-mm-aaaa            |               |
+| Horario                    | Data            | Formato: dd-mm-aaaa            |               |
+| duração do eventos         | Número          | Formato: dd-mm-aaaa            |               |
+| número de pessoas          | Número          | Somente números                |               |
+| Estado                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
+| cidade                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
+| CEP                        | Número          | Campo Obrigatorio              |               |
+| Lagradouro                 | Caixa de Texto  | Mínimo de 8 caracteres         |               |
+| Bairro                     | Caixa de Texto  | Mínimo de 8 caracteres         |               |
+| Numero                     | Número          | Campo Obrigatorio              |               |
+| Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |
+| Orçamento para menu?       | Numero          | Campo Obrigatorio              |               |
+| Equipamento e/ou estrutura?| Numero          | Campo Obrigatorio              |               |
+| Outro serviço?             | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
+
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|

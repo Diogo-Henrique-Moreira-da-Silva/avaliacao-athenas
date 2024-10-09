@@ -23,9 +23,9 @@ function validateForm() {
 }
 
 function buscarEndereco() {
-    var cep = document.getElementById("cep").value;
-    if (cep.length === 9) {
-        fetch(https://viacep.com.br/ws/${cep}/json/)
+    var cep = document.getElementById("cep").value.replace(/\D/g, ''); // Remove non-digit characters
+    if (cep.length === 8) { // Valid length for CEP
+        fetch(`https://viacep.com.br/ws/${cep}/json/`)
             .then(response => response.json())
             .then(data => {
                 if (!data.erro) {
@@ -38,6 +38,8 @@ function buscarEndereco() {
                 }
             })
             .catch(() => alert("Erro ao buscar o endereço."));
+    } else {
+        alert("CEP inválido. Certifique-se de que ele tem 8 dígitos.");
     }
 }
 
@@ -45,7 +47,7 @@ function formatarOrcamento() {
     var orcamento = document.getElementById("orcamento");
     var valor = parseFloat(orcamento.value.replace("R$", "").replace(",", "."));
     if (!isNaN(valor)) {
-        orcamento.value = "R$" + valor.toFixed(2).replace(".", ",");
+        orcamento.value = "R$ " + valor.toFixed(2).replace(".", ",");
     } else {
         alert("Digite um valor válido para o orçamento.");
     }

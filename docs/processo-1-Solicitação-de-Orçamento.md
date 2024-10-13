@@ -142,36 +142,38 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 **Realizar cadastro**
 
-| Campo           | Tipo            | Restrições                      | Valor default |
-|-----------------|-----------------|---------------------------------|---------------|
-| nome completo   | Caixa de Texto   | Mínimo de 3 caracteres         |               |
-| CPF/CNPJ         | Caixa de Texto   | Mínimo de 11 caracteres       |               |
-| e-mail          | Caixa de Texto   | Formato de e-mail              |               |
-| telefone        | Número           | Somente números                |               |
-| senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
-| CEP             | Número           | Somente números                |               |
-| Rua             | Caixa de Texto   | Mínimo de 8 caracteres         |               |
-| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres         |               |
-| Numero          | Número           | Mínimo de 2 caracteres         |               |
+| Campo           | Tipo             | Restrições                          | Valor default |
+|-----------------|------------------|-------------------------------------|---------------|
+| Tipo            | Seleção única    | Cliente, BuffeT, Restaurante, Garçom|               |
+| nome completo   | Caixa de Texto   | Mínimo de 3 caracteres              |               |
+| CPF/CNPJ        | Caixa de Texto   | Mínimo de 11 caracteres             |               |
+| e-mail          | Caixa de Texto   | Formato de e-mail                   |               |
+| telefone        | Número           | Somente números                     |               |
+| senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
+| CEP             | Número           | Somente números                     |               |
+| Rua             | Caixa de Texto   | Mínimo de 8 caracteres              |               |
+| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres              |               |
+| Numero          | Número           | Mínimo de 2 caracteres              |               |
+| Complemento     | Caixa de Texto   | Mínimo de 2 caracteres              |               |
 
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
-| cadastrar       | Início do processo de login    | default  |
-| cancelar        | Fim do processo                | cancel   |
+| Registrar-se    | Início do processo de login    | default  |
 
 
 **Realizar login**
 
-| Campo           | Tipo            | Restrições                     | Valor default |
-|-----------------|-----------------|--------------------------------|---------------|
-| e-mail          | Caixa de Texto   | Formato de e-mail              |               |
-| senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| Campo           | Tipo             | Restrições                          | Valor default |
+|-----------------|------------------|-------------------------------------|---------------|
+| Tipo            | Seleção única    | Cliente, BuffeT, Restaurante, Garçom|               |
+| e-mail          | Caixa de Texto   | Formato de e-mail                   |               |
+| senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
+
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
-| cadastrar       | Início do processo de login    | default  |
-| cancelar        | Fim do processo                | cancel   |
+| Entrar          | Início do processo de login    | default  |
 
 
 **Escolher um buffet**
@@ -191,7 +193,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | data do evento             | Data            | Formato: dd-mm-aaaa            |               |
 | Horario                    | Data            | Formato: dd-mm-aaaa            |               |
 | duração do eventos         | Número          | Formato: dd-mm-aaaa            |               |
-| número de pessoas          | Número          | Somente números                |               |
+| número de convidados       | Número          | Somente números                |               |
 | Estado                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | cidade                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | CEP                        | Número          | Campo Obrigatorio              |               |
@@ -199,8 +201,8 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Bairro                     | Caixa de Texto  | Mínimo de 8 caracteres         |               |
 | Numero                     | Número          | Campo Obrigatorio              |               |
 | Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |
-| Orçamento para menu?       | Numero          | Campo Obrigatorio              |               |
-| Equipamento e/ou estrutura?| Numero          | Campo Obrigatorio              |               |
+| Orçamento para menu        | Seleção única   | Campo Obrigatorio              |               |
+| Equipamento e/ou estrutura | Seleção única   | Campo Obrigatorio              |               |
 | Outro serviço?             | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
 
 

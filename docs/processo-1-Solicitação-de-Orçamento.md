@@ -209,15 +209,3 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
 | enviar          | Entrar em contato com o cliente| default  |
-
-
-** Entrar em contato com o cliente**
-| Campo           | Tipo            | Restrições                     | Valor default |
-|-----------------|-----------------|--------------------------------|---------------|
-| contato         | Seleção única   | Formato de contato: e-mail/telefone |         |
-
-| Comandos        | Destino                        | Tipo     |
-|-----------------|--------------------------------|----------|
-| confirmar       | Aceitar orçamento              | default  |
-| recusar         | Negar orçamento                | cancel   |
-

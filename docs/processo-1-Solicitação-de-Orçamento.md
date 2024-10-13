@@ -203,7 +203,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |
 | Orçamento para menu        | Seleção única   | Campo Obrigatorio              |               |
 | Equipamento e/ou estrutura | Seleção única   | Campo Obrigatorio              |               |
-| Outro serviço?             | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
+| Outro serviço              | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
 
 
 | Comandos        | Destino                        | Tipo     |

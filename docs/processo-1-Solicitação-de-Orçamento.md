@@ -138,6 +138,22 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 ---
 
+**Visualizar página principal**
+
+| Campo           | Tipo             | Restrições                          | Valor default |
+|-----------------|------------------|-------------------------------------|---------------|
+| Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
+| Nossos Serviços | Caixa de Texto   | Casamento, Formatura, Aniversario, Eventos Corporativos, Confraternizações|               |
+| Depoimentos     | Caixa de Texto   | Não editavel                        |               |
+| Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
+
+| Comandos        | Destino                              | Tipo     |
+|-----------------|--------------------------------------|----------|
+| Área do Cliente | Início do processo de login/Registro | default  |
+| Sobre o Athenas | Rolagem da pagina                    | default  |
+| Nossos Serviços | Rolagem da pagina                    | default  |
+| Depoimentos     | Rolagem da pagina                    | default  |
+| Inscrever-me    | Início do processo de login/Registro | default  |
 
 
 **Realizar cadastro**
@@ -146,20 +162,23 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 |-----------------|------------------|-------------------------------------|---------------|
 | Tipo            | Seleção única    | Cliente, BuffeT, Restaurante, Garçom|               |
 | nome completo   | Caixa de Texto   | Mínimo de 3 caracteres              |               |
-| CPF/CNPJ        | Caixa de Texto   | Mínimo de 11 caracteres             |               |
 | e-mail          | Caixa de Texto   | Formato de e-mail                   |               |
-| telefone        | Número           | Somente números                     |               |
 | senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
+| CPF/CNPJ        | Caixa de Texto   | Mínimo de 11 caracteres             |               |
 | CEP             | Número           | Somente números                     |               |
 | Rua             | Caixa de Texto   | Mínimo de 8 caracteres              |               |
-| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres              |               |
 | Numero          | Número           | Mínimo de 2 caracteres              |               |
 | Complemento     | Caixa de Texto   | Mínimo de 2 caracteres              |               |
+| telefone        | Número           | Somente números                     |               |
+| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres              |               |
 
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
 | Registrar-se    | Início do processo de login    | default  |
+| Ja tem login    | Realizar Login                 | default  |
+
+
 
 
 **Realizar login**
@@ -171,9 +190,12 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
 
 
-| Comandos        | Destino                        | Tipo     |
-|-----------------|--------------------------------|----------|
-| Entrar          | Início do processo de login    | default  |
+| Comandos            | Destino                        | Tipo     |
+|---------------------|--------------------------------|----------|
+| Entrar              | Início do processo de login    | default  |
+| Nao possui cadastro | Realizar Cadastro              | default  |
+
+
 
 
 **Escolher um buffet**
@@ -184,6 +206,9 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Comandos        | Destino                          | Tipo     |
 |-----------------|----------------------------------|----------|
 | selecionar      | Responder formulário de orçamento| default  |
+
+
+
 
 
 **Preencher dados de evento**

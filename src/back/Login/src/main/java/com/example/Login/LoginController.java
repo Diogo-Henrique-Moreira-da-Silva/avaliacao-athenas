@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@CrossOrigin(origins = "*") // Permitir requisições de qualquer origem (para testes)
+@CrossOrigin(origins = "*") // Permitir requisições de qualquer origem 
 @RestController
 @RequestMapping("/api/auth")
 public class LoginController {
@@ -59,51 +59,5 @@ public class LoginController {
         registeredUsers.add(registration);
         response.put("message", "Usuário cadastrado com sucesso!");
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
-
-    // Classe interna para representar as credenciais de login
-    public static class UserCredentials {
-        private String email;
-        private String password;
-        private String identificador; // Adicionado
-
-        // Getters e Setters
-        public String getEmail() { return email; }
-        public void setEmail(String email) { this.email = email; }
-
-        public String getPassword() { return password; }
-        public void setPassword(String password) { this.password = password; }
-
-        public String getIdentificador() { return identificador; }
-        public void setIdentificador(String identificador) { this.identificador = identificador; }
-    }
-
-    // Classe interna para representar o cadastro de usuário
-    public static class UserRegistration {
-        private String nome;
-        private String email;
-        private String senha;
-        private String cpf;
-        private String cep;
-        private String identificador; // Adicionado
-
-        // Getters e Setters
-        public String getNome() { return nome; }
-        public void setNome(String nome) { this.nome = nome; }
-
-        public String getEmail() { return email; }
-        public void setEmail(String email) { this.email = email; }
-
-        public String getSenha() { return senha; }
-        public void setSenha(String senha) { this.senha = senha; }
-
-        public String getCpf() { return cpf; }
-        public void setCpf(String cpf) { this.cpf = cpf; }
-
-        public String getCep() { return cep; }
-        public void setCep(String cep) { this.cep = cep; }
-
-        public String getIdentificador() { return identificador; }
-        public void setIdentificador(String identificador) { this.identificador = identificador; }
     }
 }

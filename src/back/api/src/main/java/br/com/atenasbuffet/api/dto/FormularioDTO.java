@@ -1,5 +1,10 @@
 package br.com.atenasbuffet.api.dto;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
+
 public class FormularioDTO {
     @NotEmpty(message = "Tipo de evento é obrigatório")
     private String tipoEvento;

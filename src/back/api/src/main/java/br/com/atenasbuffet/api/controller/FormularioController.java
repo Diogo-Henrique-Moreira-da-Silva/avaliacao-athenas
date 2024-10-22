@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.atenasbuffet.api.dto.FormularioDTO;
+
 @RestController
 @RequestMapping("/api/formulario")
 public class FormularioController {

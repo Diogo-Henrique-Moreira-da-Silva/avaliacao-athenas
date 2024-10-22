@@ -14,7 +14,7 @@ function checkLoginStatus() {
     } else {
         // Se não logado, redireciona para a página de login
         clientAreaButton.onclick = () => {
-            window.location.href = "/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Login/Login.html";
+            window.location.href = "../Login/Login.html";
         };
     }
 }

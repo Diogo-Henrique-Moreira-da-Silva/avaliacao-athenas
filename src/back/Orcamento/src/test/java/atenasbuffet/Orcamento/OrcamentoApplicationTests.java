@@ -1,10 +1,10 @@
-package athenasbuffet.br.AthenasBuffet;
+package atenasbuffet.Orcamento;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class AthenasBuffetApplicationTests {
+class OrcamentoApplicationTests {
 
 	@Test
 	void contextLoads() {

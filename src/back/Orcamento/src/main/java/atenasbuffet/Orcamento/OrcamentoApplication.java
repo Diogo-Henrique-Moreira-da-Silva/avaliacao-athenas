@@ -1,13 +1,13 @@
-package athenasbuffet.br.AthenasBuffet;
+package atenasbuffet.Orcamento;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class AthenasBuffetApplication {
+public class OrcamentoApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(AthenasBuffetApplication.class, args);
+		SpringApplication.run(OrcamentoApplication.class, args);
 	}
 
 }

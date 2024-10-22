@@ -118,7 +118,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 
 
-** Escolher o Restaurante (Cliente)**
+**Escolher o Restaurante (Cliente)**
 
 | Campo                   | Tipo         | Restrições   | Valor default |
 |-------------------------|--------------|--------------|---------------|

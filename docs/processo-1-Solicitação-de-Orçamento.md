@@ -138,40 +138,64 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 ---
 
+**Visualizar página principal**
+
+| Campo           | Tipo             | Restrições                          | Valor default |
+|-----------------|------------------|-------------------------------------|---------------|
+| Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
+| Nossos Serviços | Caixa de Texto   | Casamento, Formatura, Aniversario, Eventos Corporativos, Confraternizações|               |
+| Depoimentos     | Caixa de Texto   | Não editavel                        |               |
+| Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
+
+| Comandos        | Destino                              | Tipo     |
+|-----------------|--------------------------------------|----------|
+| Área do Cliente | Início do processo de login/Registro | default  |
+| Sobre o Athenas | Rolagem da pagina                    | default  |
+| Nossos Serviços | Rolagem da pagina                    | default  |
+| Depoimentos     | Rolagem da pagina                    | default  |
+| Inscrever-me    | Início do processo de login/Registro | default  |
 
 
 **Realizar cadastro**
 
-| Campo           | Tipo            | Restrições                      | Valor default |
-|-----------------|-----------------|---------------------------------|---------------|
-| nome completo   | Caixa de Texto   | Mínimo de 3 caracteres         |               |
-| CPF/CNPJ         | Caixa de Texto   | Mínimo de 11 caracteres       |               |
-| e-mail          | Caixa de Texto   | Formato de e-mail              |               |
-| telefone        | Número           | Somente números                |               |
-| senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
-| CEP             | Número           | Somente números                |               |
-| Rua             | Caixa de Texto   | Mínimo de 8 caracteres         |               |
-| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres         |               |
-| Numero          | Número           | Mínimo de 2 caracteres         |               |
+| Campo           | Tipo             | Restrições                          | Valor default |
+|-----------------|------------------|-------------------------------------|---------------|
+| identificador   | Seleção única    | Cliente, BuffeT, Restaurante, Garçom|               |
+| nome completo   | Caixa de Texto   | Mínimo de 3 caracteres              |               |
+| e-mail          | Caixa de Texto   | Formato de e-mail                   |               |
+| senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
+| CPF/CNPJ        | Caixa de Texto   | Mínimo de 11 caracteres             |               |
+| CEP             | Número           | Somente números                     |               |
+| Rua             | Caixa de Texto   | Mínimo de 8 caracteres              |               |
+| Numero          | Número           | Mínimo de 2 caracteres              |               |
+| Complemento     | Caixa de Texto   | Mínimo de 2 caracteres              |               |
+| telefone        | Número           | Somente números                     |               |
+| Bairro          | Caixa de Texto   | Mínimo de 8 caracteres              |               |
 
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
-| cadastrar       | Início do processo de login    | default  |
-| cancelar        | Fim do processo                | cancel   |
+| Registrar-se    | Início do processo de login    | default  |
+| Ja tem login    | Realizar Login                 | default  |
+
+
 
 
 **Realizar login**
 
-| Campo           | Tipo            | Restrições                     | Valor default |
-|-----------------|-----------------|--------------------------------|---------------|
-| e-mail          | Caixa de Texto   | Formato de e-mail              |               |
-| senha           | Caixa de Texto   | Mínimo de 8 caracteres         |               |
+| Campo           | Tipo             | Restrições                          | Valor default |
+|-----------------|------------------|-------------------------------------|---------------|
+| identificador   | Seleção única    | Cliente, BuffeT, Restaurante, Garçom|               |
+| e-mail          | Caixa de Texto   | Formato de e-mail                   |               |
+| senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
 
-| Comandos        | Destino                        | Tipo     |
-|-----------------|--------------------------------|----------|
-| cadastrar       | Início do processo de login    | default  |
-| cancelar        | Fim do processo                | cancel   |
+
+| Comandos            | Destino                        | Tipo     |
+|---------------------|--------------------------------|----------|
+| Entrar              | Início do processo de login    | default  |
+| Nao possui cadastro | Realizar Cadastro              | default  |
+
+
 
 
 **Escolher um buffet**
@@ -184,6 +208,9 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | selecionar      | Responder formulário de orçamento| default  |
 
 
+
+
+
 **Preencher dados de evento**
 | Campo             | Tipo            | Restrições                     | Valor default |
 |----------------------------|-----------------|--------------------------------|---------------|
@@ -191,7 +218,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | data do evento             | Data            | Formato: dd-mm-aaaa            |               |
 | Horario                    | Data            | Formato: dd-mm-aaaa            |               |
 | duração do eventos         | Número          | Formato: dd-mm-aaaa            |               |
-| número de pessoas          | Número          | Somente números                |               |
+| número de convidados       | Número          | Somente números                |               |
 | Estado                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | cidade                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | CEP                        | Número          | Campo Obrigatorio              |               |
@@ -199,23 +226,11 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Bairro                     | Caixa de Texto  | Mínimo de 8 caracteres         |               |
 | Numero                     | Número          | Campo Obrigatorio              |               |
 | Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |
-| Orçamento para menu?       | Numero          | Campo Obrigatorio              |               |
-| Equipamento e/ou estrutura?| Numero          | Campo Obrigatorio              |               |
-| Outro serviço?             | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
+| Orçamento para menu        | Seleção única   | Campo Obrigatorio              |               |
+| Equipamento e/ou estrutura | Seleção única   | Campo Obrigatorio              |               |
+| Outro serviço              | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
 
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
 | enviar          | Entrar em contato com o cliente| default  |
-
-
-** Entrar em contato com o cliente**
-| Campo           | Tipo            | Restrições                     | Valor default |
-|-----------------|-----------------|--------------------------------|---------------|
-| contato         | Seleção única   | Formato de contato: e-mail/telefone |         |
-
-| Comandos        | Destino                        | Tipo     |
-|-----------------|--------------------------------|----------|
-| confirmar       | Aceitar orçamento              | default  |
-| recusar         | Negar orçamento                | cancel   |
-

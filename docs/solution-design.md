@@ -5,7 +5,8 @@
 _Apresente o modelo de dados por meio de um modelo relacional que contemple todos os conceitos e atributos apresentados na modelagem dos processos._ 
 
 
-![Diagrama Modelo de dados (3)](https://github.com/user-attachments/assets/0b5ab609-5579-4487-a08a-4b23176f5f97)
+![Diagrama Modelo de dados (4)](https://github.com/user-attachments/assets/4b426373-6cbd-4177-bbf5-1285aa4a74ca)
+
 
 
 ---

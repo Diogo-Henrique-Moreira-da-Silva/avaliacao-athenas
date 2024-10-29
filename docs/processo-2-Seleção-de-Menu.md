@@ -124,6 +124,13 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Mais Restaurantes  | Enviar orçamento para o restaurante | default |
 | Pesquisar          | Filtrar restaurantes             | default |
 
+**Analisar Pedido (Restaurante)**
+| Campo                     | Tipo           | Restrições               | Valor default |
+|---------------------------|----------------|--------------------------|---------------|
+| Nome                      | Caixa de Texto |  Não editavel            |               |
+| Ingrediente               | Caixa de Texto |  Não editavel            |               |
+| Preço                     | Número         |  Não editavel            |               |
+| Qts.                      | Número         |  Não editavel            |               |
 
 
 **Escolher o Restaurante (Cliente)**
@@ -154,13 +161,6 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Preço                     | Número         |  Não editavel            |               |
 | Qts.                      | Número         |  Não editavel            |               |
 
-
-**Enviar orçamento para o Buffet (Restaurante)**
-| Campo                      | Tipo         | Restrições   | Valor default |
-|----------------------------|--------------|--------------|---------------|
-| Valor do orçamento         | Número       |              |               |
-| Condições de pagamento     | Área de Texto|              |               |
-| Arquivo de proposta        | Arquivo      | Formatos: PDF, DOCX |         |
 
 **Comandos**:
 

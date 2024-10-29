@@ -82,7 +82,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 
 
-**Preencher dados do menu*
+**Preencher dados do menu**
 
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|

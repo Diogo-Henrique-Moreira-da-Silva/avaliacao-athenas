@@ -1,85 +1,98 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Evento</title>
-    <link rel="stylesheet" href="../formulario_evento/formulario.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Evento</title>
+  <link rel="stylesheet" href="formulario.css">
 </head>
 <body>
-    <div class="container">
-        <h2>Responda este formulário com os dados do evento!</h2>
-        <form id="contactForm" onsubmit="return validateForm()">
-            <label for="tipo">Tipo de evento</label>
-            <select id="tipo" name="tipo" onchange="toggleOutroEvento()">
-                <option value="casamento">Casamento</option>
-                <option value="aniversario">Aniversário</option>
-                <option value="formatura">Formatura</option>
-                <option value="corporativo">Corporativo</option>
-                <option value="outro">Outro</option>
-            </select>
-            <input type="text" id="outroTipo" name="outroTipo" placeholder="Especifique o tipo de evento" style="display: none;">
-
-            <label for="data">Data</label>
-            <input type="date" id="data" name="data">
-
-            <label for="hora">Horário</label>
-            <input type="time" id="hora" name="hora">
-
-            <label for="cep">CEP</label>
-            <input type="text" id="cep" name="cep" placeholder="XXXXX-XXX" onblur="buscarEndereco()">
-
-            <label for="logradouro">Logradouro</label>
-            <input type="text" id="logradouro" name="logradouro" placeholder="Rua/Av" readonly>
-
-            <label for="num">Número</label>
-            <input type="text" id="num" name="num" placeholder="">
-
-            <label for="bairro">Bairro</label>
-            <input type="text" id="bairro" name="bairro" readonly>
-
-            <label for="uf">Estado</label>
-            <input type="text" id="uf" name="uf" readonly>
-
-            <label for="city">Cidade</label>
-            <input type="text" id="city" name="city" readonly>
-
-            <label for="duracao">Duração do evento</label>
-            <input type="text" id="duracao" name="duracao" placeholder="4 horas">
-
-            <label for="convidados">Número de convidados</label>
-            <input type="number" id="convidados" name="convidados" placeholder="XXX">
-
-            <label for="menu">Precisa de orçamento para menu?</label>
-            <select id="menu" name="menu">
-                <option value="sim">Sim</option>
-                <option value="nao">Não</option>
-            </select>
-
-            <label for="equipamentos">Precisa de algum equipamento e/ou estrutura?</label>
-            <select id="equipamentos" name="equipamentos">
-                <option value="sim">Sim</option>
-                <option value="nao">Não</option>
-            </select>
-
-            <label for="orcamento">Orçamento máximo</label>
-            <input type="text" id="orcamento" name="orcamento" placeholder="R$00,00" onblur="formatarOrcamento()">
-
-            <label for="outros">Outros Serviços</label>
-            <select id="outros" name="outros" onchange="toggleOutroServico()">
-                <option value="tema">Tema do evento</option>
-                <option value="manobrista">Manobrista</option>
-                <option value="seguranca">Segurança</option>
-                <option value="fotografia">Fotografia e filmagem</option>
-                <option value="limpeza">Serviços de limpeza</option>
-                <option value="outros">Outros</option>
-            </select>
-            <input type="text" id="outroServico" name="outroServico" placeholder="Especifique outros serviços" style="display: none;">
-
-            <button type="submit">Enviar</button>
-        </form>
+  <div class="form-container">
+    <div class="form-logo">
+      <img src="../Img/Athenas Buffet Logo.svg" alt="Logo Atenas">
     </div>
-
-    <script src="../formulario_evento/formulario.js"></script>
+    <h2>FORMULÁRIO COM OS DADOS DO EVENTO</h2>
+    <form id="eventForm">
+      <div class="form-group">
+        <label>Identificador</label>
+        <div class="radio-group">
+          <label><input type="radio" name="tipo" value="Casamento"> Casamento</label>
+          <label><input type="radio" name="tipo" value="Formatura"> Formatura</label>
+          <label><input type="radio" name="tipo" value="Aniversário"> Aniversário</label>
+          <label><input type="radio" name="tipo" value="Corporativo"> Corporativo</label>
+          <label><input type="radio" name="tipo" value="Outros"> Outros</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Data*</label>
+        <input type="date" name="data" required>
+      </div>
+      <div class="form-group">
+        <label>Horário*</label>
+        <input type="time" name="horario" required>
+      </div>
+      <div class="form-group">
+        <label>Duração do Evento</label>
+        <input type="text" name="duracao">
+      </div>
+      <div class="form-group">
+        <label>Número de Convidados</label>
+        <input type="number" name="convidados">
+      </div>
+      <div class="form-group">
+        <label>CEP</label>
+        <input type="text" name="cep" placeholder="00000-000">
+      </div>
+      <div class="form-group">
+        <label>Logradouro</label>
+        <input type="text" name="logradouro">
+      </div>
+      <div class="form-group half-width">
+        <label>Número</label>
+        <input type="text" name="numero">
+      </div>
+      <div class="form-group half-width">
+        <label>Complemento</label>
+        <input type="text" name="complemento">
+      </div>
+      <div class="form-group half-width">
+        <label>Estado</label>
+        <input type="text" name="estado">
+      </div>
+      <div class="form-group half-width">
+        <label>Bairro</label>
+        <input type="text" name="bairro">
+      </div>
+      <div class="form-group">
+        <label>Cidade</label>
+        <input type="text" name="cidade">
+      </div>
+      <div class="form-group">
+        <label>Precisa de Orçamento para Menu?</label>
+        <input type="text" name="orcamento_menu">
+      </div>
+      <div class="form-group">
+        <label>Precisa de Algum Equipamento/ Estrutura?</label>
+        <input type="text" name="equipamento">
+      </div>
+      <div class="form-group">
+        <label>Orçamento Máximo</label>
+        <input type="number" name="orcamento_maximo">
+      </div>
+      <div class="form-group">
+        <label>Outros Serviços</label>
+        <div class="radio-group">
+          <label><input type="radio" name="outros_servicos" value="Tema de evento"> Tema de evento</label>
+          <label><input type="radio" name="outros_servicos" value="Manobrista"> Manobrista</label>
+          <label><input type="radio" name="outros_servicos" value="Segurança"> Segurança</label>
+          <label><input type="radio" name="outros_servicos" value="Fotografia e filmagem"> Fotografia e filmagem</label>
+          <label><input type="radio" name="outros_servicos" value="Outros"> Outros</label>
+          <label><input type="radio" name="outros_servicos" value="Limpeza"> Limpeza</label>
+        </div>
+      </div>
+      <button type="submit">REGISTRE-SE</button>
+    </form>
+  </div>
+  <script src="formulario.js"></script>
 </body>
 </html>

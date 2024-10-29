@@ -82,39 +82,47 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 
 
-**Preencher dados do evento**
+**Preencher dados do menu*
 
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
-| Nome                      | Caixa de Texto | Obrigatório              |               |
-| E-mail                    | Caixa de Texto | Formato de e-mail        |               |
-| Telefone                  | Número         |                          |               |
-| Data do evento            | Data           | Obrigatório              |               |
-| Hora do evento            | Hora           |                          |               |
-| Quantidade de convidados  | Número         | Obrigatório              |               |
-| Tipo de menu              | Seleção única  | Opções: Vegetariano, Carnívoro, etc. |   |
-| Valor do orçamento        | Número         |                          |               |
-| Descrição                 | Área de Texto  |                          |               |
+| Nome                      | Caixa de Texto |                          |               |
+| Ingrediente               | Caixa de Texto |                          |               |
+| Preço                     | Número         |                          |               |
+| Possui alguma restriçao   | Caixa de Texto |                          |               |
+| Comentrarios adicionais   | Caixa de Texto |                          |               |
+| +                         | Seleção única  |                          |   +1          |
+| -                         | Seleção única  |                          |   -1          |
 
 **Comandos**:
 
 | Nome do botão/link | Atividade/processo de destino       | Tipo     |
 |--------------------|-------------------------------------|----------|
-| Enviar formulário   | Analisar Formulário (Gerente do Buffet) | default |
+| Enviar formulário  | Analisar Formulário (Gerente do Buffet)| default|
+| Valor Total        | Calcula o preço total)              | default |
+
 
 **Analisar formulário (Gerente do Buffet)**
 
-| Campo                     | Tipo           | Restrições              | Valor default |
-|---------------------------|----------------|-------------------------|---------------|
-| Nome                      | Caixa de Texto | Não edítavel            |               |
-| Telefone                  | Número         | Não Edítavel            |               |
-| E-mail                    | Caixa de Texto | Não edítavel            |               |
-| Data do evento            | Data           | Não edítavel            |               |
-| Hora do evento            | Hora           | Não edítavel            |               |
-| Quantidade de convidados  | Número         | Não edítavel            |               |
-| Tipo de menu              | Seleção única  | Não edítavel            |               |
-| Valor do orçamento        | Número         | Não edítavel            |               |
-| Descrição                 | Área de Texto  | Não edítavel            |               |
+| Campo                     | Tipo           | Restrições               | Valor default |
+|---------------------------|----------------|--------------------------|---------------|
+| Nome                      | Caixa de Texto |  Não editavel            |               |
+| Ingrediente               | Caixa de Texto |  Não editavel            |               |
+| Preço                     | Número         |  Não editavel            |               |
+| Qts.                      | Número         |  Não editavel            |               |
+
+
+**Postar busca por Restaurante (Gerente do Buffet)**
+| Campo                      | Tipo          | Restrições   | Valor default |
+|----------------------------|---------------|--------------|---------------|
+| Pesquisar um Restaurante   | Caixa de texto|              |               |
+
+**Comandos**:
+
+| Nome do botão/link | Atividade/processo de destino     | Tipo     |
+|--------------------|-----------------------------------|----------|
+| Mais Restaurantes  | Enviar orçamento para o restaurante | default |
+| Pesquisar          | Filtrar restaurantes             | default |
 
 
 
@@ -122,40 +130,30 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 | Campo                   | Tipo         | Restrições   | Valor default |
 |-------------------------|--------------|--------------|---------------|
-| Restaurante preferido    | Seleção única |              |               |
-| Condições especiais      | Área de Texto |              |               |
+| Nome                    | Numero |  Não editavel       |               |
+| Entrada                 | Numero | Não editavel                 |               |
+| Acompanhamento          | Numero |   Não editavel               |               |
+| Prato Principais        | Numero |   Não editavel               |               |
+| Bebidas                 | Numero |   Não editavel               |               |
+| Sobremesa               | Numero |    Não editavel              |               |
+| Preço Total             | Numero |    Não editavel              |               |
 
 **Comandos**:
 
 | Nome do botão/link | Atividade/processo de destino     | Tipo     |
 |--------------------|-----------------------------------|----------|
-| Confirmar restaurante | Confirmar com o restaurante (Gerente do Buffet) | default |
+| Confirmar restaurante | Confirmar com o restaurante  | default |
+| Rejeita restaurante | rejeitar orçamento o restaurante  | default |
 
-**Postar busca por Restaurante (Gerente do Buffet)**
-| Campo                      | Tipo          | Restrições   | Valor default |
-|----------------------------|---------------|--------------|---------------|
-| Quantidade de convidados   | Número        |              |               |
-| Requisitos de menu         | Área de Texto |              |               |
-| Limite de orçamento        | Número        |              |               |
-| Data e Hora de envio       | Data e Hora   |              |               |
-| Tipo de menu               | Seleção única |              |               |
-| Descrição                  | Área de Texto |              |               |
-
-**Comandos**:
-
-| Nome do botão/link | Atividade/processo de destino     | Tipo     |
-|--------------------|-----------------------------------|----------|
-| Enviar pedido       | Enviar orçamento para o restaurante (Restaurante) | default |
 
 **Analisar Pedido (Restaurante)**
-| Campo                      | Tipo          | Restrições    | Valor default |
-|----------------------------|---------------|---------------|---------------|
-| Quantidade de convidados   | Número        |Não edítavel   |               |
-| Requisitos de menu         | Área de Texto |Não edítavel   |               |
-| Limite de orçamento        | Número        |Não edítavel   |               |
-| Data e Hora de envio       | Data e Hora   |Não edítavel   |               |
-| Tipo de menu               | Seleção única |Não edítavel   |               |
-| Descrição                  | Área de Texto |Não edítavel   |               |
+| Campo                     | Tipo           | Restrições               | Valor default |
+|---------------------------|----------------|--------------------------|---------------|
+| Nome                      | Caixa de Texto |  Não editavel            |               |
+| Ingrediente               | Caixa de Texto |  Não editavel            |               |
+| Preço                     | Número         |  Não editavel            |               |
+| Qts.                      | Número         |  Não editavel            |               |
+
 
 **Enviar orçamento para o Buffet (Restaurante)**
 | Campo                      | Tipo         | Restrições   | Valor default |
@@ -170,16 +168,5 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 |--------------------|-----------------------------------|----------|
 | Enviar orçamento    | Enviar orçamentos para o cliente (Gerente do Buffet) | default |
 
-**Confirmar com o Restaurante (Cliente)**
-| Campo                      | Tipo         | Restrições   | Valor default |
-|----------------------------|--------------|--------------|---------------|
-| Restaurante escolhido      | Seleção única | Obrigatório  |               |
-| Data de confirmação        | Data e Hora  | Obrigatório  |               |
-
-**Comandos**:
-
-| Nome do botão/link | Atividade/processo de destino     | Tipo     |
-|--------------------|-----------------------------------|----------|
-| Confirmar           | Finalizar processo               | default  |
 
 

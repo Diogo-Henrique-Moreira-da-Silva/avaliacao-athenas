@@ -125,7 +125,7 @@ input[type="text"]::placeholder {
 
 /* Botão de envio */
 button[type="submit"] {
-  background-color:#DCC291;
+  background-color:#c3ac81;
   color: #000000;
   border: none;
   border-radius: 20px;

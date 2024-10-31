@@ -18,7 +18,7 @@ body {
   padding: 40px;
   border-radius: 20px;
   width: 500px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
   max-height: 80vh;
   overflow: hidden;
   display: flex;
@@ -125,8 +125,8 @@ input[type="text"]::placeholder {
 
 /* Botão de envio */
 button[type="submit"] {
-  background-color: rgb(217, 175, 76);
-  color: #fefefe;
+  background-color:#DCC291;
+  color: #000000;
   border: none;
   border-radius: 20px;
   padding: 10px 20px;
@@ -138,4 +138,5 @@ button[type="submit"] {
 
 button[type="submit"]:hover {
   background-color: #997B49;
+  color: white;
 }

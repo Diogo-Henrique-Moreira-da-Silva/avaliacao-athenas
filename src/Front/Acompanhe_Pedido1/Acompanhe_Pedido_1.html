@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atenas Buffet - Acompanhe seus pedidos</title>
+    <link rel="stylesheet" href="Acompanhe_Pedido_1.css">
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo Atenas" class="logo">
+        <h1>Bem Vindo(a)!</h1>
+        <p>Acompanhe os seus pedidos!</p>
+    </header>
+    
+    <div class="content">
+        <div class="search-section">
+            <input type="text" id="searchBar" placeholder="Davi">
+            <button onclick="search()">🔍</button>
+            <div class="options">
+                <button id="eventButton" onclick="showForm('event')">Formulários de Evento</button>
+                <button id="menuButton" onclick="showForm('menu')">Formulários de Menu</button>
+            </div>
+        </div>
+
+        <div id="formEvent" class="form-box">
+            <h2>Formulário de Evento</h2>
+            <p>Cliente: Davi</p>
+            <p>Horário: 20:00</p>
+            <p>Data: 00/00/0000</p>
+            <p>Formatura</p>
+            <p>CEP: 00000-000</p>
+            <p>Duração: 5 Horas</p>
+            <p>100 convidados</p>
+        </div>
+
+        <div id="formMenu" class="form-box hidden">
+            <h2>Formulário de Menu</h2>
+            <p>Cliente: Davi</p>
+            <p>Restrições alimentares: </p>
+            <p>1200 pratos</p>
+        </div>
+    </div>
+
+    <script src="Acompanhe_Pedido_1.js"></script>
+</body>
+</html>

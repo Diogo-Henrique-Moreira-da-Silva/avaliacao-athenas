@@ -160,7 +160,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 | Campo           | Tipo             | Restrições                          | Valor default |
 |-----------------|------------------|-------------------------------------|---------------|
-| identificador   | Seleção única    | Cliente, BuffeT, Restaurante, Garçom|               |
+| identificador   | Seleção única    | Cliente, BuffeT, Garçom             |               |
 | nome completo   | Caixa de Texto   | Mínimo de 3 caracteres              |               |
 | e-mail          | Caixa de Texto   | Formato de e-mail                   |               |
 | senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
@@ -185,7 +185,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 | Campo           | Tipo             | Restrições                          | Valor default |
 |-----------------|------------------|-------------------------------------|---------------|
-| identificador   | Seleção única    | Cliente, BuffeT, Restaurante, Garçom|               |
+| identificador   | Seleção única    | Cliente, BuffeT, Garçom             |               |
 | e-mail          | Caixa de Texto   | Formato de e-mail                   |               |
 | senha           | Caixa de Texto   | Mínimo de 8 caracteres              |               |
 

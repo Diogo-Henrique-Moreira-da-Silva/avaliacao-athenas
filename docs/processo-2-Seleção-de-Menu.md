@@ -1,6 +1,7 @@
 ### 3.3.1 Processo 2 – Seleção do Menu
 
-![Seleção de Menu](https://github.com/user-attachments/assets/ada7812d-ca23-48d4-8102-13b9420e2806)
+![Seleção de Menu](https://github.com/user-attachments/assets/6f6c941b-6b3e-4528-96ca-696614518f71)
+
 
 ### Descrição Geral
 O processo de Seleção do Menu é uma etapa fundamental na organização de eventos, onde o cliente escolhe as opções de pratos e bebidas que serão servidos. Esse processo é conduzido pelo gerente do buffet e envolve a personalização do cardápio de acordo com as preferências e necessidades do cliente. O objetivo é garantir que as escolhas do menu estejam de acordo com o tema e o público do evento, oferecendo uma experiência gastronômica de qualidade.

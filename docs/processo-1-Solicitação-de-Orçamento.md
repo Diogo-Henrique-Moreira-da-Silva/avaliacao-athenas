@@ -234,3 +234,22 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
 | enviar          | Entrar em contato com o cliente| default  |
+
+**Analise de Orçamento**
+| Campo                      | Tipo            | Restrições  | Valor default |
+|----------------------------|-----------------|-------------|---------------|
+| Tipo de eventos            | Seleção única   | Não editavel|               |
+| data do evento             | Data            | Não editavel|               |
+| Horario                    | Data            | Não editavel|               |
+| duração do eventos         | Número          | Não editavel|               |
+| número de convidados       | Número          | Não editavel|               |
+| Estado                     | Caixa de Texto  | Não editavel|               |
+| cidade                     | Caixa de Texto  | Não editavel|               |
+| CEP                        | Número          | Não editavel|               |
+| Logradouro                 | Caixa de Texto  | Não editavel|               |
+| Bairro                     | Caixa de Texto  | Não editavel|               |
+| Numero                     | Número          | Não editavel|               |
+| Orçamento Maximo           | Numero          | Não editavel|               |
+| Orçamento para menu        | Seleção única   | Não editavel|               |
+| Equipamento e/ou estrutura | Seleção única   | Não editavel|               |
+| Outro serviço              | Seleção única   | Não editavel|               |

@@ -88,7 +88,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
 | Nome                      | Caixa de Texto |                          |               |
-| Ingrediente               | Caixa de Texto |                          |               |
+| Descrição                 | Caixa de Texto | Não Editavel             |               |
 | Possui alguma restriçao   | Caixa de Texto |                          |               |
 | Comentrarios adicionais   | Caixa de Texto |                          |               |
 | +                         | Seleção única  |                          |   +1          |

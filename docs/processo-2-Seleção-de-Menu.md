@@ -88,8 +88,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
 | Nome                      | Caixa de Texto |                          |               |
-| Ingrediente               | Caixa de Texto |                          |               |
-| Preço                     | Número         |                          |               |
+| Descrição                 | Caixa de Texto | Não Editavel             |               |
 | Possui alguma restriçao   | Caixa de Texto |                          |               |
 | Comentrarios adicionais   | Caixa de Texto |                          |               |
 | +                         | Seleção única  |                          |   +1          |
@@ -99,8 +98,7 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 | Nome do botão/link | Atividade/processo de destino       | Tipo     |
 |--------------------|-------------------------------------|----------|
-| Enviar formulário  | Analisar Formulário (Gerente do Buffet)| default|
-| Valor Total        | Calcula o preço total)              | default |
+| Enviar             | Envia formulario para o Banco de Dados| default|
 
 
 **Analisar formulário (Gerente do Buffet)**
@@ -108,8 +106,8 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
 | Nome                      | Caixa de Texto |  Não editavel            |               |
-| Ingrediente               | Caixa de Texto |  Não editavel            |               |
-| Preço                     | Número         |  Não editavel            |               |
+| Alguma restriçao          | Caixa de Texto |  Não editavel            |               |
+| Comentrarios adicionais   | Caixa de Texto |  Não editavel            |               |
 | Qts.                      | Número         |  Não editavel            |               |
 
 
@@ -138,20 +136,16 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
-| Nome Completo             | Caixa de Texto |  Não editavel            |               |
-| CPF                       | Caixa de Texto |  Não editavel            |               |
-| Nome do Restaurante       | Caixa de Texto |  Não editavel            |               |
+| Restaurante               | Caixa de Texto |  Não editavel             |               |
 | CNPJ                      | Número         |  Não editavel            |               |
-| CEP                       | Número         |  Não editavel            |               |
-| Rua                       | Número         |  Não editavel            |               |
-| Numero                    | Número         |  Não editavel            |               |
-| Telefone                  | Número         |  Não editavel            |               |
+| Endereço                  | Caixa de Texto |  Não editavel            |               |
+| Telefone do Restaurante   | Número         |  Não editavel            |               |
 | Preço                     | Número         |  Não editavel            |               |
 
 **Comandos**:
 
 | Nome do botão/link | Atividade/processo de destino         | Tipo     |
 |--------------------|---------------------------------------|----------|
-| Aceito             |                                       | default  |
-| Recusado           |                                       | default  |
+| Aceitar             | Muda Status no Banco de Dados        | default  |
+| Recusadar           | Muda Status no Banco de Dados        | default  |
 

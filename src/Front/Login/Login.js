@@ -40,11 +40,13 @@ async function register(event) {
     const nome = document.getElementById('nome').value;
     const email = document.querySelector('.sign-up-container input[placeholder="Email"]').value;
     const senha = document.querySelector('.sign-up-container input[placeholder="Senha"]').value;
-    const cpf = document.getElementById('cpf').value;
-    const cep = document.querySelector('.sign-up-container input[placeholder="CEP"]').value;
     const identificador = document.querySelector('.sign-up-container input[name="identificador"]:checked').value;
 
+    // Diferencia o campo de identificação entre CPF e CNPJ
+    const identificacao = identificador === "Buffet" ? { cnpj: document.getElementById('cpf').value } : { cpf: document.getElementById('cpf').value };
+    
     // Novos campos adicionados
+    const cep = document.querySelector('.sign-up-container input[placeholder="CEP"]').value;
     const rua = document.querySelector('.sign-up-container input[placeholder="Rua"]').value;
     const numero = document.querySelector('.sign-up-container input[placeholder="Número"]').value;
     const complemento = document.querySelector('.sign-up-container input[placeholder="Complemento"]').value;
@@ -57,7 +59,7 @@ async function register(event) {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
-                nome, email, senha, cpf, cep, identificador, rua, numero, complemento, telefone, bairro 
+                nome, email, senha, cep, identificador, rua, numero, complemento, telefone, bairro, ...identificacao 
             })
         });
 
@@ -76,8 +78,6 @@ async function register(event) {
     }
 }
 
-
-// Função para enviar os dados de login
 // Função para enviar os dados de login
 async function login(event) {
     event.preventDefault(); // Evita o comportamento padrão do formulário
@@ -97,13 +97,13 @@ async function login(event) {
 
         if (response.ok) {
             alert(result.message);
-            
-            // Salva o estado de login como string 'true'
-            localStorage.setItem('userLoggedIn', 'true');
-            console.log('Estado de login salvo:', localStorage.getItem('userLoggedIn'));
+
+            // Salva o ID do usuário no localStorage
+            localStorage.setItem('userId', result.userId);  // Salva o ID do usuário
+            console.log('ID do usuário salvo:', localStorage.getItem('userId'));
 
             // Redireciona para a página Home
-            window.location.href = "/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Home/Home.html";
+            window.location.href = "../Home/Home.html";
         } else {
             alert(result.message);
         }
@@ -113,6 +113,12 @@ async function login(event) {
     }
 }
 
+// Função de logout para remover o ID do usuário do localStorage
+function logout() {
+    localStorage.removeItem('userId');  // Remove o ID do usuário do localStorage
+    console.log('Usuário deslogado. ID removido do localStorage.');
+    window.location.href = "../Login/Login.html";  // Redireciona para a página de login
+}
 
 // Adiciona eventos de submit aos formulários
 document.querySelector('.sign-in-container form').addEventListener('submit', login);

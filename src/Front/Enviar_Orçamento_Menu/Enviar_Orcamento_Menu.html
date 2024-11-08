@@ -9,7 +9,7 @@
 <body>
 
   <div class="header">
-    <img src="/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Img/Athenas Buffet Logo.svg" alt="Logo Atenas" class="logo">
+    <img src="../Img/Athenas Buffet Logo.svg" alt="Logo Atenas" class="logo">
     <h1>Bem Vindo(a)!</h1>
     <p>Envie os orçamentos coletados para os seus clientes!</p>
   </div>
@@ -17,16 +17,18 @@
   <div class="form-container">
     <form id="budgetForm">
       <h2>INFORMAÇÕES DO CLIENTE</h2>
-      <input type="text" placeholder="Nome Completo*" required>
-      <input type="text" placeholder="CPF*" required>
+      <input type="text" id="nomeCliente" placeholder="Nome Completo*" required>
+      <input type="text" id="cpfCliente" placeholder="CPF*" required>
 
       <h2>INFORMAÇÕES DO RESTAURANTE</h2>
-      <input type="text" placeholder="Nome do Restaurante*" required>
-      <input type="text" placeholder="CNPJ*" required>
-      <input type="text" placeholder="CEP*" required>
-      <input type="text" placeholder="Rua*" required>
-      <input type="text" placeholder="Número*" required>
-      <input type="text" placeholder="Preço*" required>
+      <input type="text" id="nomeRestaurante" placeholder="Nome do Restaurante*" required>
+      <input type="text" id="cnpjRestaurante" placeholder="CNPJ*" required>
+      <input type="text" id="cepRestaurante" placeholder="CEP*" required>
+      <input type="text" id="ruaRestaurante" placeholder="Rua*" required>
+      <input type="text" id="numeroRestaurante" placeholder="Número*" required>
+      <input type="text" id="telefoneRestaurante" placeholder="Telefone*" required>
+      <input type="text" id="precoRestaurante" placeholder="Preço*" required>
+
 
       <button type="submit">ADICIONAR</button>
     </form>

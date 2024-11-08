@@ -1,6 +1,7 @@
 ### 3.3.1 Processo 2 – Seleção do Menu
 
-![Seleção de Menu](https://github.com/user-attachments/assets/ada7812d-ca23-48d4-8102-13b9420e2806)
+![Seleção de Menu](https://github.com/user-attachments/assets/6f6c941b-6b3e-4528-96ca-696614518f71)
+
 
 ### Descrição Geral
 O processo de Seleção do Menu é uma etapa fundamental na organização de eventos, onde o cliente escolhe as opções de pratos e bebidas que serão servidos. Esse processo é conduzido pelo gerente do buffet e envolve a personalização do cardápio de acordo com as preferências e necessidades do cliente. O objetivo é garantir que as escolhas do menu estejam de acordo com o tema e o público do evento, oferecendo uma experiência gastronômica de qualidade.
@@ -112,61 +113,45 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 | Qts.                      | Número         |  Não editavel            |               |
 
 
-**Postar busca por Restaurante (Gerente do Buffet)**
-| Campo                      | Tipo          | Restrições   | Valor default |
-|----------------------------|---------------|--------------|---------------|
-| Pesquisar um Restaurante   | Caixa de texto|              |               |
+**Enviar Orçamentos**
 
-**Comandos**:
-
-| Nome do botão/link | Atividade/processo de destino     | Tipo     |
-|--------------------|-----------------------------------|----------|
-| Mais Restaurantes  | Enviar orçamento para o restaurante | default |
-| Pesquisar          | Filtrar restaurantes             | default |
-
-**Analisar Pedido (Restaurante)**
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
-| Nome                      | Caixa de Texto |  Não editavel            |               |
-| Ingrediente               | Caixa de Texto |  Não editavel            |               |
-| Preço                     | Número         |  Não editavel            |               |
-| Qts.                      | Número         |  Não editavel            |               |
-
-
-**Escolher o Restaurante (Cliente)**
-
-| Campo                   | Tipo         | Restrições   | Valor default |
-|-------------------------|--------------|--------------|---------------|
-| Nome                    | Numero |  Não editavel       |               |
-| Entrada                 | Numero | Não editavel                 |               |
-| Acompanhamento          | Numero |   Não editavel               |               |
-| Prato Principais        | Numero |   Não editavel               |               |
-| Bebidas                 | Numero |   Não editavel               |               |
-| Sobremesa               | Numero |    Não editavel              |               |
-| Preço Total             | Numero |    Não editavel              |               |
+| Nome Completo             | Caixa de Texto |                          |               |
+| CPF                       | Caixa de Texto |                          |               |
+| Nome do Restaurante       | Caixa de Texto |                          |               |
+| CNPJ                      | Número         |                          |               |
+| CEP                       | Número         |                          |               |
+| Rua                       | Número         |                          |               |
+| Numero                    | Número         |                          |               |
+| Telefone                  | Número         |                          |               |
+| Preço                     | Número         |                          |               |
 
 **Comandos**:
 
-| Nome do botão/link | Atividade/processo de destino     | Tipo     |
-|--------------------|-----------------------------------|----------|
-| Confirmar restaurante | Confirmar com o restaurante  | default |
-| Rejeita restaurante | rejeitar orçamento o restaurante  | default |
+| Nome do botão/link | Atividade/processo de destino         | Tipo     |
+|--------------------|---------------------------------------|----------|
+| Adicionar          |Envia dados para o Banco de Dados      | default  |
 
 
-**Analisar Pedido (Restaurante)**
+**Escolher Orçamentos**
+
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
-| Nome                      | Caixa de Texto |  Não editavel            |               |
-| Ingrediente               | Caixa de Texto |  Não editavel            |               |
+| Nome Completo             | Caixa de Texto |  Não editavel            |               |
+| CPF                       | Caixa de Texto |  Não editavel            |               |
+| Nome do Restaurante       | Caixa de Texto |  Não editavel            |               |
+| CNPJ                      | Número         |  Não editavel            |               |
+| CEP                       | Número         |  Não editavel            |               |
+| Rua                       | Número         |  Não editavel            |               |
+| Numero                    | Número         |  Não editavel            |               |
+| Telefone                  | Número         |  Não editavel            |               |
 | Preço                     | Número         |  Não editavel            |               |
-| Qts.                      | Número         |  Não editavel            |               |
-
 
 **Comandos**:
 
-| Nome do botão/link | Atividade/processo de destino     | Tipo     |
-|--------------------|-----------------------------------|----------|
-| Enviar orçamento    | Enviar orçamentos para o cliente (Gerente do Buffet) | default |
-
-
+| Nome do botão/link | Atividade/processo de destino         | Tipo     |
+|--------------------|---------------------------------------|----------|
+| Aceito             |                                       | default  |
+| Recusado           |                                       | default  |
 

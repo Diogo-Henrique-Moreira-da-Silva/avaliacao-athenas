@@ -5,6 +5,15 @@ public class UserCredentials {
     private String password;
     private String identificador;
 
+    // Construtores
+    public UserCredentials() {}
+
+    public UserCredentials(String email, String password, String identificador) {
+        this.email = email;
+        this.password = password;
+        this.identificador = identificador;
+    }
+
     // Getters e Setters
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }

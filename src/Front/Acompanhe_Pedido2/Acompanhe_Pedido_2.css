@@ -184,3 +184,21 @@ footer {
     color: #c59d6d;
 }
 
+.orcamento-container {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+}
+
+.orcamento-container h3 {
+    color: #1a2b3c;
+    margin-bottom: 10px;
+}
+
+.orcamento-container .price {
+    font-weight: bold;
+    color: #b38b59;
+    text-align: right;
+}

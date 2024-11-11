@@ -6,6 +6,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    console.log("ID do cliente logado:", idCliente);
+
+    // Função para buscar os orçamentos do cliente
     function fetchOrcamentos() {
         console.log("Buscando orçamentos para o cliente com ID:", idCliente);
 
@@ -27,33 +30,59 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
+    // Função para exibir os orçamentos na página
     function displayOrcamentos(orcamentos) {
         const resultDiv = document.getElementById('result');
-        resultDiv.innerHTML = ''; // Limpa o conteúdo anterior
+        resultDiv.innerHTML = ''; 
+
         console.log("Orçamentos recebidos para exibir:", orcamentos);
 
         if (orcamentos.length === 0) {
             resultDiv.textContent = "Nenhum orçamento encontrado.";
-            resultDiv.style.display = 'block';
+            resultDiv.style.display = "block"; 
             return;
         }
 
-        resultDiv.style.display = 'block';
-
         orcamentos.forEach(orcamento => {
             const orcamentoDiv = document.createElement('div');
-            orcamentoDiv.classList.add('orcamento-container');
-
+            orcamentoDiv.classList.add('orcamento');
             orcamentoDiv.innerHTML = `
-                <h3>Restaurante: ${orcamento.nomeRestaurante}</h3>
-                <p><strong>CNPJ:</strong> ${orcamento.cnpjRestaurante}</p>
-                <p><strong>Endereço:</strong> ${orcamento.ruaRestaurante}, ${orcamento.numeroRestaurante} - CEP: ${orcamento.cepRestaurante}</p>
+                <h3>Nome do Restaurante: ${orcamento.nomeRestaurante}</h3>
+                <p><strong>CNPJ do Restaurante:</strong> ${orcamento.cnpjRestaurante}</p>
+                <p><strong>Endereço do Restaurante:</strong> ${orcamento.ruaRestaurante}, ${orcamento.numeroRestaurante} - CEP: ${orcamento.cepRestaurante}</p>
                 <p><strong>Telefone do Restaurante:</strong> ${orcamento.telefoneRestaurante}</p>
-                <p class="price"><strong>Preço:</strong> R$ ${orcamento.precoRestaurante}</p>
+                <p><strong>Preço:</strong> R$ ${orcamento.precoRestaurante}</p>
+                <p><strong>Status:</strong> ${orcamento.status || "Pendente"}</p>
+                <button class="aceitar" onclick="atualizarStatus(${orcamento.idorcamentoRestaurante}, 'Aceito')">Aceitar</button>
+                <button class="recusar" onclick="atualizarStatus(${orcamento.idorcamentoRestaurante}, 'Recusado')">Recusar</button>
             `;
             resultDiv.appendChild(orcamentoDiv);
         });
+
+        resultDiv.style.display = "block"; 
     }
 
+    // Função para atualizar o status do orçamento
+    window.atualizarStatus = function (idOrcamento, novoStatus) {
+        fetch(`http://localhost:8080/api/orcamentos/${idOrcamento}/atualizarStatus?status=${novoStatus}`, {
+            method: 'POST'
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erro ao atualizar o status');
+                }
+                return response.text();
+            })
+            .then(message => {
+                alert(message);
+                fetchOrcamentos(); // Recarrega os orçamentos após atualizar o status
+            })
+            .catch(error => {
+                console.error('Erro ao atualizar o status:', error);
+                alert("Erro ao atualizar o status.");
+            });
+    };
+
+    // Chama a função para buscar os orçamentos
     fetchOrcamentos();
 });

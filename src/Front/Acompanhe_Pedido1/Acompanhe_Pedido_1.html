@@ -8,66 +8,65 @@
 </head>
 <body>
     <header>
-        <img src="/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Img/Athenas Buffet Logo.svg" alt="Logo Atenas" class="logo">
+        <img src="../Img/Athenas Buffet Logo.svg" alt="Logo Atenas" class="logo">
         <h1>Bem Vindo(a)!</h1>
-        <p>Acompanhe os seus pedidos!</p>
     </header>
     
     <div class="content">
-        <div class="search-section">
-            <input type="text" id="searchBar" placeholder="Davi">
-            <button onclick="search()">🔍</button>
-            <div class="options">
-                <button id="eventButton" onclick="showForm('event')">Formulários de Evento</button>
-                <button id="menuButton" onclick="showForm('menu')">Formulários de Menu</button>
+        <div class="search-and-form">
+            <div class="search-section">
+                <input type="text" id="searchBar" placeholder="Davi">
+                <button onclick="search()">🔍</button>
+                <div class="options">
+                    <label>
+                        <input type="radio" name="formOption" onclick="showForm('event')"> Formulários de Evento
+                    </label>
+                    <label>
+                        <input type="radio" name="formOption" onclick="showForm('menu')"> Formulários de Menu
+                    </label>
+                    <label>
+                        <input type="radio" name="formOption" onclick="showForm('candidatos')"> Vagas e Candidatos
+                    </label>
+                </div>
             </div>
-        </div>
 
-        <div id="formEvent" class="form-box">
-            <h2>Formulário de Evento</h2>
-            <p>Cliente: Davi</p>
-            <p>Horário: 20:00</p>
-            <p>Data: 00/00/0000</p>
-            <p>Formatura</p>
-            <p>CEP: 00000-000</p>
-            <p>Duração: 5 Horas</p>
-            <p>100 convidados</p>
-        </div>
+            <div id="formEvent" class="form-box hidden">
+                <h2>Formulário de Evento</h2>
+                <p><strong>Cliente:</strong> Davi</p>
+                <p><strong>Horário:</strong> 20:00</p>
+                <p><strong>Data:</strong> 00/00/0000</p>
+                <p><strong>Tipo:</strong> Formatura</p>
+                <p><strong>CEP:</strong> 00000-000</p>
+                <p><strong>Duração:</strong> 5 Horas</p>
+                <p><strong>Convidados:</strong> 100 convidados</p>
+            </div>
 
-        <div id="formMenu" class="form-box hidden">
-            <h2>Formulário de Menu</h2>
-            <p>Cliente: Davi</p>
-            <p>Restrições alimentares: </p>
-            <p>1200 pratos</p>
+            <div id="formMenu" class="form-box hidden">
+                <h2>Formulário de Menu</h2>
+                <p><strong>Cliente:</strong> Davi</p>
+                <p><strong>Restrições alimentares:</strong> Nenhuma</p>
+                <p><strong>Quantidade:</strong> 1200 pratos</p>
+            </div>
+
+            <div id="formCandidatos" class="form-box hidden">
+                <button onclick="window.location.href='../FormularioVaga/FormularioVaga.html'" class="publicar-vagas-button">Publicar Vagas</button>
+                <div id="candidatosContainer">
+                </div>
+            </div>
         </div>
     </div>
 
-    <script src="Acompanhe_Pedido_1.js"></script>
-
     <footer>
-        <div class="footer-content">
-          <div class="footer-left">
-            <img src="../Img/Athenas Buffet Logo.svg" alt="Logo Athenas" class="footer-logo">
-            <div class="footer-icons">
-              <a href="#" class="icon-button"><img src="../Img/Home/whatsapp.svg" alt="WhatsApp" class="icon"></a>
-              <a href="#" class="icon-button"><img src="../Img/Home/mail.svg" alt="Email" class="icon"></a>
-              <a href="https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2024-2-ti2-3687100-atenasbuffet/tree/main" class="icon-button"><img src="../Img/Home/github (2).svg" alt="Github" class="icon"></a>
-            </div>
-          </div>
-          <div class="footer-center">
-            <h2>Pronto para o Evento dos</h2>
-            <h2> seus Sonhos?</h2>
-            <p class="frase">Entre em contato e deixe-nos transformar</p>
-            <p class="frase"> seu evento em uma realidade!</p>
-          </div>
-          <div class="footer-right">
-            <ul>
-              <li><a href="#sobre">Sobre o Athenas</a></li>
-              <li><a href="#servicos">Nossos Serviços</a></li>
-              <li><a href="#depoimentos">Depoimentos</a></li>
-            </ul>
-          </div>
+        <img src="../Img/Athenas Buffet Logo.svg" alt="Logo Atenas" class="footer-logo">
+        <p>Pronto para o Evento dos Seus Sonhos?</p>
+        <p>Entre em contato e deixe-nos transformar seu momento em uma celebração inesquecível!</p>
+        <div class="footer-links">
+            <a href="#">Sobre o Athenas</a>
+            <a href="#">Nossos Serviços</a>
+            <a href="#">Depoimento</a>
         </div>
-      </footer>
+    </footer>
+
+    <script src="Acompanhe_Pedido_1.js"></script>
 </body>
 </html>

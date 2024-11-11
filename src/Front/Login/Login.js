@@ -98,9 +98,11 @@ async function login(event) {
         if (response.ok) {
             alert(result.message);
 
-            // Salva o ID do usuário no localStorage
+            // Salva o ID do usuário e o status de login no localStorage
             localStorage.setItem('userId', result.userId);  // Salva o ID do usuário
-            console.log('ID do usuário salvo:', localStorage.getItem('userId'));
+            localStorage.setItem('userIdentifier', identificador);  // Salva o identificador do usuário
+            localStorage.setItem('userLoggedIn', 'true'); // Define o status de login como 'true'
+            console.log('ID e identificador do usuário salvos:', localStorage.getItem('userId'), localStorage.getItem('userIdentifier'));
 
             // Redireciona para a página Home
             window.location.href = "../Home/Home.html";

@@ -477,3 +477,40 @@ footer {
         height: 32px;
     }
 }
+
+.client-options {
+    list-style: none;
+    position: absolute;
+    top: 100%; /* Aparece logo abaixo do botão */
+    left: 0;
+    background-color: #12243A; /* Cor de fundo para o menu */
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    display: none; /* Inicialmente oculto */
+    padding: 10px 0;
+    z-index: 10;
+    width: 150px;
+}
+
+.client-options li {
+    padding: 10px;
+    text-align: left;
+}
+
+.client-options li a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+}
+
+.client-options li a:hover {
+    background-color: #D4B380; /* Muda a cor de fundo ao passar o mouse */
+    color: #12243A;
+    padding: 10px;
+}
+
+/* Exibe o menu quando o botão ou a lista é focado ou o mouse está sobre eles */
+.client-area-container:hover .client-options,
+.client-area-container:focus-within .client-options {
+    display: block;
+}

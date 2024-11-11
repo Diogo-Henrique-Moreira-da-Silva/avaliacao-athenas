@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -66,6 +67,35 @@ public class OrcamentoRestauranteController {
     @GetMapping("/orcamentos/cliente")
     public ResponseEntity<List<OrcamentoRestaurante>> getOrcamentosByClienteId(@RequestParam Long idCliente) {
         List<OrcamentoRestaurante> orcamentos = orcamentoRestauranteRepository.findByIdCliente(idCliente);
+        
+        // Log para verificar os orçamentos encontrados
+        if (orcamentos.isEmpty()) {
+            logger.info("Nenhum orçamento encontrado para o cliente com ID: {}", idCliente);
+        } else {
+            logger.info("Orçamentos encontrados para o cliente com ID {}: {}", idCliente, orcamentos);
+        }
+        
         return ResponseEntity.ok(orcamentos);
+    }
+
+    @PostMapping("/orcamentos/{id}/atualizarStatus")
+    public ResponseEntity<String> atualizarStatusOrcamento(
+            @PathVariable Long id,
+            @RequestParam String status) {
+        
+        logger.info("Iniciando atualização de status para o orçamento com ID: {} para status: {}", id, status);
+        
+        Optional<OrcamentoRestaurante> orcamentoOptional = orcamentoRestauranteRepository.findById(id);
+        
+        if (orcamentoOptional.isPresent()) {
+            OrcamentoRestaurante orcamento = orcamentoOptional.get();
+            orcamento.setStatus(status);
+            orcamentoRestauranteRepository.save(orcamento);
+            logger.info("Status atualizado com sucesso para o orçamento com ID: {} para status: {}", id, status);
+            return ResponseEntity.ok("Status atualizado com sucesso para: " + status);
+        } else {
+            logger.warn("Orçamento com ID {} não encontrado para atualização de status.", id);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Orçamento não encontrado");
+        }
     }
 }

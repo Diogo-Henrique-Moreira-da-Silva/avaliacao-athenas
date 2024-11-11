@@ -6,8 +6,8 @@ _Usar o seguinte modelo:_
 
 | **Indicador** | **Objetivos** | **Descrição** | **Fonte de dados** | **Fórmula de cálculo** |
 | ---           | ---           | ---           | ---             | ---             |
-| Percentual de reclamações | Avaliar quantitativamente as reclamações | Percentual de reclamações em relação ao total de atendimentos | Tabela Reclamações | número total de reclamações / número total de atendimentos |
-| Taxa de requisições atendidas | Melhorar a prestação de serviços medindo a porcentagem de requisições atendidas| Mede a % de requisições atendidas na semana | Tabela Solicitações | (número de requisições atendidas / número total de requisições) * 100 |
-| Taxa de entrega de material | Manter controle sobre os materiais que estão sendo entregues | Mede % de material entregue dentro do mês | Tabela Pedidos | (número de pedidos entregues / número total de pedidos) * 100 |
+| Percentual de avaliações positivas | Avaliar a satisfação dos clientes em relação aos serviços prestados | Percentual de avaliações positivas em relação ao total de avaliações recebidas | Tabela Feedback | (número de avaliações maiores que 3 / número total de avaliações) * 100 |
+| Percentual de orçamentos aceitos | Avaliar a aceitação dos orçamentos oferecidos | Percentual de orçamentos aceitos em relação ao total de orçamentos enviados | Tabela Orçamentos |  (número de orçamentos aceitos / número total de orçamentos) * 100 |
+| Percentual de candidaturas aprovadas | Avaliar a taxa de sucesso das candidaturas|Percentual de candidaturas aprovadas em relação ao total de candidaturas recebidas | Tabela Candidaturas |  (número de candidaturas aprovadas / número total de candidaturas) * 100 |
 
 _Obs.: todas as informações para gerar os indicadores devem estar no modelo relacional._

@@ -143,17 +143,19 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Campo           | Tipo             | Restrições                          | Valor default |
 |-----------------|------------------|-------------------------------------|---------------|
 | Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
-| Nossos Serviços | Caixa de Texto   | Casamento, Formatura, Aniversario, Eventos Corporativos, Confraternizações|               |
+| Nossos Serviços | Imagens e Caixa de Texto   | Casamento, Formatura, Aniversario, Eventos Corporativos, Confraternizações|               |
 | Depoimentos     | Caixa de Texto   | Não editavel                        |               |
 | Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
 
-| Comandos        | Destino                              | Tipo     |
-|-----------------|--------------------------------------|----------|
-| Área do Cliente | Início do processo de login/Registro | default  |
-| Sobre o Athenas | Rolagem da pagina                    | default  |
-| Nossos Serviços | Rolagem da pagina                    | default  |
-| Depoimentos     | Rolagem da pagina                    | default  |
-| Inscrever-me    | Início do processo de login/Registro | default  |
+| Comandos        | Destino                                    | Tipo     |
+|-----------------|--------------------------------------------|----------|
+| Área do Cliente | Início do processo de login/Registro       | default  |
+| Sobre o Athenas | Rolagem da pagina                          | default  |
+| Nossos Serviços | Rolagem da pagina                          | default  |
+| Depoimentos     | Rolagem da pagina                          | default  |
+| Inscrever-me    | Início do processo de login/Registro       | default  |
+| Logout          | Apaga dados do LocalStorage                | default  |
+| Acompanhar      | Redireciona para a pagina de acompanhamento| default  |
 
 
 **Realizar cadastro**

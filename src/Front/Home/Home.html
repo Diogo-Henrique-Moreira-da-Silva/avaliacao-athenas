@@ -35,11 +35,14 @@
 
     <div class="client-area-container" style="position: relative;">
       <button id="clientAreaButton" class="btn btn-custom ms-3 d-flex align-items-center">
-          <img src="../Img/Home/user.svg" 
-               alt="User-image" width="32px" height="32px" class="me-2">
+          <img src="../Img/Home/user.svg" alt="User-image" width="32px" height="32px" class="me-2">
           Área do Cliente
       </button>
-    </div>
+      <ul id="clientOptions" class="client-options" style="display: none;">
+        <li><a href="#" onclick="redirectToAcompanhe()">Acompanhar</a></li>
+          <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+  </div>    
   </div>
 </nav>
 

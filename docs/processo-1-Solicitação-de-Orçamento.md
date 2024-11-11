@@ -143,7 +143,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Campo           | Tipo             | Restrições                          | Valor default |
 |-----------------|------------------|-------------------------------------|---------------|
 | Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
-| Nossos Serviços | Caixa de Texto   | Casamento, Formatura, Aniversario, Eventos Corporativos, Confraternizações|               |
+| Nossos Serviços | Imagens e Caixa de Texto   | Casamento, Formatura, Aniversario, Eventos Corporativos, Confraternizações|               |
 | Depoimentos     | Caixa de Texto   | Não editavel                        |               |
 | Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
 

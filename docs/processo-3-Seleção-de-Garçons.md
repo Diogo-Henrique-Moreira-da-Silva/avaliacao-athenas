@@ -49,7 +49,7 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 
 # Processo de Seleção de Garçons
 
-### Atividade: Preencher formulário de procura
+### Atividade: Formulário de procura
 - **Responsável**: Gerente do Buffet
 - **Descrição**: Criar um documento formal com os requisitos e expectativas para a vaga de garçom, que servirá como base para as próximas etapas do processo de seleção.
 - **Entrada**: Nenhuma (a atividade inicia o processo).
@@ -62,7 +62,7 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 
 ---
 
-### Atividade: Publicar vaga
+### Atividade: Analisar vaga
 - **Responsável**: Gerente do Buffet
 - **Descrição**: Divulgar a vaga de garçom utilizando as informações do formulário de procura para atrair candidatos.
 - **Entrada**: Formulário de procura preenchido.
@@ -109,98 +109,82 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 
 _Os tipos de dados a serem utilizados são:_
 
-_* **Área de texto** - campo texto de múltiplas linhas_
-
-_* **Caixa de texto** - campo texto de uma linha_
-
-_* **Número** - campo numérico_
-
-_* **Data** - campo do tipo data (dd-mm-aaaa)_
-
-_* **Hora** - campo do tipo hora (hh:mm:ss)_
-
-_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
-
-_* **Imagem** - campo contendo uma imagem_
-
-_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
-
-_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
-
-_* **Arquivo** - campo de upload de documento_
-
-_* **Link** - campo que armazena uma URL_
-
-_* **Tabela** - campo formado por uma matriz de valores_
 
 ### Preencher Formulário de Procura (Gerente Buffet)
 
-| Campo                  | Tipo           | Restrições            | Valor Default |
-|------------------------|----------------|-----------------------|---------------|
-| Nome                   | Caixa de Texto | Obrigatório           | -             |
-| E-mail                 | Caixa de Texto | Formato de E-mail     | -             |
-| Data do evento         | Data           | Obrigatório           | -             |
-| Hora do evento         | Hora           | -                     | -             |
-| Quantidade de convidados | Número        | Obrigatório           | -             |
-| Tipo de menu           | Seleção única  | -                     | -             |
-| Observações            | Área de Texto  | -                     | -             |
+| Campo                       | Tipo           | Restrições            | Valor Default |
+|-----------------------------|----------------|-----------------------|---------------|
+| Idade Minima                | Caixa de texto |                       |               |
+| Cargo                       | Caixa de Texto |                       |               |
+| Descrição da Vaga de Emprego| Área de texto  |                       |               |
+| Experiência Prévia          | Área de texto  |                       |               |
+| Qualificações Procuradas    | Área de texto  |                       |               |
+| Atuação                     | Área de texto  |                       |               |
+| Data e Jornada de Trabalho  | Caixa de Texto |                       |               |
+| Atuação                     | Área de texto  |                       |               |
+| CEP                         | Caixa de Texto |                       |               |
+| Bairro                      | Caixa de Texto |                       |               |
+| Rua                         | Caixa de Texto |                       |               |
+| Número                      | Caixa de Texto |                       |               |
+| Salário                     | Caixa de Texto |                       |               |
+| Benefícios                  | Caixa de Texto |                       |               |
+
 
 **Comandos:**
 
-| Nome do botão/link    | Atividade/processo de destino          | Tipo   |
+| Nome do botão/link    | Destino                                | Tipo   |
 |-----------------------|----------------------------------------|--------|
-| Enviar formulário     | Analisar Formulário (Gerente do Buffet) | default|
+| Publicar Vaga         | Analisar Vaga                          | default|
+| Busca                 | Encontra palavra                       | default|
 
-### Escolher o Restaurante (Cliente)
 
-| Campo                  | Tipo           | Restrições            | Valor Default |
-|------------------------|----------------|-----------------------|---------------|
-| Restaurante preferido  | Seleção única  | -                     | -             |
-| Condições especiais    | Área de Texto  | -                     | -             |
+### Analisar Vaga
 
-**Comandos:**
+| Campo                       | Tipo           | Restrições            | Valor Default |
+|-----------------------------|----------------|-----------------------|---------------|
+| Cargo                       | Não Editavel   |                       |               |
+| Idade Minima                | Não Editavel   |                       |               |
+| Buffet                      | Não Editavel   |                       |               |
+| Descrição da Vaga de Emprego| Não Editavel   |                       |               |
+| Experiência Prévia          | Não Editavel   |                       |               |
+| Qualificações Procuradas    | Não Editavel   |                       |               |
+| Atuação                     | Não Editavel   |                       |               |
+| Data e Jornada de Trabalho  | Não Editavel   |                       |               |
+| Atuação                     | Não Editavel   |                       |               |
+| Endereço                    | Não Editavel   |                       |               |
+| Salário                     | Não Editavel   |                       |               |
+| Benefícios                  | Não Editavel   |                       |               |
+| Status                      | Não Editavel   |                       |               |
 
-| Nome do botão/link    | Atividade/processo de destino           | Tipo   |
-|-----------------------|-----------------------------------------|--------|
-| Confirmar restaurante | Confirmar com o restaurante (Gerente Buffet) | default|
 
-### Postar busca por Restaurante (Gerente Buffet)
-
-| Campo                  | Tipo           | Restrições            | Valor Default |
-|------------------------|----------------|-----------------------|---------------|
-| Requisitos de menu     | Área de Texto  | -                     | -             |
-| Limite de orçamento    | Número         | -                     | -             |
-| Data e Hora de envio   | Data e Hora    | -                     | -             |
-
-**Comandos:**
-
-| Nome do botão/link | Atividade/processo de destino                   | Tipo   |
-|--------------------|-------------------------------------------------|--------|
-| Enviar pedido      | Enviar orçamento para o restaurante (Restaurante) | default|
-
-### Enviar orçamento para o Buffet (Restaurante)
-
-| Campo                   | Tipo           | Restrições            | Valor Default |
-|-------------------------|----------------|-----------------------|---------------|
-| Valor do orçamento      | Número         | -                     | -             |
-| Condições de pagamento  | Área de Texto  | -                     | -             |
-| Arquivo de proposta     | Arquivo        | Formatos: PDF, DOCX   | -             |
 
 **Comandos:**
+| Nome do botão/link | Atividade/processo de destino                    | Tipo   |
+|--------------------|--------------------------------------------------|--------|
+| Candidatar-se      | Envia candidatura para o Banco de Dados          | default|
+| Busca              | Encontra palavra                                 | default|
 
-| Nome do botão/link    | Atividade/processo de destino             | Tipo   |
-|-----------------------|-------------------------------------------|--------|
-| Enviar orçamento      | Enviar orçamentos para o cliente (Gerente do Buffet) | default|
 
-### Confirmar com o Restaurante (Cliente)
 
-| Campo                  | Tipo           | Restrições            | Valor Default |
-|------------------------|----------------|-----------------------|---------------|
-| Restaurante escolhido  | Seleção única  | Obrigatório           | -             |
-| Data de confirmação    | Data e Hora    | Obrigatório           | -             |
+### Analisar Candidatura
+
+| Campo                       | Tipo           | Restrições            | Valor Default |
+|-----------------------------|----------------|-----------------------|---------------|
+| Cargo                       | Não Editavel   |                       |               |
+| Descrição da Vaga de Emprego| Não Editavel   |                       |               |
+| Data e Jornada de Trabalho  | Não Editavel   |                       |               |
+| Endereço                    | Não Editavel   |                       |               |
+| Nome                        | Não Editavel   |                       |               |
+| Telefone                    | Não Editavel   |                       |               |
+| Status                      | Não Editavel   |                       |               |
+
 
 **Comandos:**
+| Nome do botão/link | Atividade/processo de destino                    | Tipo   |
+|--------------------|--------------------------------------------------|--------|
+| Publicar Vaga      | Redidreciona para o formulario                   | default|
+| Fechar Vaga        | Muda os status da vaga no Banco de Dados         | default|
+| Aceitar            | Muda os status da candidatura no Banco de Dados  | default|
+| Recusar            | Muda os status da candidatura no Banco de Dados  | default|
 
-| Nome do botão/link    | Atividade/processo de destino | Tipo   |
-|-----------------------|-------------------------------|--------|
-| Confirmar             | Finalizar processo            | default|
+

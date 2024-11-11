@@ -24,7 +24,7 @@ public class OrcamentoRestaurante {
     private String precoRestaurante;
     private Long idBuffet;
     private Long idCliente;
-
+    private String Status;
 
     // Getters e Setters
     public Long getIdBuffet() {
@@ -121,4 +121,13 @@ public class OrcamentoRestaurante {
     public void setPrecoRestaurante(String precoRestaurante) {
         this.precoRestaurante = precoRestaurante;
     }
+    
+    public String getStatus() {
+        return Status;
+    }
+
+    public void setStatus(String Status) {
+        this.Status = Status;
+    }
+
 }

@@ -17,6 +17,7 @@
 .Inicio {
     background-color: #DCC291;
     padding: 50px 0;
+    margin-bottom: 20px;
   }
   
   .Inicio h2 {
@@ -26,6 +27,7 @@
     font-family: Amandine;
     font-size: 50px;
     font-style: bold;
+    text-align: center;
   }
   
   .Inicio blockquote {
@@ -33,6 +35,7 @@
     color: white;
     font-family: Cocogoose, sans-serif; /* Use a fonte que preferir */
     margin-top: -50px;
+    text-align: center;
 
   }
   .depoimento {
@@ -50,21 +53,24 @@
   }
 
 /* Barra de Pesquisa */
+
 .search-bar {
+    margin-top: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50px;
+    border: 2px solid #12243A; /* Contorno da barra */
+    border-radius: 30px; /* Contorno arredondado */
     padding: 10px;
     width: 60%;
     margin: 0 auto;
-    background-color: transparent; /* Fundo invisível */
+    background-color: transparent;
 }
 
 .search-input {
     border: none;
     outline: none;
-    background-color: transparent; /* Invisível */
+    background-color: transparent;
     width: 90%;
     font-size: 1.2rem;
     padding-left: 10px;
@@ -77,40 +83,51 @@
     margin-left: -40px;
 }
 
+
 /* Estilo dos Cards */
 .buffet-card {
+    margin-top: 20px;
     display: flex;
+    flex-direction: column;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s ease;
-    margin-bottom: 20px;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+    width: 200px; /* Tamanho reduzido do card */
+    cursor: pointer;
 }
 
 .buffet-card:hover {
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
 }
 
+.buffet-card.selected {
+    border-color: #1f355e;
+    box-shadow: 0px 0px 10px rgba(31, 53, 94, 0.5);
+    transform: scale(1.05);
+}
+
+
 .buffet-img {
-    width: 50%;
+    width: 100%;
+    height: 100px;
     object-fit: cover;
 }
 
 .buffet-info {
-    padding: 15px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 50%;
 }
 
 .buffet-info h5 {
     font-weight: bold;
     margin-bottom: 10px;
     font-size: 1.2rem;
-    font-family: Amandine, sans-serif;
 }
+
 
 .buffet-details {
     display: flex;
@@ -123,12 +140,7 @@
     align-items: center;
     margin: 0;
     font-size: 0.9rem;
-    font-family: Cocogoose, sans-serif;
     font-weight: bold;
-}
-
-.buffet-details img {
-    margin-right: 8px;
 }
 
 
@@ -149,6 +161,21 @@
     width: auto; /* Largura ajustada automaticamente */
     height: auto;
     text-align: center;
+}
+
+.btn-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente, se necessário */
+}
+
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
 }
 
 

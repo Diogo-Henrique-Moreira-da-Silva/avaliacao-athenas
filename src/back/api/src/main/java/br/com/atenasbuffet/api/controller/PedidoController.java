@@ -1,8 +1,8 @@
-package br.com.atenasbuffet.api.service;
+package br.com.atenasbuffet.api.controller;
 
-import com.exemplo.model.Evento;
-import com.exemplo.model.Menu;
-import com.exemplo.service.PedidoService;
+import br.com.atenasbuffet.api.model.Evento;
+import br.com.atenasbuffet.api.model.Menu;
+import br.com.atenasbuffet.api.service.PedidoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

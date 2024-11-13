@@ -1,6 +1,6 @@
 package br.com.atenasbuffet.api.service;
 
-import com.exemplo.model.MenuItem;
+import br.com.atenasbuffet.api.model.MenuItem;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;

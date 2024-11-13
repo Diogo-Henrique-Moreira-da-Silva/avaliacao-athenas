@@ -41,7 +41,7 @@ function redirectToAcompanhe() {
     const userIdentifier = localStorage.getItem('userIdentifier');
 
     if (userIdentifier === 'Cliente') {
-        window.location.href = '../Cliente/Acompanhe.html';
+        window.location.href = '../Acompanhe_Pedido2/Acompanhe_Pedido_2.html';
     } else if (userIdentifier === 'Buffet') {
         window.location.href = '../Acompanhe_Pedido1/Acompanhe_Pedido_1.html';
     } else if (userIdentifier === 'Garcom') {

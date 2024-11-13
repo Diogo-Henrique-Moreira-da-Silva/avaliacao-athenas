@@ -48,7 +48,7 @@ public class CandidaturaController {
 
             // Cria a candidatura e preenche com os dados da vaga e do garçom
             Candidatura candidatura = new Candidatura();
-            candidatura.setIdGarcom(garcom.getId());
+            candidatura.setIdGarcom(garcom.getIdgarcom());
             candidatura.setNome(garcom.getNome());
             candidatura.setTelefone(garcom.getTelefone());
             candidatura.setIdVaga(idVaga);

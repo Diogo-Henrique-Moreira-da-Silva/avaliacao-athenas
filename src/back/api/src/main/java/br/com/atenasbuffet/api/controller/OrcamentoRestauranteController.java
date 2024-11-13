@@ -52,7 +52,7 @@ public class OrcamentoRestauranteController {
         // Verifica se o cliente existe e define o ID dele no orçamento
         if (clienteOptional.isPresent()) {
             Cliente cliente = clienteOptional.get();
-            orcamentoRestaurante.setIdCliente(cliente.getId()); // Associa o ID do cliente ao orçamento
+            orcamentoRestaurante.setIdCliente(cliente.getIdcliente()); // Associa o ID do cliente ao orçamento
             
             orcamentoRestauranteRepository.save(orcamentoRestaurante);
             logger.info("Orçamento salvo com sucesso para o cliente: Nome = {}, CPF = {}, IDCliente = {}, IDBuffet = {}", 

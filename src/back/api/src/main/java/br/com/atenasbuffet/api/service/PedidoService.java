@@ -1,7 +1,7 @@
 package br.com.atenasbuffet.api.service;
 
-import com.exemplo.model.Evento;
-import com.exemplo.model.Menu;
+import br.com.atenasbuffet.api.model.Evento;
+import br.com.atenasbuffet.api.model.Menu;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;

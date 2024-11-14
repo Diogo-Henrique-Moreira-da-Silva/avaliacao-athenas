@@ -1,66 +1,63 @@
 package br.com.atenasbuffet.api.controller;
 
-import org.springframework.http.ResponseEntity;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 import br.com.atenasbuffet.api.dto.FormularioDTO;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import br.com.atenasbuffet.api.model.Formulario;
+import br.com.atenasbuffet.api.repository.FormularioRepository;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-
+@CrossOrigin(origins = "*") 
 @RestController
-@RequestMapping("/api/formulario")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@RequestMapping("/api/formularios")
 public class FormularioController {
 
-    private int id;
-    private String tipoEvento;
-    private LocalDate data;
-    private LocalTime horario;
-    private int duracao;
-    private int numeroConvidados;
+    private static final Logger logger = LoggerFactory.getLogger(FormularioController.class);
 
-    private String cep;
-    private String logradouro;
-    private String numero;
-    private String complemento;
-    private String estado;
-    private String bairro;
-    private String cidade;
+    @Autowired
+    private FormularioRepository formularioRepository;
 
-    private boolean precisaOrcamentoMenu;
-    private boolean precisaEquipamentoEstrutura;
-    private double orcamentoMaximo;
-    private String[] outrosServicos;
+    @PostMapping("/criar")
+    public String criarFormulario(@RequestBody FormularioDTO formularioDTO,
+                                  @RequestParam("idBuffet") Long idBuffet,
+                                  @RequestHeader("userId") Long idCliente) {
 
-    @PostMapping
-    public ResponseEntity<String> salvarFormulario(@RequestBody FormularioDTO formulario) {
-        return ResponseEntity.ok("Formulário salvo com sucesso! " + formulario);
-    }
+        Formulario formulario = new Formulario();
+        
+        formulario.setTipoEvento(formularioDTO.getTipoEvento());
+        formulario.setDataEvento(formularioDTO.getData());
+        formulario.setHorario(formularioDTO.getHorario());
+        formulario.setDuracaoEvento(formularioDTO.getDuracao());
+        formulario.setNumeroConvidados(formularioDTO.getNumeroConvidados());
+        formulario.setCep(formularioDTO.getCep());
+        formulario.setLogradouro(formularioDTO.getLogradouro());
+        formulario.setNumero(formularioDTO.getNumero());
+        formulario.setComplemento(formularioDTO.getComplemento());
+        formulario.setEstado(formularioDTO.getEstado());
+        formulario.setBairro(formularioDTO.getBairro());
+        formulario.setCidade(formularioDTO.getCidade());
+        formulario.setPrecisaOrcamentoMenu(formularioDTO.isPrecisaOrcamentoMenu());
+        formulario.setEquipamento(formularioDTO.getEquipamento());
+        formulario.setOrcamentoMaximo(formularioDTO.getOrcamentoMaximo());
+        
+        String outrosServicosConcatenados = String.join(", ", formularioDTO.getOutrosServicos());
+        formulario.setOutrosServicos(outrosServicosConcatenados);
 
-    public void exibirDetalhesEvento() {
-        System.out.println("Evento ID: " + id);
-        System.out.println("Tipo de Evento: " + tipoEvento);
-        System.out.println("Data: " + data);
-        System.out.println("Horário: " + horario);
-        System.out.println("Duração: " + duracao + " horas");
-        System.out.println("Número de Convidados: " + numeroConvidados);
-        System.out.println("Endereço: " + logradouro + ", " + numero + ", " + complemento + ", " + bairro + ", " + cidade + " - " + estado);
-        System.out.println("CEP: " + cep);
-        System.out.println("Precisa de Orçamento para Menu? " + (precisaOrcamentoMenu ? "Sim" : "Não"));
-        System.out.println("Precisa de Equipamento/Estrutura? " + (precisaEquipamentoEstrutura ? "Sim" : "Não"));
-        System.out.println("Orçamento Máximo: " + orcamentoMaximo);
-        System.out.print("Outros Serviços: ");
-        for (String servico : outrosServicos) {
-            System.out.print(servico + " ");
-        }
-        System.out.println();
-    }
+        formulario.setIdCliente(idCliente);
+        formulario.setIdBuffet(idBuffet);
+
+        formularioRepository.save(formulario);
+
+        logger.info("Formulário de evento criado com sucesso para cliente ID {} e buffet ID {}", idCliente, idBuffet);
+        
+        return "Formulário de evento criado com sucesso!";
+    }  
 }

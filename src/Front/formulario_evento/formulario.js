@@ -8,21 +8,17 @@ document.getElementById('eventForm').addEventListener('submit', async function(e
         return;
     }
 
-    // Captura o ID do cliente do localStorage
     const userId = localStorage.getItem("userId");
     if (!userId) {
         alert("ID do cliente não encontrado no localStorage. Verifique se o usuário está logado.");
         return;
     }
 
-    // Captura os valores do formulário
     const formData = new FormData(event.target);
 
-    // Captura as opções múltiplas de "Outros Serviços" como um array
     const outrosServicosSelecionados = Array.from(document.querySelectorAll('input[name="outros_servicos"]:checked'))
                                             .map(checkbox => checkbox.value);
 
-    // Monta o objeto de dados para enviar ao backend
     const data = {
         tipoEvento: formData.get("tipo"),
         data: formData.get("data"),
@@ -39,12 +35,11 @@ document.getElementById('eventForm').addEventListener('submit', async function(e
         precisaOrcamentoMenu: formData.get("orcamento_menu") === "Sim",
         equipamento: formData.get("equipamento"),
         orcamentoMaximo: parseFloat(formData.get("orcamento_maximo")),
-        outrosServicos: outrosServicosSelecionados,  // Agora é um array
+        outrosServicos: outrosServicosSelecionados,  
         temaEvento: formData.get("tema_evento") === "true"
     };
 
     try {
-        // Envia os dados para o backend usando fetch
         const response = await fetch(`http://127.0.0.1:8080/api/formularios/criar?idBuffet=${buffetId}`, {
             method: "POST",
             headers: {

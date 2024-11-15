@@ -4,9 +4,12 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
 
@@ -17,44 +20,37 @@ public class Formulario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEvento;
-
     private Long idCliente; 
     private Long idBuffet;  
-
     private String tipoEvento;
-
     private LocalDate dataEvento;
-
     private LocalTime horario;
-
     private Integer duracaoEvento;
-
     private Integer numeroConvidados;
-
     private String cep;
-
     private String logradouro;
-
     private Integer numero;
-
     private String complemento;
-
     private String estado;
-
     private String bairro;
-
     private String cidade;
-
     private boolean precisaOrcamentoMenu;
-
     private String equipamento;
+    private Double orcamento;
+
 
     @DecimalMin(value = "0.0", inclusive = false, message = "Orçamento máximo deve ser maior que zero")
     private Double orcamentoMaximo;
 
     private String outrosServicos;
 
+    // Relacionamento com a entidade Cliente para buscar o nome do cliente
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idCliente", insertable = false, updatable = false)
+    private Cliente cliente;
+
     // Getters e Setters
+
     public Long getIdEvento() {
         return idEvento;
     }
@@ -207,4 +203,19 @@ public class Formulario {
         this.outrosServicos = outrosServicos;
     }
 
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public Double getOrcamento() {
+        return orcamento;
+    }
+    
+    public void setOrcamento(Double orcamento) {
+        this.orcamento = orcamento;
+    }
 }

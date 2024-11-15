@@ -2,7 +2,6 @@ package br.com.atenasbuffet.api.dto;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.List;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
@@ -11,6 +10,11 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 public class FormularioDTO {
+
+    private Long idEvento;  // Adicionado para identificar o evento
+
+    private String nomeCliente;  // Adicionado para exibir o nome do cliente associado
+    
     @NotEmpty(message = "Tipo de evento é obrigatório")
     private String tipoEvento;
 
@@ -50,14 +54,40 @@ public class FormularioDTO {
 
     private String equipamento;
 
+    private Double orcamento;
+
+
     @DecimalMin(value = "0.0", inclusive = false, message = "Orçamento máximo deve ser maior que zero")
     @NotNull(message = "Orçamento máximo é obrigatório")
     private Double orcamentoMaximo;
 
-    private List<String> outrosServicos;
-
+    private String outrosServicos;
 
     // Getters e Setters
+
+    public Double getOrcamento() {
+        return orcamento;
+    }
+    
+    public void setOrcamento(Double orcamento) {
+        this.orcamento = orcamento;
+    }
+
+    public Long getIdEvento() {
+        return idEvento;
+    }
+
+    public void setIdEvento(Long idEvento) {
+        this.idEvento = idEvento;
+    }
+
+    public String getNomeCliente() {
+        return nomeCliente;
+    }
+
+    public void setNomeCliente(String nomeCliente) {
+        this.nomeCliente = nomeCliente;
+    }
 
     public String getTipoEvento() {
         return tipoEvento;
@@ -179,11 +209,11 @@ public class FormularioDTO {
         this.orcamentoMaximo = orcamentoMaximo;
     }
 
-    public List<String> getOutrosServicos() {
+    public String getOutrosServicos() {
         return outrosServicos;
     }
 
-    public void setOutrosServicos(List<String> outrosServicos) {
+    public void setOutrosServicos(String outrosServicos) {
         this.outrosServicos = outrosServicos;
     }
 }

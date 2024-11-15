@@ -1,10 +1,20 @@
 package br.com.atenasbuffet.api.controller;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -60,4 +70,51 @@ public class FormularioController {
         
         return "Formulário de evento criado com sucesso!";
     }  
+   
+    @GetMapping("/eventos")
+    public List<FormularioDTO> buscarFormulariosPorBuffet(@RequestParam Long idBuffet) {
+        List<Object[]> formulariosComCliente = formularioRepository.findEventosByBuffetWithClienteNome(idBuffet);
+        return formulariosComCliente.stream().map(obj -> {
+        Formulario formulario = (Formulario) obj[0];
+        String nomeCliente = (String) obj[1];
+
+        FormularioDTO dto = new FormularioDTO();
+        dto.setIdEvento(formulario.getIdEvento());
+        dto.setTipoEvento(formulario.getTipoEvento());
+        dto.setData(formulario.getDataEvento());
+        dto.setHorario(formulario.getHorario());
+        dto.setNomeCliente(nomeCliente); 
+        dto.setDuracao(formulario.getDuracaoEvento());
+        dto.setNumeroConvidados(formulario.getNumeroConvidados());
+        dto.setCep(formulario.getCep());
+        dto.setLogradouro(formulario.getLogradouro());
+        dto.setNumero(formulario.getNumero());
+        dto.setComplemento(formulario.getComplemento());
+        dto.setEstado(formulario.getEstado());
+        dto.setBairro(formulario.getBairro());
+        dto.setCidade(formulario.getCidade());
+        dto.setPrecisaOrcamentoMenu(formulario.isPrecisaOrcamentoMenu());
+        dto.setEquipamento(formulario.getEquipamento());
+        dto.setOrcamentoMaximo(formulario.getOrcamentoMaximo());
+        dto.setOutrosServicos(formulario.getOutrosServicos());
+        dto.setOrcamento(formulario.getOrcamento());
+
+        return dto;
+        }).collect(Collectors.toList());
+    }
+
+    @PutMapping("/{eventoId}/atualizar-orcamento")
+public ResponseEntity<String> atualizarOrcamento(@PathVariable Long eventoId, @RequestBody Map<String, Double> payload) {
+    Optional<Formulario> optionalFormulario = formularioRepository.findById(eventoId);
+    if (optionalFormulario.isPresent()) {
+        Formulario formulario = optionalFormulario.get();
+        formulario.setOrcamento(payload.get("orcamento"));
+        formularioRepository.save(formulario);
+        return ResponseEntity.ok("Orçamento atualizado com sucesso!");
+    } else {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Evento não encontrado.");
+    }
+}
+
+
 }

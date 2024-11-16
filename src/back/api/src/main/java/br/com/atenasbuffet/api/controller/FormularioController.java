@@ -106,14 +106,42 @@ public class FormularioController {
     @PutMapping("/{eventoId}/atualizar-orcamento")
 public ResponseEntity<String> atualizarOrcamento(@PathVariable Long eventoId, @RequestBody Map<String, Double> payload) {
     Optional<Formulario> optionalFormulario = formularioRepository.findById(eventoId);
-    if (optionalFormulario.isPresent()) {
-        Formulario formulario = optionalFormulario.get();
-        formulario.setOrcamento(payload.get("orcamento"));
-        formularioRepository.save(formulario);
-        return ResponseEntity.ok("Orçamento atualizado com sucesso!");
-    } else {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Evento não encontrado.");
+        if (optionalFormulario.isPresent()) {
+            Formulario formulario = optionalFormulario.get();
+            formulario.setOrcamento(payload.get("orcamento"));
+            formularioRepository.save(formulario);
+            return ResponseEntity.ok("Orçamento atualizado com sucesso!");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Evento não encontrado.");
+        }
     }
+
+    @GetMapping("/eventos/cliente")
+public List<FormularioDTO> buscarEventosPorCliente(@RequestParam Long idCliente) {
+    List<Formulario> eventos = formularioRepository.findByIdCliente(idCliente);
+    return eventos.stream().map(evento -> {
+        FormularioDTO dto = new FormularioDTO();
+        dto.setIdEvento(evento.getIdEvento());
+        dto.setNomeCliente(evento.getCliente().getNome());
+        dto.setTipoEvento(evento.getTipoEvento());
+        dto.setData(evento.getDataEvento());
+        dto.setHorario(evento.getHorario());
+        dto.setDuracao(evento.getDuracaoEvento());
+        dto.setNumeroConvidados(evento.getNumeroConvidados());
+        dto.setEquipamento(evento.getEquipamento());
+        dto.setOrcamentoMaximo(evento.getOrcamentoMaximo());
+        dto.setOutrosServicos(evento.getOutrosServicos());
+        dto.setPrecisaOrcamentoMenu(evento.isPrecisaOrcamentoMenu());
+        dto.setLogradouro(evento.getLogradouro());
+        dto.setNumero(evento.getNumero());
+        dto.setComplemento(evento.getComplemento());
+        dto.setBairro(evento.getBairro());
+        dto.setCidade(evento.getCidade());
+        dto.setEstado(evento.getEstado());
+        dto.setCep(evento.getCep());
+        dto.setOrcamento(evento.getOrcamento());
+        return dto;
+    }).collect(Collectors.toList());
 }
 
 

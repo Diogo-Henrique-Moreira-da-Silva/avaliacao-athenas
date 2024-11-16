@@ -290,3 +290,28 @@ footer p {
     background-color: #001737; /* Cor mais escura no hover para o efeito */
 }
 
+#eventosContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.evento {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+button.enviar-orcamento {
+    background-color: #0b2744; 
+    color: #f0d07e; 
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+

@@ -136,7 +136,7 @@ public ResponseEntity<Map<String, String>> login(@RequestBody UserCredentials lo
             System.out.println("Usuário Cliente encontrado no banco de dados.");
             if (clienteOpt.get().getSenha().equals(senha)) {
                 response.put("message", "Login realizado com sucesso!");
-                response.put("userId", String.valueOf(clienteOpt.get().getId())); // Adiciona o ID do usuário na resposta
+                response.put("userId", String.valueOf(clienteOpt.get().getIdcliente())); // Adiciona o ID do usuário na resposta
                 return ResponseEntity.ok(response);
             } else {
                 System.out.println("Senha incorreta para Cliente.");
@@ -150,7 +150,7 @@ public ResponseEntity<Map<String, String>> login(@RequestBody UserCredentials lo
             System.out.println("Usuário Buffet encontrado no banco de dados.");
             if (buffetOpt.get().getSenha().equals(senha)) {
                 response.put("message", "Login realizado com sucesso!");
-                response.put("userId", String.valueOf(buffetOpt.get().getId())); // Adiciona o ID do usuário na resposta
+                response.put("userId", String.valueOf(buffetOpt.get().getIdbuffet()));
                 return ResponseEntity.ok(response);
             } else {
                 System.out.println("Senha incorreta para Buffet.");
@@ -164,7 +164,7 @@ public ResponseEntity<Map<String, String>> login(@RequestBody UserCredentials lo
             System.out.println("Usuário Garcom encontrado no banco de dados.");
             if (garcomOpt.get().getSenha().equals(senha)) {
                 response.put("message", "Login realizado com sucesso!");
-                response.put("userId", String.valueOf(garcomOpt.get().getId())); // Adiciona o ID do usuário na resposta
+                response.put("userId", String.valueOf(garcomOpt.get().getIdgarcom())); 
                 return ResponseEntity.ok(response);
             } else {
                 System.out.println("Senha incorreta para Garcom.");

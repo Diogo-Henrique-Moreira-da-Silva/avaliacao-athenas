@@ -1,4 +1,3 @@
-// Função para alternar entre os formulários de Evento, Menu e Candidatos a Vagas
 function showForm(formType) {
     console.log("Mostrando formulário:", formType); 
 
@@ -19,7 +18,142 @@ function showForm(formType) {
     }
 }
 
-// Função para buscar e exibir vagas de garçom associadas ao buffet logado
+function fetchEventos() {
+    console.log("Chamando fetchEventos");
+
+    const idBuffet = localStorage.getItem('userId');
+    if (!idBuffet) {
+        console.error("ID do buffet não encontrado no localStorage.");
+        alert("Erro: ID do buffet não encontrado.");
+        return;
+    }
+
+    fetch(`http://localhost:8080/api/formularios/eventos?idBuffet=${idBuffet}`)
+        .then(response => {
+            if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
+            return response.json();
+        })
+        .then(data => {
+            console.log("Dados de eventos recebidos:", data);
+            renderEventos(data);
+        })
+        .catch(error => console.error('Erro ao buscar eventos:', error));
+}
+
+function renderEventos(eventos) {
+    const container = document.getElementById('eventosContainer');
+    if (!container) {
+        console.error("Elemento 'eventosContainer' não encontrado.");
+        return;
+    }
+
+    container.innerHTML = ''; 
+
+    eventos.forEach(evento => {
+        const eventoDiv = document.createElement('div');
+        eventoDiv.className = 'evento';
+
+        const precisaOrcamentoMenu = evento.precisaOrcamentoMenu ? 'Sim' : 'Não';
+        const outrosServicos = evento.outrosServicos || "Nenhum serviço adicional";
+
+        let eventoContent = `
+            <p><strong>Cliente:</strong> ${evento.nomeCliente || 'Não especificado'}</p>
+            <p><strong>Horário:</strong> ${evento.horario || 'Não especificado'}</p>
+            <p><strong>Data:</strong> ${evento.data || 'Não especificado'}</p>
+            <p><strong>Tipo:</strong> ${evento.tipoEvento || 'Não especificado'}</p>
+            <p><strong>Duração:</strong> ${evento.duracao} horas</p>
+            <p><strong>Convidados:</strong> ${evento.numeroConvidados} convidados</p>
+            <p><strong>Equipamento:</strong> ${evento.equipamento || 'Não especificado'}</p>
+            <p><strong>Orçamento Máximo:</strong> R$${evento.orcamentoMaximo.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+            <p><strong>Serviços Adicionais:</strong> ${outrosServicos}</p>
+            <p><strong>Precisa de Orçamento de Menu:</strong> ${precisaOrcamentoMenu}</p>
+            <p><strong>Endereço:</strong> ${evento.logradouro}, ${evento.numero} ${evento.complemento || ''} - ${evento.bairro}, ${evento.cidade} - ${evento.estado}, CEP: ${evento.cep}</p>
+        `;
+
+        eventoDiv.innerHTML = eventoContent;
+
+        if (evento.orcamento === null || evento.orcamento === undefined || evento.orcamento === 0) {
+            const orcamentoContainer = document.createElement('div');
+            orcamentoContainer.className = 'orcamento-container';
+            
+            const orcamentoLabel = document.createElement('label');
+            orcamentoLabel.textContent = "Orçamento:";
+            
+            const orcamentoInput = document.createElement('input');
+            orcamentoInput.type = 'number';
+            orcamentoInput.id = `input-orcamento-${evento.idEvento}`;
+            orcamentoInput.placeholder = "Orçamento";
+            
+            const enviarButton = document.createElement('button');
+            enviarButton.textContent = "Enviar";
+            enviarButton.onclick = () => enviarOrcamento(evento.idEvento);
+
+            orcamentoContainer.appendChild(orcamentoLabel);
+            orcamentoContainer.appendChild(orcamentoInput);
+            orcamentoContainer.appendChild(enviarButton);
+
+            eventoDiv.appendChild(orcamentoContainer);
+        } else {
+            eventoDiv.innerHTML += `<p><strong>Orçamento:</strong> R$${evento.orcamento.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>`;
+        }
+
+        if (evento.precisaOrcamentoMenu) {
+            const orcamentoMenuButton = document.createElement('button');
+            orcamentoMenuButton.className = "enviar-orcamento";
+            orcamentoMenuButton.textContent = "Enviar Orçamento de Menu";
+            orcamentoMenuButton.onclick = () => redirecionarEnviarOrcamento(evento.idEvento);
+            eventoDiv.appendChild(orcamentoMenuButton);
+        }
+
+        container.appendChild(eventoDiv);
+    });
+}
+
+
+function redirecionarEnviarOrcamento(eventoId) {
+    console.log(`Redirecionando para Enviar Orçamento de Menu com eventoId: ${eventoId}`);
+    window.location.href = `../Enviar_Orçamento_Menu/Enviar_Orçamento_Menu.html?eventoId=${eventoId}`;
+}
+
+function enviarOrcamento(eventoId) {
+    const inputOrcamento = document.getElementById(`input-orcamento-${eventoId}`);
+    if (!inputOrcamento) {
+        console.error(`Input de orçamento não encontrado para o evento ID ${eventoId}`);
+        return;
+    }
+
+    const orcamento = inputOrcamento.value;
+    if (!orcamento) {
+        alert("Por favor, insira um valor para o orçamento.");
+        return;
+    }
+
+    console.log(`Enviando orçamento para eventoId: ${eventoId}, valor: ${orcamento}`);
+
+    fetch(`http://localhost:8080/api/formularios/${eventoId}/atualizar-orcamento`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ orcamento: parseFloat(orcamento) })
+    })
+    .then(response => {
+        if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
+        return response.text();
+    })
+    .then(message => {
+        alert(message);
+        inputOrcamento.disabled = true;
+        const enviarButton = inputOrcamento.nextElementSibling;
+        if (enviarButton) enviarButton.disabled = true; 
+    })
+    .catch(error => {
+        console.error('Erro ao enviar orçamento:', error);
+        alert(`Erro ao enviar orçamento: ${error.message}`);
+    });
+}
+
+
 function fetchVagas() {
     console.log("Chamando fetchVagas"); 
 
@@ -42,7 +176,6 @@ function fetchVagas() {
         .catch(error => console.error('Erro ao buscar vagas:', error));
 }
 
-// Função para renderizar as vagas na div correspondente
 function renderVagas(vagas) {
     const container = document.getElementById('candidatosContainer');
     if (!container) {
@@ -84,8 +217,6 @@ function renderVagas(vagas) {
     });
 }
 
-
-// Função para fechar uma vaga e atualizar o status para "fechado"
 function fecharVaga(idVaga) {
     fetch(`http://localhost:8080/api/vagas/${idVaga}/fechar`, {
         method: 'PUT',
@@ -107,9 +238,7 @@ function fecharVaga(idVaga) {
     });
 }
 
-
-// Função para buscar candidatos para uma vaga específica
-function fetchCandidatosPorVaga(idVaga, candidatosDiv, vagaStatus) {
+function fetchCandidatosPorVaga(idVaga, candidatosDiv) {
     console.log("Buscando candidatos para a vaga com id:", idVaga);
 
     fetch(`http://localhost:8080/api/candidaturas/vaga/${idVaga}`)
@@ -124,19 +253,13 @@ function fetchCandidatosPorVaga(idVaga, candidatosDiv, vagaStatus) {
         })
         .then(candidatos => {
             console.log(`Candidatos para a vaga ${idVaga}:`, candidatos);
-
-            const candidatosFiltrados = vagaStatus === "fechado"
-                ? candidatos.filter(candidato => candidato.status === "Aceito")
-                : candidatos;
-
-            renderCandidatos(candidatosFiltrados, candidatosDiv);
+            renderCandidatos(candidatos, candidatosDiv);
         })
         .catch(error => {
             console.error(`Erro ao buscar candidatos para a vaga ${idVaga}:`, error);
         });
 }
 
-// Função para renderizar os candidatos dentro da div de uma vaga
 function renderCandidatos(candidatos, container) {
     if (candidatos.length === 0) {
         container.innerHTML += "<p>Nenhum candidato aprovado para esta vaga.</p>";
@@ -154,7 +277,7 @@ function renderCandidatos(candidatos, container) {
         `;
         candidatoDiv.innerHTML = candidatoContent;
 
-        if (candidato.status === "Pendente" && container.closest('.vaga').status !== "fechado") {
+        if (candidato.status === "Pendente") {
             const aceitarButton = document.createElement('button');
             aceitarButton.textContent = "Aceitar";
             aceitarButton.className = 'accept-button';
@@ -173,7 +296,6 @@ function renderCandidatos(candidatos, container) {
     });
 }
 
-// Função para atualizar o status do candidato no banco de dados
 function atualizarStatus(idCandidatura, novoStatus) {
     fetch(`http://localhost:8080/api/candidaturas/${idCandidatura}/atualizar-status`, {
         method: 'PUT',
@@ -199,12 +321,6 @@ function atualizarStatus(idCandidatura, novoStatus) {
     });
 }
 
-// Função de exemplo para buscar eventos
-function fetchEventos() {
-    console.log("fetchEventos foi chamada");
-}
-
-// Função para buscar e destacar a palavra na tela
 function search() {
     const query = document.getElementById("searchBar").value.trim().toLowerCase(); 
 
@@ -213,7 +329,6 @@ function search() {
         return;
     }
 
-    // Remove destaques anteriores
     document.querySelectorAll('.highlight').forEach(element => {
         element.outerHTML = element.innerHTML; 
     });
@@ -222,7 +337,6 @@ function search() {
     let found = false;
 
     elements.forEach(element => {
-        // Verifica se o elemento possui texto e se contém o termo buscado
         if (element.innerText && element.innerText.toLowerCase().includes(query)) {
             const regex = new RegExp(`(${query})`, 'gi'); 
 
@@ -240,9 +354,9 @@ function search() {
     }
 }
 
-// Evento de busca
-document.getElementById("searchButton").addEventListener("click", searchAndHighlight);
+document.getElementById("searchButton").addEventListener("click", search);
 
+// Estilo para destaque de busca
 const style = document.createElement('style');
 style.innerHTML = `
     .highlight {

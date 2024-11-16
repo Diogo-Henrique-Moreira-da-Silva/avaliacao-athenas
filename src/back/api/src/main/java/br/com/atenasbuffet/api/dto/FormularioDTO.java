@@ -1,19 +1,28 @@
 package br.com.atenasbuffet.api.dto;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 public class FormularioDTO {
+
+    private Long idEvento;  // Adicionado para identificar o evento
+
+    private String nomeCliente;  // Adicionado para exibir o nome do cliente associado
+    
     @NotEmpty(message = "Tipo de evento é obrigatório")
     private String tipoEvento;
 
-    @NotEmpty(message = "Data é obrigatória")
-    private String data;
+    @NotNull(message = "Data é obrigatória")
+    private LocalDate data;
 
-    @NotEmpty(message = "Horário é obrigatório")
-    private String horario;
+    @NotNull(message = "Horário é obrigatório")
+    private LocalTime horario;
 
     @Pattern(regexp = "\\d{5}-\\d{3}", message = "CEP inválido")
     private String cep;
@@ -21,8 +30,10 @@ public class FormularioDTO {
     @NotEmpty(message = "Logradouro é obrigatório")
     private String logradouro;
 
-    @NotEmpty(message = "Número é obrigatório")
-    private String numero;
+    @NotNull(message = "Número é obrigatório")
+    private Integer numero;
+
+    private String complemento;
 
     @NotEmpty(message = "Bairro é obrigatório")
     private String bairro;
@@ -33,22 +44,50 @@ public class FormularioDTO {
     @NotEmpty(message = "Cidade é obrigatória")
     private String cidade;
 
-    @NotEmpty(message = "Duração do evento é obrigatória")
-    private String duracao;
+    @NotNull(message = "Duração do evento é obrigatória")
+    private Integer duracao;
 
     @Min(value = 1, message = "Número de convidados deve ser no mínimo 1")
     private int numeroConvidados;
 
     private boolean precisaOrcamentoMenu;
 
-    private boolean precisaEquipamento;
+    private String equipamento;
+
+    private Double orcamento;
+
 
     @DecimalMin(value = "0.0", inclusive = false, message = "Orçamento máximo deve ser maior que zero")
-    private double orcamentoMaximo;
+    @NotNull(message = "Orçamento máximo é obrigatório")
+    private Double orcamentoMaximo;
 
     private String outrosServicos;
 
-    private String temaEvento;
+    // Getters e Setters
+
+    public Double getOrcamento() {
+        return orcamento;
+    }
+    
+    public void setOrcamento(Double orcamento) {
+        this.orcamento = orcamento;
+    }
+
+    public Long getIdEvento() {
+        return idEvento;
+    }
+
+    public void setIdEvento(Long idEvento) {
+        this.idEvento = idEvento;
+    }
+
+    public String getNomeCliente() {
+        return nomeCliente;
+    }
+
+    public void setNomeCliente(String nomeCliente) {
+        this.nomeCliente = nomeCliente;
+    }
 
     public String getTipoEvento() {
         return tipoEvento;
@@ -58,19 +97,19 @@ public class FormularioDTO {
         this.tipoEvento = tipoEvento;
     }
 
-    public String getData() {
+    public LocalDate getData() {
         return data;
     }
 
-    public void setData(String data) {
+    public void setData(LocalDate data) {
         this.data = data;
     }
 
-    public String getHorario() {
+    public LocalTime getHorario() {
         return horario;
     }
 
-    public void setHorario(String horario) {
+    public void setHorario(LocalTime horario) {
         this.horario = horario;
     }
 
@@ -90,12 +129,20 @@ public class FormularioDTO {
         this.logradouro = logradouro;
     }
 
-    public String getNumero() {
+    public Integer getNumero() {
         return numero;
     }
 
-    public void setNumero(String numero) {
+    public void setNumero(Integer numero) {
         this.numero = numero;
+    }
+
+    public String getComplemento() {
+        return complemento;
+    }
+
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
     }
 
     public String getBairro() {
@@ -122,11 +169,11 @@ public class FormularioDTO {
         this.cidade = cidade;
     }
 
-    public String getDuracao() {
+    public Integer getDuracao() {
         return duracao;
     }
 
-    public void setDuracao(String duracao) {
+    public void setDuracao(Integer duracao) {
         this.duracao = duracao;
     }
 
@@ -146,19 +193,19 @@ public class FormularioDTO {
         this.precisaOrcamentoMenu = precisaOrcamentoMenu;
     }
 
-    public boolean isPrecisaEquipamento() {
-        return precisaEquipamento;
+    public String getEquipamento() {
+        return equipamento;
     }
 
-    public void setPrecisaEquipamento(boolean precisaEquipamento) {
-        this.precisaEquipamento = precisaEquipamento;
+    public void setEquipamento(String equipamento) {
+        this.equipamento = equipamento;
     }
 
-    public double getOrcamentoMaximo() {
+    public Double getOrcamentoMaximo() {
         return orcamentoMaximo;
     }
 
-    public void setOrcamentoMaximo(double orcamentoMaximo) {
+    public void setOrcamentoMaximo(Double orcamentoMaximo) {
         this.orcamentoMaximo = orcamentoMaximo;
     }
 
@@ -169,12 +216,4 @@ public class FormularioDTO {
     public void setOutrosServicos(String outrosServicos) {
         this.outrosServicos = outrosServicos;
     }
-
-    public String getTemaEvento() {
-        return temaEvento;
-    }
-
-    public void setTemaEvento(String temaEvento) {
-        this.temaEvento = temaEvento;
-    } 
 }

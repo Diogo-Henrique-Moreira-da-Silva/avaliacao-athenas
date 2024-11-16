@@ -13,7 +13,6 @@
     </div>
     <h2>FORMULÁRIO COM OS DADOS DO EVENTO</h2>
 
-
     <div class="scrollable-container">
       <form id="eventForm">
         <div class="form-group">
@@ -26,91 +25,103 @@
             <label><input type="radio" name="tipo" value="Outros"> Outros</label>
           </div>
         </div>
+
         <div class="form-group">
           <label>Data*</label>
           <input type="date" name="data" required>
         </div>
+
         <div class="form-group">
           <label>Horário*</label>
           <input type="time" name="horario" required>
         </div>
+
         <div class="form-group">
           <label>Duração do Evento</label>
-          <input type="text" name="duracao">
+          <input type="time" name="duracao"> <!-- Alterado para tipo "time" -->
         </div>
 
+        <!-- Grupo Número de Convidados e CEP -->
+        <div class="form-group flex-group">
+          <div class="half-width">
+            <label>Número de Convidados</label>
+            <input type="number" name="convidados">
+          </div>
+          <div class="half-width">
+            <label>CEP</label>
+            <input type="text" id="cep" name="cep" placeholder="00000-000" onblur="buscarEndereco()">
+          </div>
+        </div>
 
-      <!-- Grupo Número de Convidados e CEP -->
-      <div class="form-group flex-group">
-        <div class="half-width">
-          <label>Número de Convidados</label>
-          <input type="number" name="convidados">
+        <div class="form-group">
+          <label>Logradouro</label>
+          <input type="text" id="logradouro" name="logradouro">
         </div>
-        <div class="half-width">
-          <label>CEP</label>
-          <input type="text" id="cep" name="cep" placeholder="00000-000" onblur="buscarEndereco()">
-        </div>
-      </div>
 
-      <div class="form-group">
-        <label>Logradouro</label>
-        <input type="text" id="logradouro" name="logradouro">
-      </div>
+        <!-- Grupo Número e Complemento -->
+        <div class="form-group flex-group">
+          <div class="half-width">
+            <label>Número</label>
+            <input type="text" name="numero">
+          </div>
+          <div class="half-width">
+            <label>Complemento</label>
+            <input type="text" name="complemento">
+          </div>
+        </div>
 
-      <!-- Grupo Número e Complemento -->
-      <div class="form-group flex-group">
-        <div class="half-width">
-          <label>Número</label>
-          <input type="text" name="numero">
+        <!-- Grupo Estado e Bairro -->
+        <div class="form-group flex-group">
+          <div class="half-width">
+            <label>Estado</label>
+            <input type="text" id="estado" name="estado">
+          </div>
+          <div class="half-width">
+            <label>Bairro</label>
+            <input type="text" id="bairro" name="bairro">
+          </div>
         </div>
-        <div class="half-width">
-          <label>Complemento</label>
-          <input type="text" name="complemento">
-        </div>
-      </div>
 
-      <!-- Grupo Estado e Bairro -->
-      <div class="form-group flex-group">
-        <div class="half-width">
-          <label>Estado</label>
-          <input type="text" id="estado" name="estado">
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="cidade" name="cidade">
         </div>
-        <div class="half-width">
-          <label>Bairro</label>
-          <input type="text" id="bairro" name="bairro">
+       
+        <div class="form-group">
+          <label>Precisa de Algum Equipamento/ Estrutura?</label>
+          <input type="text" name="equipamento">
         </div>
-      </div>
-
-      <div class="form-group">
-        <label>Cidade</label>
-        <input type="text" id="cidade" name="cidade">
-      </div>
-      <div class="form-group">
-        <label>Precisa de Orçamento para Menu?</label>
-        <input type="text" name="orcamento_menu">
-      </div>
-      <div class="form-group">
-        <label>Precisa de Algum Equipamento/ Estrutura?</label>
-        <input type="text" name="equipamento">
-      </div>
-      <div class="form-group">
-        <label>Orçamento Máximo</label>
-        <input type="number" name="orcamento_maximo">
-      </div>
-      <div class="form-group">
-        <label>Outros Serviços</label>
-        <div class="radio-group">
-          <label><input type="radio" name="outros_servicos" value="Tema de evento"> Tema de evento</label>
-          <label><input type="radio" name="outros_servicos" value="Manobrista"> Manobrista</label>
-          <label><input type="radio" name="outros_servicos" value="Segurança"> Segurança</label>
-          <label><input type="radio" name="outros_servicos" value="Fotografia e filmagem"> Fotografia e filmagem</label>
-          <label><input type="radio" name="outros_servicos" value="Outros"> Outros</label>
-          <label><input type="radio" name="outros_servicos" value="Limpeza"> Limpeza</label>
+        
+        <div class="form-group">
+          <label>Orçamento Máximo</label>
+          <input type="number" name="orcamento_maximo">
         </div>
-      </div>
-      <button type="submit">ENVIAR</button>
-    </form>
+         
+        <!-- Precisa de Orçamento para Menu -->
+        <div class="form-group">
+          <label>Precisa de Orçamento para Menu?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="orcamento_menu" value="Sim"> Sim</label>
+            <label><input type="radio" name="orcamento_menu" value="Não"> Não</label>
+          </div>
+        </div>
+        
+        <!-- Outros Serviços com múltiplas opções -->
+        <div class="form-group">
+          <label>Outros Serviços</label>
+          <div class="checkbox-group horizontal-options">
+            <label><input type="checkbox" name="outros_servicos" value="Manobrista"> Manobrista</label>
+            <label><input type="checkbox" name="outros_servicos" value="Segurança"> Segurança</label>
+            <label><input type="checkbox" name="outros_servicos" value="Fotografia e filmagem"> Fotografia e filmagem</label>
+            <label><input type="checkbox" name="outros_servicos" value="Outros"> Outros</label>
+            <label><input type="checkbox" name="outros_servicos" value="Limpeza"> Limpeza</label>
+          </div>
+        </div>
+        
+        <button type="submit">ENVIAR</button>
+      </form>
+    </div>
+    <script src="formulario.js"></script>
   </div>
-  <script src="formulario.js"></script>
 </body>
 </html>

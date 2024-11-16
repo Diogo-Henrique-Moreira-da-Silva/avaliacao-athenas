@@ -24,9 +24,20 @@ public class OrcamentoRestaurante {
     private String precoRestaurante;
     private Long idBuffet;
     private Long idCliente;
+    private Long idEvento;
+
     private String Status;
 
     // Getters e Setters
+
+    public Long getidEvento() {
+        return idEvento;
+    }
+
+    public void setidEvento(Long idEvento) {
+        this.idEvento = idEvento;
+    }
+
     public Long getIdBuffet() {
         return idBuffet;
     }

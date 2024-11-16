@@ -1,0 +1,100 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .form-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .logo {
+    width: 120px;
+    margin-bottom: 20px;
+  }
+  
+  h1 {
+    font-size: 20px;
+    color: #003366;
+  }
+  
+  .input-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  
+  .input-group label {
+    font-size: 14px;
+    color: #333;
+  }
+  
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  
+  textarea {
+    height: 80px;
+    background-color: #002A4A;
+    color: #fff;
+    resize: none;
+  }
+  
+  h2 {
+    font-size: 18px;
+    color: #003366;
+    margin: 20px 0;
+  }
+  
+  .rating-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  
+  .rating-group label {
+    font-size: 14px;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .stars {
+    display: flex;
+  }
+  
+  .stars span {
+    font-size: 24px;
+    color: #ccc;
+    cursor: pointer;
+    margin-right: 5px;
+  }
+  
+  .stars span.active {
+    color: #FFD700;
+  }
+  
+  button {
+    background: #003366;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #002A4A;
+  }

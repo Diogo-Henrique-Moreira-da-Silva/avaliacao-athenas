@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Feedback</title>
+  <link rel="stylesheet" href="Formulario_Feedback.css">
+</head>
+<body>
+  <div class="form-container">
+    <img src="logo.png" alt="Logo Atenas" class="logo">
+    <h1>Formulário de Feedback do Evento</h1>
+    <form id="feedbackForm">
+      <div class="input-group">
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" name="nome" required>
+      </div>
+      <div class="input-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <h2>Avalie nossos serviços</h2>
+      <div class="rating-group">
+        <label>Serviço de Garçom</label>
+        <div class="stars" data-name="servicoGarcom"></div>
+      </div>
+      <div class="rating-group">
+        <label>Organização</label>
+        <div class="stars" data-name="organizacao"></div>
+      </div>
+      <div class="rating-group">
+        <label>Receptividade da Equipe</label>
+        <div class="stars" data-name="receptividadeEquipe"></div>
+      </div>
+      <div class="rating-group">
+        <label>Qualidade dos Pratos</label>
+        <div class="stars" data-name="qualidadePratos"></div>
+      </div>
+      <div class="input-group">
+        <label for="comentarios">Comentários Adicionais</label>
+        <textarea id="comentarios" name="comentarios"></textarea>
+      </div>
+      <button type="submit">Enviar Formulário</button>
+    </form>
+  </div>
+  <script src="Formulario_Feedback.js"></script>
+</body>
+</html>

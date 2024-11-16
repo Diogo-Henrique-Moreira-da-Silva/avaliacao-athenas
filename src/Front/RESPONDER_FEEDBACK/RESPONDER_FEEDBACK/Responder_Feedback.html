@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Feedback - Atenas Buffet</title>
+  <link rel="stylesheet" href="Responder_Feedback.css">
+</head>
+<body>
+  <div class="feedback-container">
+    <header>
+      <button class="back-btn">&larr;</button>
+      <img src="./" alt="Logo Atenas" class="logo">
+    </header>
+
+    <h1>Formulário de Feedback</h1>
+
+    <form id="feedback-form">
+      <input type="text" value="Davi Santos" readonly class="input-field">
+      <input type="email" value="Davi@gmail.com.br" readonly class="input-field">
+
+      <h2>Avale nossos serviços</h2>
+
+      <div class="rating-section">
+        <div class="rating-row">
+          <label>Serviço de Garçom</label>
+          <div class="stars" data-category="garcom"></div>
+        </div>
+        <div class="rating-row">
+          <label>Organização</label>
+          <div class="stars" data-category="organizacao"></div>
+        </div>
+        <div class="rating-row">
+          <label>Receptividade da Equipe</label>
+          <div class="stars" data-category="equipe"></div>
+        </div>
+        <div class="rating-row">
+          <label>Qualidade dos Pratos</label>
+          <div class="stars" data-category="pratos"></div>
+        </div>
+      </div>
+
+      <label>Comentários Adicionais</label>
+      <textarea class="textarea-field" placeholder="Adicione seus comentários aqui..."></textarea>
+
+      <label>Resposta do Buffet</label>
+      <textarea class="textarea-field" placeholder="Espaço reservado para o buffet..." readonly></textarea>
+
+      <button type="submit" class="submit-btn">Enviar Resposta</button>
+    </form>
+  </div>
+  <script src="Responder_Feedback.js"></script>
+</body>
+</html>

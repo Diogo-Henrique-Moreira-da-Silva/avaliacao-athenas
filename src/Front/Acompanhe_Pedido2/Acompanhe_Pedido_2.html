@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atenas Buffet</title>
+    <title>Atenas Buffet - Acompanhe seus Pedidos</title>
     <link rel="stylesheet" href="Acompanhe_Pedido_2.css">
 </head>
 <body>
     <header class="header">
-        <img src="../Img/Athenas Buffet Logo.svg" alt="Atenas Logo" class="logo">
-        <h1>Bem Vindo(a)!</h1>
+        <img src="../Img/Athenas Buffet Logo.svg" alt="Logo Atenas Buffet" class="logo">
+        <h1>Bem-vindo(a)!</h1>
         <p>Acompanhe os seus pedidos!</p>
     </header>
     
@@ -18,10 +18,14 @@
         <button onclick="search()">🔍</button>
     </div>
 
-    <div id="result" class="result">
-        <!-- Resultado da pesquisa será exibido aqui -->
+    <div class="novo-evento-container">
+        <button class="novo-evento-btn" onclick="window.location.href='../Selecionar_Buffet/seleçao.html'">Novo Evento</button>
     </div>
 
-    <script src="Acompanhe_Pedido_2.css"></script>
+    <div id="eventosContainer" class="result">
+        <!-- Os eventos e seus respectivos orçamentos serão renderizados aqui -->
+    </div>
+
+    <script src="Acompanhe_Pedido_2.js"></script>
 </body>
 </html>

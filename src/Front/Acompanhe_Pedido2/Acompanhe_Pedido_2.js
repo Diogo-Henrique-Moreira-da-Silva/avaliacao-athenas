@@ -8,61 +8,109 @@ document.addEventListener("DOMContentLoaded", function () {
 
     console.log("ID do cliente logado:", idCliente);
 
-    // Função para buscar os orçamentos do cliente
-    function fetchOrcamentos() {
+    function fetchEventosCliente() {
+        fetch(`http://localhost:8080/api/formularios/eventos/cliente?idCliente=${idCliente}`)
+            .then(response => {
+                if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                console.log("Dados de eventos recebidos:", data);
+                renderEventos(data);
+                fetchOrcamentos(idCliente); 
+            })
+            .catch(error => console.error('Erro ao buscar eventos:', error));
+    }
+
+    function renderEventos(eventos) {
+        const container = document.getElementById('eventosContainer');
+        if (!container) {
+            console.error("Elemento 'eventosContainer' não encontrado.");
+            return;
+        }
+
+        container.innerHTML = ''; 
+
+        eventos.forEach(evento => {
+            const eventoDiv = document.createElement('div');
+            eventoDiv.className = 'evento';
+            eventoDiv.id = `evento-${evento.idEvento}`; 
+            const precisaOrcamentoMenu = evento.precisaOrcamentoMenu ? 'Sim' : 'Não';
+            const outrosServicos = evento.outrosServicos || "Nenhum serviço adicional";
+
+            let eventoContent = `
+                <p><strong>Horário:</strong> ${evento.horario || 'Não especificado'}</p>
+                <p><strong>Data:</strong> ${evento.data || 'Não especificado'}</p>
+                <p><strong>Tipo:</strong> ${evento.tipoEvento || 'Não especificado'}</p>
+                <p><strong>Duração:</strong> ${evento.duracao} horas</p>
+                <p><strong>Convidados:</strong> ${evento.numeroConvidados} convidados</p>
+                <p><strong>Equipamento:</strong> ${evento.equipamento || 'Não especificado'}</p>
+                <p><strong>Orçamento Máximo:</strong> R$${evento.orcamentoMaximo.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                <p><strong>Serviços Adicionais:</strong> ${outrosServicos}</p>
+                <p><strong>Precisa de Orçamento de Menu:</strong> ${precisaOrcamentoMenu}</p>
+                <p><strong>Endereço:</strong> ${evento.logradouro}, ${evento.numero} ${evento.complemento || ''} - ${evento.bairro}, ${evento.cidade} - ${evento.estado}, CEP: ${evento.cep}</p>
+            `;
+
+            eventoDiv.innerHTML = eventoContent;
+
+            const orcamentosDiv = document.createElement('div');
+            orcamentosDiv.id = `orcamentos-evento-${evento.idEvento}`;
+            orcamentosDiv.className = 'orcamentos-container';
+            orcamentosDiv.innerHTML = '<h4>Orçamentos de menu:</h4>';
+
+            eventoDiv.appendChild(orcamentosDiv);
+            container.appendChild(eventoDiv);
+
+            console.log(`Div de orçamentos criada para evento ID: ${evento.idEvento}`);
+        });
+    }
+
+    function fetchOrcamentos(idCliente) {
         console.log("Buscando orçamentos para o cliente com ID:", idCliente);
 
         fetch(`http://localhost:8080/api/orcamentos/cliente?idCliente=${idCliente}`)
             .then(response => {
-                console.log("Resposta do servidor:", response);
-                if (!response.ok) {
-                    throw new Error('Erro ao buscar orçamentos');
-                }
+                if (!response.ok) throw new Error('Erro ao buscar orçamentos');
                 return response.json();
             })
-            .then(data => {
-                console.log("Dados recebidos:", data);
-                displayOrcamentos(data);
+            .then(orcamentos => {
+                console.log("Orçamentos recebidos:", orcamentos);
+                renderOrcamentos(orcamentos);
             })
-            .catch(error => {
-                console.error('Erro:', error);
-                document.getElementById('result').textContent = "Erro ao carregar os orçamentos.";
-            });
+            .catch(error => console.error('Erro ao buscar orçamentos:', error));
     }
 
-    // Função para exibir os orçamentos na página
-    function displayOrcamentos(orcamentos) {
-        const resultDiv = document.getElementById('result');
-        resultDiv.innerHTML = ''; 
-
-        console.log("Orçamentos recebidos para exibir:", orcamentos);
-
-        if (orcamentos.length === 0) {
-            resultDiv.textContent = "Nenhum orçamento encontrado.";
-            resultDiv.style.display = "block"; 
-            return;
-        }
-
+    function renderOrcamentos(orcamentos) {
         orcamentos.forEach(orcamento => {
-            const orcamentoDiv = document.createElement('div');
-            orcamentoDiv.classList.add('orcamento');
-            orcamentoDiv.innerHTML = `
-                <h3>Nome do Restaurante: ${orcamento.nomeRestaurante}</h3>
-                <p><strong>CNPJ do Restaurante:</strong> ${orcamento.cnpjRestaurante}</p>
-                <p><strong>Endereço do Restaurante:</strong> ${orcamento.ruaRestaurante}, ${orcamento.numeroRestaurante} - CEP: ${orcamento.cepRestaurante}</p>
-                <p><strong>Telefone do Restaurante:</strong> ${orcamento.telefoneRestaurante}</p>
-                <p><strong>Preço:</strong> R$ ${orcamento.precoRestaurante}</p>
-                <p><strong>Status:</strong> ${orcamento.status || "Pendente"}</p>
-                <button class="aceitar" onclick="atualizarStatus(${orcamento.idorcamentoRestaurante}, 'Aceito')">Aceitar</button>
-                <button class="recusar" onclick="atualizarStatus(${orcamento.idorcamentoRestaurante}, 'Recusado')">Recusar</button>
-            `;
-            resultDiv.appendChild(orcamentoDiv);
-        });
+            const eventoId = orcamento.idEvento;
 
-        resultDiv.style.display = "block"; 
+            if (!eventoId) {
+                console.error("Orçamento com idEvento undefined:", orcamento);
+                return;
+            }
+
+            const orcamentosDiv = document.getElementById(`orcamentos-evento-${eventoId}`);
+
+            if (orcamentosDiv) {
+                const orcamentoContent = `
+                    <div class="orcamento-restaurante">
+                        <h3>Nome do Restaurante: ${orcamento.nomeRestaurante}</h3>
+                        <p><strong>CNPJ do Restaurante:</strong> ${orcamento.cnpjRestaurante}</p>
+                        <p><strong>Endereço do Restaurante:</strong> ${orcamento.ruaRestaurante}, ${orcamento.numeroRestaurante} - CEP: ${orcamento.cepRestaurante}</p>
+                        <p><strong>Telefone do Restaurante:</strong> ${orcamento.telefoneRestaurante}</p>
+                        <p><strong>Preço:</strong> R$ ${orcamento.precoRestaurante.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                        <p><strong>Status:</strong> ${orcamento.status || "Pendente"}</p>
+                        <button class="aceitar" onclick="atualizarStatus(${orcamento.idOrcamentoRestaurante}, 'Aceito')">Aceitar</button>
+                        <button class="recusar" onclick="atualizarStatus(${orcamento.idOrcamentoRestaurante}, 'Recusado')">Recusar</button>
+                    </div>
+                `;
+                orcamentosDiv.innerHTML += orcamentoContent;
+            } else {
+                console.warn(`Div de orçamentos não encontrada para evento ${eventoId}`);
+            }
+        });
     }
 
-    // Função para atualizar o status do orçamento
     window.atualizarStatus = function (idOrcamento, novoStatus) {
         fetch(`http://localhost:8080/api/orcamentos/${idOrcamento}/atualizarStatus?status=${novoStatus}`, {
             method: 'POST'
@@ -75,7 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .then(message => {
                 alert(message);
-                fetchOrcamentos(); // Recarrega os orçamentos após atualizar o status
+                fetchOrcamentos(idCliente); 
             })
             .catch(error => {
                 console.error('Erro ao atualizar o status:', error);
@@ -83,6 +131,5 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     };
 
-    // Chama a função para buscar os orçamentos
-    fetchOrcamentos();
+    fetchEventosCliente();
 });

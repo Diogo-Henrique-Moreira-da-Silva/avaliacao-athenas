@@ -8,7 +8,7 @@ body {
   .form-container {
     max-width: 600px;
     margin: 50px auto;
-    background: #fff;
+    background: #003366;
     border: 1px solid #e6e6e6;
     padding: 20px;
     border-radius: 8px;
@@ -23,7 +23,7 @@ body {
   
   h1 {
     font-size: 20px;
-    color: #003366;
+    color: white;
   }
   
   .input-group {
@@ -33,7 +33,7 @@ body {
   
   .input-group label {
     font-size: 14px;
-    color: #333;
+    color: white;
   }
   
   input, textarea {
@@ -54,7 +54,7 @@ body {
   
   h2 {
     font-size: 18px;
-    color: #003366;
+    color: white;
     margin: 20px 0;
   }
   
@@ -65,7 +65,7 @@ body {
   
   .rating-group label {
     font-size: 14px;
-    color: #333;
+    color: white;
     display: block;
     margin-bottom: 5px;
   }
@@ -86,7 +86,7 @@ body {
   }
   
   button {
-    background: #003366;
+    background: #D4B380;
     color: #fff;
     border: none;
     padding: 10px 20px;

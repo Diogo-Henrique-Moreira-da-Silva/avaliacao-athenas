@@ -59,11 +59,12 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
-| Restaurante               | Caixa de Texto |  Não editavel             |               |
+| Nome do Restaurante       | Caixa de Texto |  Não editavel             |               |
 | CNPJ                      | Número         |  Não editavel            |               |
-| Endereço                  | Caixa de Texto |  Não editavel            |               |
+| Endereço do Restaurante   | Caixa de Texto |  Não editavel            |               |
 | Telefone do Restaurante   | Número         |  Não editavel            |               |
 | Preço                     | Número         |  Não editavel            |               |
+| Status                    | Número         |  Não editavel            |               |
 
 **Comandos**:
 

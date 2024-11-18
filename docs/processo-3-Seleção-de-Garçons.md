@@ -13,9 +13,9 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 | Descrição da Vaga de Emprego| Área de texto  |                       |               |
 | Experiência Prévia          | Área de texto  |                       |               |
 | Qualificações Procuradas    | Área de texto  |                       |               |
+| Habilidades Exigidas        | Área de texto  |                       |               |
 | Atuação                     | Área de texto  |                       |               |
 | Data e Jornada de Trabalho  | Caixa de Texto |                       |               |
-| Atuação                     | Área de texto  |                       |               |
 | CEP                         | Caixa de Texto |                       |               |
 | Bairro                      | Caixa de Texto |                       |               |
 | Rua                         | Caixa de Texto |                       |               |
@@ -29,7 +29,6 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 | Nome do botão/link    | Destino                                | Tipo   |
 |-----------------------|----------------------------------------|--------|
 | Publicar Vaga         | Analisar Vaga                          | default|
-| Busca                 | Encontra palavra                       | default|
 
 
 ### Analisar Vaga
@@ -37,19 +36,17 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 | Campo                       | Tipo           | Restrições            | Valor Default |
 |-----------------------------|----------------|-----------------------|---------------|
 | Cargo                       | Não Editavel   |                       |               |
-| Idade Minima                | Não Editavel   |                       |               |
 | Buffet                      | Não Editavel   |                       |               |
-| Descrição da Vaga de Emprego| Não Editavel   |                       |               |
+| Idade Minima                | Não Editavel   |                       |               |
+| Descrição                   | Não Editavel   |                       |               |
 | Experiência Prévia          | Não Editavel   |                       |               |
-| Qualificações Procuradas    | Não Editavel   |                       |               |
+| Qualificações               | Não Editavel   |                       |               |
+| Habilidades                 | Não Editavel   |                       |               |
 | Atuação                     | Não Editavel   |                       |               |
-| Data e Jornada de Trabalho  | Não Editavel   |                       |               |
-| Atuação                     | Não Editavel   |                       |               |
-| Endereço                    | Não Editavel   |                       |               |
 | Salário                     | Não Editavel   |                       |               |
 | Benefícios                  | Não Editavel   |                       |               |
-| Status                      | Não Editavel   |                       |               |
-
+| Endereço                    | Não Editavel   |                       |               |
+| Data e Jornada de Trabalho  | Não Editavel   |                       |               |
 
 
 **Comandos:**
@@ -65,7 +62,7 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 | Campo                       | Tipo           | Restrições            | Valor Default |
 |-----------------------------|----------------|-----------------------|---------------|
 | Cargo                       | Não Editavel   |                       |               |
-| Descrição da Vaga de Emprego| Não Editavel   |                       |               |
+| Descrição                   | Não Editavel   |                       |               |
 | Data e Jornada de Trabalho  | Não Editavel   |                       |               |
 | Endereço                    | Não Editavel   |                       |               |
 | Nome                        | Não Editavel   |                       |               |

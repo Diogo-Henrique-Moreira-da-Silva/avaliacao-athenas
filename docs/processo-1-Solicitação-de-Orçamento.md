@@ -8,12 +8,6 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 **Visualizar página principal**
 
-| Campo           | Tipo             | Restrições                          | Valor default |
-|-----------------|------------------|-------------------------------------|---------------|
-| Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
-| Nossos Serviços | Imagens e Caixa de Texto   | Casamento, Formatura, Aniversario, Eventos Corporativos, Confraternizações|               |
-| Depoimentos     | Caixa de Texto   | Não editavel                        |               |
-| Sobre o Atenas  | Caixa de Texto   | Não editavel                        |               |
 
 | Comandos        | Destino                                    | Tipo     |
 |-----------------|--------------------------------------------|----------|
@@ -71,7 +65,10 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 **Escolher um buffet**
 | Campo           | Tipo            | Restrições                    | Valor default |
 |-----------------|-----------------|-------------------------------|---------------|
-| Nome            | Seleção única   | Lista de buffets disponíveis  |               |
+| Nome            | Não editavel    |                               |               |
+| Endereço        | Não editavel    |                               |               |
+| Avaliação       | Não editavel    |                               |               |
+
 
 | Comandos        | Destino                          | Tipo     |
 |-----------------|----------------------------------|----------|
@@ -82,44 +79,51 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 
 
 **Preencher dados de evento**
-| Campo             | Tipo            | Restrições                     | Valor default |
+| Campo                      | Tipo            | Restrições                     | Valor default |
 |----------------------------|-----------------|--------------------------------|---------------|
-| Tipo de eventos            | Seleção única   | "Casamento, Aniversario, Formatura, Corpotativo Outro"|               |
-| data do evento             | Data            | Formato: dd-mm-aaaa            |               |
-| Horario                    | Data            | Formato: dd-mm-aaaa            |               |
-| duração do eventos         | Número          | Formato: dd-mm-aaaa            |               |
+| Identificador              | Seleção única   | "Casamento, Aniversario, Formatura, Corpotativo Outro"|               |
+| data                       | Data            | Formato: dd-mm-aaaa            |               |
+| Horario                    | Hora            | Formato: dd-mm-aaaa            |               |
+| duração do eventos         | Hora            | Formato: dd-mm-aaaa            |               |
 | número de convidados       | Número          | Somente números                |               |
-| Estado                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
-| cidade                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | CEP                        | Número          | Campo Obrigatorio              |               |
 | Logradouro                 | Caixa de Texto  | Mínimo de 8 caracteres         |               |
-| Bairro                     | Caixa de Texto  | Mínimo de 8 caracteres         |               |
 | Numero                     | Número          | Campo Obrigatorio              |               |
-| Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |
-| Orçamento para menu        | Seleção única   | Campo Obrigatorio              |               |
+| Complemento                | Caixa de Texto  | Campo Obrigatorio              |               |
+| Estado                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
+| Bairro                     | Caixa de Texto  | Mínimo de 8 caracteres         |               |
+| cidade                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | Equipamento e/ou estrutura | Seleção única   | Campo Obrigatorio              |               |
+| Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |
 | Outro serviço              | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
 
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
-| enviar          | Entrar em contato com o cliente| default  |
+| enviar          | Salva no BD                    | default  |
+
+
+
 
 **Analise de Orçamento**
 | Campo                      | Tipo            | Restrições  | Valor default |
 |----------------------------|-----------------|-------------|---------------|
-| Tipo de eventos            | Seleção única   | Não editavel|               |
-| data do evento             | Data            | Não editavel|               |
-| Horario                    | Data            | Não editavel|               |
-| duração do eventos         | Número          | Não editavel|               |
-| número de convidados       | Número          | Não editavel|               |
-| Estado                     | Caixa de Texto  | Não editavel|               |
-| cidade                     | Caixa de Texto  | Não editavel|               |
-| CEP                        | Número          | Não editavel|               |
-| Logradouro                 | Caixa de Texto  | Não editavel|               |
-| Bairro                     | Caixa de Texto  | Não editavel|               |
-| Numero                     | Número          | Não editavel|               |
-| Orçamento Maximo           | Numero          | Não editavel|               |
-| Orçamento para menu        | Seleção única   | Não editavel|               |
-| Equipamento e/ou estrutura | Seleção única   | Não editavel|               |
-| Outro serviço              | Seleção única   | Não editavel|               |
+| Cliente                    | Não editavel    |             |               |
+| Horario                    | Não editavel    |             |               |
+| data                       | Não editavel    |             |               |
+| Tipo                       | Não editavel    |             |               |
+| duração                    | Não editavel    |             |               |
+| convidados                 | Não editavel    |             |               |
+| Equipamento                | Não editavel    |             |               |
+| Orçamento Maximo           | Não editavel    |             |               |
+| Serviços Adicionais        | Não editavel    |             |               |
+| Orçamento para menu        | Não editavel    |             |               |
+| Endereço                   | Não editavel    |             |               |
+| Orçamento                  | Numero          |             |               |
+
+| Comandos        | Destino                        | Tipo     |
+|-----------------|--------------------------------|----------|
+| enviar          | Salva no BD e deixa o orçamento nao editavel| default  |
+| enviar Orçamento de Menu| Formulario de orçamento de menu| default  |
+| busca           | Procura termo na pagina        | default  |
+

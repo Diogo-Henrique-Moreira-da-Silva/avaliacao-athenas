@@ -65,7 +65,16 @@
             <artifactId>spring-web</artifactId>
             <version>6.1.14</version>
         </dependency>
+ <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
 
+    <!-- Dependência do Spring Boot Starter Web, se não estiver incluída ainda -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
         <!-- Spring Boot Test for testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -11,21 +11,17 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/feedback")
-@CrossOrigin(origins = "http://localhost:8080") // Ajuste conforme necessário
+@CrossOrigin(origins = "*") // Ajuste conforme necessário
 public class FeedbackController {
 
     @Autowired
     private FeedbackRepository feedbackRepository;
 
-    @PostMapping("/feedback")
-    public ResponseEntity<String> receberFeedback(@RequestBody Feedback feedback) {
-        // Processa o feedback
-        return ResponseEntity.ok("Feedback recebido com sucesso!");
-    }
+    // Endpoint para salvar o feedback
     @PostMapping
     public ResponseEntity<String> salvarFeedback(@RequestBody FeedbackDTO feedbackDTO) {
         Feedback feedback = new Feedback(
-                null,
+                null, // ID será gerado automaticamente pelo banco
                 feedbackDTO.getNome(),
                 feedbackDTO.getEmail(),
                 feedbackDTO.getAvaliacaoGarcom(),
@@ -35,13 +31,15 @@ public class FeedbackController {
                 feedbackDTO.getComentariosAdicionais(),
                 feedbackDTO.getRespostaBuffet()
         );
-
+    
         feedbackRepository.save(feedback);
         return ResponseEntity.ok("Feedback salvo com sucesso!");
     }
 
+    // Endpoint para listar todos os feedbacks
     @GetMapping
     public ResponseEntity<List<Feedback>> listarFeedbacks() {
-        return ResponseEntity.ok(feedbackRepository.findAll());
+        List<Feedback> feedbacks = feedbackRepository.findAll();
+        return ResponseEntity.ok(feedbacks);
     }
 }

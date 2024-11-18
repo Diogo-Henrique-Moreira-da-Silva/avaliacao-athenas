@@ -77,5 +77,4 @@ O processo de Seleção de Garçons é uma fase crítica para assegurar que a eq
 | Fechar Vaga        | Muda os status da vaga no Banco de Dados         | default|
 | Aceitar            | Muda os status da candidatura no Banco de Dados  | default|
 | Recusar            | Muda os status da candidatura no Banco de Dados  | default|
-
-
+| Busca              | Encontra palavra                                 | default|

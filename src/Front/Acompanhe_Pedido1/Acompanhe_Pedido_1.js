@@ -112,7 +112,7 @@ function renderEventos(eventos) {
 
 function redirecionarEnviarOrcamento(eventoId) {
     console.log(`Redirecionando para Enviar Orçamento de Menu com eventoId: ${eventoId}`);
-    window.location.href = `../Enviar_Orçamento_Menu/Enviar_Orçamento_Menu.html?eventoId=${eventoId}`;
+    window.location.href = `../Enviar_Orçamento_Menu/Enviar_Orcamento_Menu.html?eventoId=${eventoId}`;
 }
 
 function enviarOrcamento(eventoId) {

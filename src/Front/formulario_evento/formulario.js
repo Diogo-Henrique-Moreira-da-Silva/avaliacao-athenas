@@ -1,24 +1,34 @@
 document.getElementById('eventForm').addEventListener('submit', async function(event) {
     event.preventDefault();
+    console.log("Formulário enviado.");
 
     // Captura o ID do buffet da URL
     const buffetId = new URLSearchParams(window.location.search).get("buffetId");
     if (!buffetId) {
+        console.error("ID do buffet não encontrado na URL.");
         alert("ID do buffet não encontrado na URL. Verifique se o parâmetro 'buffetId' está presente.");
         return;
     }
+    console.log("ID do buffet capturado:", buffetId);
 
+    // Captura o ID do cliente do localStorage
     const userId = localStorage.getItem("userId");
     if (!userId) {
+        console.error("ID do cliente não encontrado no localStorage.");
         alert("ID do cliente não encontrado no localStorage. Verifique se o usuário está logado.");
         return;
     }
+    console.log("ID do cliente capturado:", userId);
 
     const formData = new FormData(event.target);
 
+    // Obtém os serviços adicionais selecionados e transforma em uma string separada por vírgulas
     const outrosServicosSelecionados = Array.from(document.querySelectorAll('input[name="outros_servicos"]:checked'))
-                                            .map(checkbox => checkbox.value);
+                                            .map(checkbox => checkbox.value)
+                                            .join(", ");
+    console.log("Outros serviços selecionados (string):", outrosServicosSelecionados);
 
+    // Monta o objeto de dados para enviar
     const data = {
         tipoEvento: formData.get("tipo"),
         data: formData.get("data"),
@@ -35,9 +45,11 @@ document.getElementById('eventForm').addEventListener('submit', async function(e
         precisaOrcamentoMenu: formData.get("orcamento_menu") === "Sim",
         equipamento: formData.get("equipamento"),
         orcamentoMaximo: parseFloat(formData.get("orcamento_maximo")),
-        outrosServicos: outrosServicosSelecionados,  
+        outrosServicos: outrosServicosSelecionados,  // Enviado como string única
         temaEvento: formData.get("tema_evento") === "true"
     };
+
+    console.log("Dados do formulário a serem enviados:", data);
 
     try {
         const response = await fetch(`http://127.0.0.1:8080/api/formularios/criar?idBuffet=${buffetId}`, {
@@ -49,34 +61,49 @@ document.getElementById('eventForm').addEventListener('submit', async function(e
             body: JSON.stringify(data)
         });
 
+        console.log("Resposta do servidor:", response);
+
         if (response.ok) {
             alert("Formulário enviado com sucesso!");
+            console.log("Formulário enviado com sucesso.");
         } else {
-            alert("Erro ao enviar o formulário");
+            const errorText = await response.text();
+            console.error("Erro ao enviar o formulário:", errorText);
+            alert("Erro ao enviar o formulário. Detalhes: " + errorText);
         }
     } catch (error) {
         console.error("Erro ao enviar os dados:", error);
+        alert("Erro ao enviar os dados. Verifique o console para mais detalhes.");
     }
 });
 
 // Função para buscar o endereço usando a API ViaCEP
 function buscarEndereco() {
     const cep = document.getElementById('cep').value.replace(/\D/g, '');
+    console.log("CEP inserido:", cep);
+
     if (cep.length === 8) {
         fetch(`https://viacep.com.br/ws/${cep}/json/`)
             .then(response => response.json())
             .then(data => {
+                console.log("Dados do ViaCEP recebidos:", data);
                 if (!data.erro) {
                     document.getElementById('logradouro').value = data.logradouro;
                     document.getElementById('bairro').value = data.bairro;
                     document.getElementById('cidade').value = data.localidade;
                     document.getElementById('estado').value = data.uf;
+                    console.log("Endereço preenchido com sucesso.");
                 } else {
+                    console.warn('CEP não encontrado.');
                     alert('CEP não encontrado.');
                 }
             })
-            .catch(() => alert('Erro ao buscar o CEP.'));
+            .catch(error => {
+                console.error("Erro ao buscar o CEP:", error);
+                alert('Erro ao buscar o CEP.');
+            });
     } else {
+        console.warn("CEP inválido inserido.");
         alert('CEP inválido.');
     }
 }

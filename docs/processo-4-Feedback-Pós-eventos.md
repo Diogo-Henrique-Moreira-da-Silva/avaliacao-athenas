@@ -1,6 +1,6 @@
 ### 3.3.4 Processo 4 – Feedback Pós-Eventos
 
-![Seleção de Garçom](https://github.com/user-attachments/assets/da784491-444b-4103-9cfd-de7dd6b4300b)
+![Feedback](https://github.com/user-attachments/assets/83296141-665d-41c3-b024-512ece590eb7)
 
 
 ### Descrição Geral

@@ -29,8 +29,6 @@ O processo de feedback pós-evento é uma etapa essencial para coletar informaç
 | ---------------       | --------------  | ------------------------------------- | ----------------- |
 | Nome do Cliente       | Não Editavel    |                                       | -                 |
 | E-mail                | Não Editavel    |                                       | -                 |
-| Avaliação             | Não Editavel    |                                       | -                 |
-| Comentários           | Não Editavel    |                                       | -                 |
 
 | **Comandos**      | **Destino**                    | **Tipo** |
 | ----------------- | ------------------------------ | -------- |

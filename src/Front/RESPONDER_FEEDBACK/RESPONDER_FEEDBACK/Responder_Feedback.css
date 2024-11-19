@@ -209,3 +209,6 @@
     color: #c59d6d;
 }
 
+.hidden {
+  display: none;
+}

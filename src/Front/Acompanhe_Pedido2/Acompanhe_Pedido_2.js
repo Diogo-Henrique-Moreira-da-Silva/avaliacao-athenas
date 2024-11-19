@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(data => {
                 console.log("Dados de eventos recebidos:", data);
                 renderEventos(data);
-                fetchOrcamentos(idCliente); 
+                fetchOrcamentos(idCliente);
             })
             .catch(error => console.error('Erro ao buscar eventos:', error));
     }
@@ -29,23 +29,33 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        container.innerHTML = ''; 
+        container.innerHTML = '';
 
         eventos.forEach(evento => {
             const eventoDiv = document.createElement('div');
             eventoDiv.className = 'evento';
-            eventoDiv.id = `evento-${evento.idEvento}`; 
+            eventoDiv.id = `evento-${evento.idEvento}`;
+
             const precisaOrcamentoMenu = evento.precisaOrcamentoMenu ? 'Sim' : 'Não';
             const outrosServicos = evento.outrosServicos || "Nenhum serviço adicional";
 
             let eventoContent = `
-                <p><strong>Horário:</strong> ${evento.horario || 'Não especificado'}</p>
+                <h3>Evento: ${evento.tipoEvento || 'Não especificado'}</h3>
                 <p><strong>Data:</strong> ${evento.data || 'Não especificado'}</p>
-                <p><strong>Tipo:</strong> ${evento.tipoEvento || 'Não especificado'}</p>
+                <p><strong>Horário:</strong> ${evento.horario || 'Não especificado'}</p>
                 <p><strong>Duração:</strong> ${evento.duracao} horas</p>
                 <p><strong>Convidados:</strong> ${evento.numeroConvidados} convidados</p>
                 <p><strong>Equipamento:</strong> ${evento.equipamento || 'Não especificado'}</p>
-                <p><strong>Orçamento Máximo:</strong> R$${evento.orcamentoMaximo.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                <p><strong>Orçamento Evento:</strong> ${
+                    evento.orcamento !== null && evento.orcamento !== undefined 
+                        ? `R$${evento.orcamento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                        : 'Pendente'
+                }</p>
+                <p><strong>Orçamento Máximo:</strong> ${
+                    evento.orcamentoMaximo !== null && evento.orcamentoMaximo !== undefined 
+                        ? `R$${evento.orcamentoMaximo.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                        : 'Não especificado'
+                }</p>
                 <p><strong>Serviços Adicionais:</strong> ${outrosServicos}</p>
                 <p><strong>Precisa de Orçamento de Menu:</strong> ${precisaOrcamentoMenu}</p>
                 <p><strong>Endereço:</strong> ${evento.logradouro}, ${evento.numero} ${evento.complemento || ''} - ${evento.bairro}, ${evento.cidade} - ${evento.estado}, CEP: ${evento.cep}</p>
@@ -83,9 +93,10 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderOrcamentos(orcamentos) {
         orcamentos.forEach(orcamento => {
             const eventoId = orcamento.idEvento;
+            const idOrcamento = orcamento.idOrcamentoRestaurante;
 
-            if (!eventoId) {
-                console.error("Orçamento com idEvento undefined:", orcamento);
+            if (!eventoId || !idOrcamento) {
+                console.error("Orçamento com idEvento ou idOrcamento undefined:", orcamento);
                 return;
             }
 
@@ -99,9 +110,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         <p><strong>Endereço do Restaurante:</strong> ${orcamento.ruaRestaurante}, ${orcamento.numeroRestaurante} - CEP: ${orcamento.cepRestaurante}</p>
                         <p><strong>Telefone do Restaurante:</strong> ${orcamento.telefoneRestaurante}</p>
                         <p><strong>Preço:</strong> R$ ${orcamento.precoRestaurante.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                        <p><strong>Status:</strong> ${orcamento.status || "Pendente"}</p>
-                        <button class="aceitar" onclick="atualizarStatus(${orcamento.idOrcamentoRestaurante}, 'Aceito')">Aceitar</button>
-                        <button class="recusar" onclick="atualizarStatus(${orcamento.idOrcamentoRestaurante}, 'Recusado')">Recusar</button>
+                        <p><strong>Status:</strong> ${orcamento.status}</p>
+                        ${orcamento.status === 'Aceito' || orcamento.status === 'Recusado' ? '' : `
+                        <button class="aceitar" onclick="atualizarStatus(${idOrcamento}, 'Aceito')">Aceitar</button>
+                        <button class="recusar" onclick="atualizarStatus(${idOrcamento}, 'Recusado')">Recusar</button>
+                        `}
                     </div>
                 `;
                 orcamentosDiv.innerHTML += orcamentoContent;
@@ -112,10 +125,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     window.atualizarStatus = function (idOrcamento, novoStatus) {
+        console.log(`Atualizando status do orçamento ID: ${idOrcamento} para: ${novoStatus}`);
+        
         fetch(`http://localhost:8080/api/orcamentos/${idOrcamento}/atualizarStatus?status=${novoStatus}`, {
             method: 'POST'
         })
             .then(response => {
+                console.log("Resposta da atualização de status:", response);
                 if (!response.ok) {
                     throw new Error('Erro ao atualizar o status');
                 }
@@ -123,7 +139,7 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .then(message => {
                 alert(message);
-                fetchOrcamentos(idCliente); 
+                fetchOrcamentos(idCliente);
             })
             .catch(error => {
                 console.error('Erro ao atualizar o status:', error);

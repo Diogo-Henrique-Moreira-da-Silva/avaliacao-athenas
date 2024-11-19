@@ -1,31 +1,105 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Função para ativar as estrelas
-    const starsContainers = document.querySelectorAll(".stars");
-  
-    starsContainers.forEach(container => {
-      for (let i = 1; i <= 5; i++) {
-        const star = document.createElement("i");
-        star.textContent = "★";
-        star.dataset.value = i;
-  
-        star.addEventListener("click", () => {
-          const allStars = container.querySelectorAll("i");
-          allStars.forEach(s => s.classList.remove("selected"));
-  
-          for (let j = 0; j < i; j++) {
-            allStars[j].classList.add("selected");
-          }
+  const urlParams = new URLSearchParams(window.location.search);
+  const feedbackId = urlParams.get("id");
+
+  if (feedbackId) {
+    loadFeedbackDetails(feedbackId);
+  } else {
+    alert("ID do feedback não encontrado.");
+  }
+
+  // Função para enviar a resposta
+  const form = document.getElementById("feedback-form");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const resposta = document.getElementById("respostaBuffet").value;
+    
+    if (resposta) {
+      try {
+        const response = await fetch(`http://localhost:8080/api/feedback/${feedbackId}/responder`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ resposta })
         });
-  
-        container.appendChild(star);
+
+        if (response.ok) {
+          alert("Resposta enviada com sucesso!");
+          // Oculta o campo de resposta e o botão de envio
+          document.getElementById("respostaBuffet").setAttribute("readonly", true);
+          document.querySelector(".submit-btn").classList.add("hidden");
+        } else {
+          alert("Erro ao enviar a resposta.");
+        }
+      } catch (error) {
+        console.error("Erro de conexão:", error);
+        alert("Erro ao conectar com o servidor.");
       }
-    });
-  
-    // Função para o botão de envio
-    const form = document.getElementById("feedback-form");
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      alert("Resposta enviada com sucesso!");
-    });
+    } else {
+      alert("Por favor, insira uma resposta.");
+    }
   });
-  
+});
+
+async function loadFeedbackDetails(id) {
+  try {
+    const response = await fetch(`http://localhost:8080/api/feedback/${id}`);
+    if (response.ok) {
+      const feedback = await response.json();
+      console.log("Feedback recebido:", feedback); // Verifique o conteúdo do feedback
+      displayFeedback(feedback);
+    } else {
+      console.error("Erro ao carregar detalhes do feedback:", response.statusText);
+    }
+  } catch (error) {
+    console.error("Erro de conexão:", error);
+  }
+}
+
+function displayFeedback(feedback) {
+  const nomeField = document.getElementById("nome");
+  if (nomeField) nomeField.value = feedback.nome;
+
+  const emailField = document.getElementById("email");
+  if (emailField) emailField.value = feedback.email;
+
+  const comentariosField = document.getElementById("comentarios");
+  if (comentariosField) comentariosField.value = feedback.comentariosAdicionais;
+
+  // Configurar avaliações
+  setRating("garcom", feedback.avaliacaoGarcom);
+  setRating("organizacao", feedback.avaliacaoOrganizacao);
+  setRating("equipe", feedback.avaliacaoEquipe);
+  setRating("pratos", feedback.avaliacaoPratos);
+
+  // Verificar se já existe uma resposta do buffet
+  const respostaBuffetField = document.getElementById("respostaBuffet");
+  const submitButton = document.querySelector(".submit-btn");
+
+  if (feedback.respostaBuffet) {
+    respostaBuffetField.value = feedback.respostaBuffet;
+    respostaBuffetField.setAttribute("readonly", true); // Desativar campo de resposta
+    submitButton.classList.add("hidden"); // Ocultar botão de envio
+  } else {
+    respostaBuffetField.removeAttribute("readonly"); // Permitir edição caso não haja resposta
+    submitButton.classList.remove("hidden"); // Exibir botão de envio caso não haja resposta
+  }
+}
+
+function setRating(categoryId, value) {
+  const container = document.getElementById(categoryId);
+  if (!container) return;
+
+  container.innerHTML = ""; 
+
+  for (let i = 1; i <= 5; i++) {
+    const star = document.createElement("i");
+    star.textContent = "★";
+    
+    // Adiciona a classe 'selected' apenas se o valor da estrela for menor ou igual ao valor da avaliação
+    if (i <= value) {
+      star.classList.add("selected");
+    }
+    
+    container.appendChild(star);
+  }
+}

@@ -1,19 +1,18 @@
 package br.com.atenasbuffet.api.model;
 
-import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "feedback")
 public class Feedback {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long id_feedback;
 
     private String nome;
     private String email;
@@ -22,5 +21,78 @@ public class Feedback {
     private int avaliacaoEquipe;
     private int avaliacaoPratos;
     private String comentariosAdicionais;
-    private String respostaBuffet;
+    private String respostaBuffet; // Novo campo para armazenar a resposta
+
+    // Getters e Setters
+    public Long getId_feedback() {
+        return id_feedback;
+    }
+
+    public void setId_feedback(Long id_feedback) {
+        this.id_feedback = id_feedback;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public int getAvaliacaoGarcom() {
+        return avaliacaoGarcom;
+    }
+
+    public void setAvaliacaoGarcom(int avaliacaoGarcom) {
+        this.avaliacaoGarcom = avaliacaoGarcom;
+    }
+
+    public int getAvaliacaoOrganizacao() {
+        return avaliacaoOrganizacao;
+    }
+
+    public void setAvaliacaoOrganizacao(int avaliacaoOrganizacao) {
+        this.avaliacaoOrganizacao = avaliacaoOrganizacao;
+    }
+
+    public int getAvaliacaoEquipe() {
+        return avaliacaoEquipe;
+    }
+
+    public void setAvaliacaoEquipe(int avaliacaoEquipe) {
+        this.avaliacaoEquipe = avaliacaoEquipe;
+    }
+
+    public int getAvaliacaoPratos() {
+        return avaliacaoPratos;
+    }
+
+    public void setAvaliacaoPratos(int avaliacaoPratos) {
+        this.avaliacaoPratos = avaliacaoPratos;
+    }
+
+    public String getComentariosAdicionais() {
+        return comentariosAdicionais;
+    }
+
+    public void setComentariosAdicionais(String comentariosAdicionais) {
+        this.comentariosAdicionais = comentariosAdicionais;
+    }
+
+    public String getRespostaBuffet() {
+        return respostaBuffet;
+    }
+
+    public void setRespostaBuffet(String respostaBuffet) {
+        this.respostaBuffet = respostaBuffet;
+    }
 }

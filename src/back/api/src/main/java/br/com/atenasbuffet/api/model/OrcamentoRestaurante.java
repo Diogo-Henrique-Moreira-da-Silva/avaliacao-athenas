@@ -11,7 +11,7 @@ import jakarta.persistence.Table;
 public class OrcamentoRestaurante {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long IDOrcamentoRestaurante;
+    private Long idOrcamentoRestaurante;
 
     private String nomeCliente;
     private String cpfCliente;
@@ -26,15 +26,15 @@ public class OrcamentoRestaurante {
     private Long idCliente;
     private Long idEvento;
 
-    private String Status;
+    private String status;
 
     // Getters e Setters
 
-    public Long getidEvento() {
+    public Long getIdEvento() {
         return idEvento;
     }
 
-    public void setidEvento(Long idEvento) {
+    public void setIdEvento(Long idEvento) {
         this.idEvento = idEvento;
     }
 
@@ -54,13 +54,14 @@ public class OrcamentoRestaurante {
         this.idCliente = idCliente;
     }
     
-    public Long getIDOrcamentoRestaurante() {
-        return IDOrcamentoRestaurante;
+    public Long getIdOrcamentoRestaurante() {
+        return idOrcamentoRestaurante;
     }
 
-    public void setIDOrcamentoRestaurante(Long IDOrcamentoRestaurante) {
-        this.IDOrcamentoRestaurante = IDOrcamentoRestaurante;
+    public void setIdOrcamentoRestaurante(Long idOrcamentoRestaurante) {
+        this.idOrcamentoRestaurante = idOrcamentoRestaurante;
     }
+    
     public String getNomeCliente() {
         return nomeCliente;
     }
@@ -134,11 +135,10 @@ public class OrcamentoRestaurante {
     }
     
     public String getStatus() {
-        return Status;
+        return status;
     }
 
-    public void setStatus(String Status) {
-        this.Status = Status;
+    public void setStatus(String status) {
+        this.status = status;
     }
-
 }

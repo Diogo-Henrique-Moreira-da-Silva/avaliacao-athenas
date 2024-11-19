@@ -10,41 +10,41 @@
   <div class="feedback-container">
     <header>
       <button class="back-btn">&larr;</button>
-      <img src="/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Img/Athenas Buffet Logo.svg" alt="Logo Atenas" class="logo">
+      <img src="../../Img/Athenas Buffet Logo.svg" alt="Logo Atenas" class="logo">
     </header>
 
     <h1>Formulário de Feedback</h1>
 
     <form id="feedback-form">
-      <input type="text" value="Davi Santos" readonly class="input-field">
-      <input type="email" value="Davi@gmail.com.br" readonly class="input-field">
+      <input type="text" id="nome" value="Davi Santos" readonly class="input-field">
+      <input type="email" id="email" value="Davi@gmail.com.br" readonly class="input-field">
 
       <h2>Avale nossos serviços</h2>
 
       <div class="rating-section">
         <div class="rating-row">
           <label>Serviço de Garçom</label>
-          <div class="stars" data-category="garcom"></div>
+          <div class="stars" id="garcom" data-category="garcom"></div>
         </div>
         <div class="rating-row">
           <label>Organização</label>
-          <div class="stars" data-category="organizacao"></div>
+          <div class="stars" id="organizacao" data-category="organizacao"></div>
         </div>
         <div class="rating-row">
           <label>Receptividade da Equipe</label>
-          <div class="stars" data-category="equipe"></div>
+          <div class="stars" id="equipe" data-category="equipe"></div>
         </div>
         <div class="rating-row">
           <label>Qualidade dos Pratos</label>
-          <div class="stars" data-category="pratos"></div>
+          <div class="stars" id="pratos" data-category="pratos"></div>
         </div>
       </div>
 
       <label>Comentários Adicionais</label>
-      <textarea class="textarea-field" placeholder="Adicione seus comentários aqui..."></textarea>
+      <textarea id="comentarios" class="textarea-field" placeholder="Adicione seus comentários aqui..." readonly></textarea>
 
       <label>Resposta do Buffet</label>
-      <textarea class="textarea-field" placeholder="Espaço reservado para o buffet..." readonly></textarea>
+      <textarea id="respostaBuffet" class="textarea-field" placeholder="Espaço reservado para o buffet..."></textarea>
 
       <button type="submit" class="submit-btn">Enviar Resposta</button>
     </form>
@@ -53,11 +53,11 @@
   <footer>
     <div class="footer-content">
       <div class="footer-left">
-        <img src="../Img/Athenas Buffet Logo.svg" alt="Logo Athenas" class="footer-logo">
+        <img src="../../Img/Athenas Buffet Logo.svg" alt="Logo Athenas" class="footer-logo">
         <div class="footer-icons">
-          <a href="#" class="icon-button"><img src="/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Img/Home/whatsapp.svg" alt="WhatsApp" class="icon"></a>
-          <a href="#" class="icon-button"><img src="/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Img/Home/mail.svg" alt="Email" class="icon"></a>
-          <a href="https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2024-2-ti2-3687100-atenasbuffet/tree/main" class="icon-button"><img src="/pmg-es-2024-2-ti2-3687100-atenasbuffet/src/Front/Img/Home/github (2).svg" alt="Github" class="icon"></a>
+          <a href="#" class="icon-button"><img src="../../Img/Home/whatsapp.svg" alt="WhatsApp" class="icon"></a>
+          <a href="#" class="icon-button"><img src="../../Img/Home/mail.svg" alt="Email" class="icon"></a>
+          <a href="https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2024-2-ti2-3687100-atenasbuffet/tree/main" class="icon-button"><img src="../../Img/Home/github (2).svg" alt="Github" class="icon"></a>
         </div>
       </div>
       <div class="footer-center">
@@ -75,7 +75,6 @@
       </div>
     </div>
   </footer>
-
 
   <script src="Responder_Feedback.js"></script>
 </body>

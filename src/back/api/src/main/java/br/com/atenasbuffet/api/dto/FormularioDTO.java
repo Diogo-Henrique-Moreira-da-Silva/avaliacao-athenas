@@ -11,9 +11,8 @@ import jakarta.validation.constraints.Pattern;
 
 public class FormularioDTO {
 
-    private Long idEvento;  // Adicionado para identificar o evento
-
-    private String nomeCliente;  // Adicionado para exibir o nome do cliente associado
+    private Long idEvento; 
+    private String nomeCliente;  
     
     @NotEmpty(message = "Tipo de evento é obrigatório")
     private String tipoEvento;
@@ -56,6 +55,7 @@ public class FormularioDTO {
 
     private Double orcamento;
 
+    private String status;  
 
     @DecimalMin(value = "0.0", inclusive = false, message = "Orçamento máximo deve ser maior que zero")
     @NotNull(message = "Orçamento máximo é obrigatório")
@@ -215,5 +215,13 @@ public class FormularioDTO {
 
     public void setOutrosServicos(String outrosServicos) {
         this.outrosServicos = outrosServicos;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

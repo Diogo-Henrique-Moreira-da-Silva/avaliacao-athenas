@@ -66,6 +66,7 @@ document.getElementById('eventForm').addEventListener('submit', async function(e
         if (response.ok) {
             alert("Formulário enviado com sucesso!");
             console.log("Formulário enviado com sucesso.");
+            window.location.href = '../Acompanhe_Pedido2/Acompanhe_Pedido_2.html';
         } else {
             const errorText = await response.text();
             console.error("Erro ao enviar o formulário:", errorText);

@@ -9,7 +9,7 @@ async function fetchBuffets() {
         buffets.forEach(buffet => {
             const card = document.createElement('div');
             card.classList.add('buffet-card');
-            //Redireciona para o formulario com o Id do buffet na URL
+            // Redireciona para o formulario com o Id do buffet na URL
             card.addEventListener('click', () => {
                 window.location.href = `../formulario_evento/formulario.html?buffetId=${buffet.idbuffet}`;
             });
@@ -40,16 +40,22 @@ async function fetchBuffets() {
             address.appendChild(document.createTextNode(` ${buffet.rua}, ${buffet.numero} - ${buffet.bairro}, CEP: ${buffet.cep}`));
             details.appendChild(address);
 
+            const phone = document.createElement('p');
+            const phoneIcon = document.createElement('img');
+            phoneIcon.src = '../Img/Selecionar_Buffet/Telefone.png'; 
+            phoneIcon.alt = 'Telefone';
+            phoneIcon.width = 20;
+            phoneIcon.height = 20;
+            phone.appendChild(phoneIcon);
+            phone.appendChild(document.createTextNode(` ${buffet.telefone}`));
+            details.appendChild(phone);
+
             const rating = document.createElement('p');
             const starIcon = document.createElement('img');
-            starIcon.src = '../Img/Selecionar_Buffet/star.svg';
             starIcon.alt = 'Nota';
             starIcon.width = 20;
             starIcon.height = 20;
-            rating.appendChild(starIcon);
-            rating.appendChild(document.createTextNode(' 4,9'));
             details.appendChild(rating);
-
             info.appendChild(details);
             card.appendChild(info);
 

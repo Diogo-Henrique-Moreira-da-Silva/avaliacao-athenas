@@ -104,7 +104,7 @@ public class FormularioController {
     }
 
     @PutMapping("/{eventoId}/atualizar-orcamento")
-public ResponseEntity<String> atualizarOrcamento(@PathVariable Long eventoId, @RequestBody Map<String, Double> payload) {
+    public ResponseEntity<String> atualizarOrcamento(@PathVariable Long eventoId, @RequestBody Map<String, Double> payload) {
     Optional<Formulario> optionalFormulario = formularioRepository.findById(eventoId);
         if (optionalFormulario.isPresent()) {
             Formulario formulario = optionalFormulario.get();
@@ -117,7 +117,7 @@ public ResponseEntity<String> atualizarOrcamento(@PathVariable Long eventoId, @R
     }
 
     @GetMapping("/eventos/cliente")
-public List<FormularioDTO> buscarEventosPorCliente(@RequestParam Long idCliente) {
+    public List<FormularioDTO> buscarEventosPorCliente(@RequestParam Long idCliente) {
     List<Formulario> eventos = formularioRepository.findByIdCliente(idCliente);
     return eventos.stream().map(evento -> {
         FormularioDTO dto = new FormularioDTO();
@@ -140,9 +140,23 @@ public List<FormularioDTO> buscarEventosPorCliente(@RequestParam Long idCliente)
         dto.setEstado(evento.getEstado());
         dto.setCep(evento.getCep());
         dto.setOrcamento(evento.getOrcamento());
+        dto.setStatus(evento.getStatus());  
+
         return dto;
     }).collect(Collectors.toList());
-}
+    }
 
+    @PutMapping("/{eventoId}/atualizar-status")
+    public ResponseEntity<String> atualizarStatus(@PathVariable Long eventoId, @RequestBody Map<String, String> payload) {
+    Optional<Formulario> optionalFormulario = formularioRepository.findById(eventoId);
+    if (optionalFormulario.isPresent()) {
+        Formulario formulario = optionalFormulario.get();
+        formulario.setStatus(payload.get("status"));
+        formularioRepository.save(formulario);
+        return ResponseEntity.ok("Status atualizado com sucesso!");
+    } else {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Evento não encontrado.");
+    }
+    }
 
 }

@@ -41,6 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             let eventoContent = `
                 <h3>Evento: ${evento.tipoEvento || 'Não especificado'}</h3>
+                <p><strong>Status:</strong> ${evento.status || 'Ativo'}</p>
                 <p><strong>Data:</strong> ${evento.data || 'Não especificado'}</p>
                 <p><strong>Horário:</strong> ${evento.horario || 'Não especificado'}</p>
                 <p><strong>Duração:</strong> ${evento.duracao} horas</p>
@@ -63,6 +64,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
             eventoDiv.innerHTML = eventoContent;
 
+            // Condicional para botões de status e ícone de estrela
+            if (evento.status !== 'Concluído' && evento.status !== 'Cancelado') {
+                const statusButtonsDiv = document.createElement('div');
+                statusButtonsDiv.className = 'status-buttons';
+
+                const btnCancelar = document.createElement('button');
+                btnCancelar.className = 'cancelar';
+                btnCancelar.innerText = 'Cancelar';
+                btnCancelar.onclick = () => atualizarStatusEvento(evento.idEvento, 'Cancelado');
+
+                const btnConcluido = document.createElement('button');
+                btnConcluido.className = 'concluido';
+                btnConcluido.innerText = 'Concluído';
+                btnConcluido.onclick = () => atualizarStatusEvento(evento.idEvento, 'Concluído');
+
+                statusButtonsDiv.appendChild(btnCancelar);
+                statusButtonsDiv.appendChild(btnConcluido);
+                eventoDiv.appendChild(statusButtonsDiv);
+            } else if (evento.status === 'Concluído') {
+                // Exibe a estrela de avaliação que redireciona para outra página
+                const estrelaLink = document.createElement('a');
+                estrelaLink.href = `../FORMULARIO_FEEDBACK/FORMULARIO_FEEDBACK/Formulario_Feedback.html?idEvento=${evento.idEvento}`;
+                estrelaLink.className = 'estrela-avaliacao';
+                estrelaLink.innerHTML = '⭐'; // Pode ser substituído por um ícone de estrela em HTML/CSS
+                eventoDiv.appendChild(estrelaLink);
+            }
+
             const orcamentosDiv = document.createElement('div');
             orcamentosDiv.id = `orcamentos-evento-${evento.idEvento}`;
             orcamentosDiv.className = 'orcamentos-container';
@@ -73,6 +101,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
             console.log(`Div de orçamentos criada para evento ID: ${evento.idEvento}`);
         });
+    }
+
+    function atualizarStatusEvento(eventoId, novoStatus) {
+        console.log(`Atualizando status do evento ID: ${eventoId} para: ${novoStatus}`);
+        
+        fetch(`http://localhost:8080/api/formularios/${eventoId}/atualizar-status`, {
+            method: 'PUT',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ status: novoStatus })
+        })
+            .then(response => {
+                if (!response.ok) throw new Error('Erro ao atualizar o status do evento');
+                return response.text();
+            })
+            .then(message => {
+                alert(message);
+                fetchEventosCliente(); // Atualiza a lista de eventos após a alteração
+            })
+            .catch(error => {
+                console.error('Erro ao atualizar o status do evento:', error);
+                alert("Erro ao atualizar o status do evento.");
+            });
     }
 
     function fetchOrcamentos(idCliente) {
@@ -112,8 +164,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         <p><strong>Preço:</strong> R$ ${orcamento.precoRestaurante.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                         <p><strong>Status:</strong> ${orcamento.status}</p>
                         ${orcamento.status === 'Aceito' || orcamento.status === 'Recusado' ? '' : `
-                        <button class="aceitar" onclick="atualizarStatus(${idOrcamento}, 'Aceito')">Aceitar</button>
-                        <button class="recusar" onclick="atualizarStatus(${idOrcamento}, 'Recusado')">Recusar</button>
+                        <button class="aceitar" onclick="atualizarStatusOrcamento(${idOrcamento}, 'Aceito')">Aceitar</button>
+                        <button class="recusar" onclick="atualizarStatusOrcamento(${idOrcamento}, 'Recusado')">Recusar</button>
                         `}
                     </div>
                 `;
@@ -124,26 +176,24 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    window.atualizarStatus = function (idOrcamento, novoStatus) {
+    window.atualizarStatusOrcamento = function (idOrcamento, novoStatus) {
         console.log(`Atualizando status do orçamento ID: ${idOrcamento} para: ${novoStatus}`);
         
         fetch(`http://localhost:8080/api/orcamentos/${idOrcamento}/atualizarStatus?status=${novoStatus}`, {
             method: 'POST'
         })
             .then(response => {
-                console.log("Resposta da atualização de status:", response);
-                if (!response.ok) {
-                    throw new Error('Erro ao atualizar o status');
-                }
+                if (!response.ok) throw new Error('Erro ao atualizar o status do orçamento');
                 return response.text();
             })
             .then(message => {
                 alert(message);
-                fetchOrcamentos(idCliente);
+                fetchOrcamentos(idCliente); 
+                location.reload()
             })
             .catch(error => {
-                console.error('Erro ao atualizar o status:', error);
-                alert("Erro ao atualizar o status.");
+                console.error('Erro ao atualizar o status do orçamento:', error);
+                alert("Erro ao atualizar o status do orçamento.");
             });
     };
 

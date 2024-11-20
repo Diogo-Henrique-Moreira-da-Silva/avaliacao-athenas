@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
 
+
 @Entity
 @Table(name = "evento")
 public class Formulario {
@@ -37,6 +38,7 @@ public class Formulario {
     private boolean precisaOrcamentoMenu;
     private String equipamento;
     private Double orcamento;
+    private String status;
 
 
     @DecimalMin(value = "0.0", inclusive = false, message = "Orçamento máximo deve ser maior que zero")
@@ -217,5 +219,13 @@ public class Formulario {
     
     public void setOrcamento(Double orcamento) {
         this.orcamento = orcamento;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

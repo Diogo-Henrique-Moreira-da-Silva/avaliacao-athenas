@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.atenasbuffet.api.model.Feedback;
+import br.com.atenasbuffet.api.model.Formulario;
 import br.com.atenasbuffet.api.repository.FeedbackRepository;
+import br.com.atenasbuffet.api.repository.FormularioRepository;
 
 @RestController
 @CrossOrigin(origins = "*")
@@ -25,6 +27,9 @@ public class FeedbackController {
 
     @Autowired
     private FeedbackRepository feedbackRepository;
+    
+    @Autowired
+    private FormularioRepository formularioRepository; // Injeção do FormularioRepository
 
     // Endpoint para salvar feedback
     @PostMapping
@@ -47,14 +52,13 @@ public class FeedbackController {
         }
     }
 
-    // Endpoint para buscar feedback por ID@GetMapping("/{id}")
+    // Endpoint para buscar feedback por ID
     @GetMapping("/{id}")
     public ResponseEntity<Feedback> buscarFeedbackPorId(@PathVariable Long id) {
-    Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
-    return feedbackOpt.map(ResponseEntity::ok)
-                      .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
+        return feedbackOpt.map(ResponseEntity::ok)
+                          .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
-
 
     // Endpoint para deletar feedback por ID
     @DeleteMapping("/{id}")
@@ -67,17 +71,40 @@ public class FeedbackController {
         }
     }
 
+    // Endpoint para adicionar uma resposta ao feedback e atualizar o idEvento
     @PostMapping("/{id}/responder")
-    public ResponseEntity<?> responderFeedback(@PathVariable Long id, @RequestBody Map<String, String> payload) {
-    Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
-    if (feedbackOpt.isPresent()) {
-        Feedback feedback = feedbackOpt.get();
-        feedback.setRespostaBuffet(payload.get("resposta"));
-        feedbackRepository.save(feedback);
-        return ResponseEntity.ok("Resposta enviada com sucesso.");
-    } else {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Feedback não encontrado.");
-    }
+    public ResponseEntity<?> responderFeedback(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
+        Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
+        if (feedbackOpt.isPresent()) {
+            Feedback feedback = feedbackOpt.get();
+            feedback.setRespostaBuffet((String) payload.get("resposta"));
+
+            // Verifica se o payload contém o idEvento e atualiza se disponível
+            if (payload.get("idEvento") != null) {
+                Long idEvento = Long.valueOf(payload.get("idEvento").toString());
+                feedback.setIdEvento(idEvento);
+            }
+
+            feedbackRepository.save(feedback);
+            return ResponseEntity.ok("Resposta enviada com sucesso.");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Feedback não encontrado.");
+        }
     }
 
+    // Endpoint para buscar feedback por ID do evento
+    @GetMapping("/evento/{idEvento}")
+    public ResponseEntity<Feedback> buscarFeedbackPorIdEvento(@PathVariable Long idEvento) {
+        Optional<Feedback> feedbackOpt = feedbackRepository.findByIdEvento(idEvento);
+        return feedbackOpt.map(ResponseEntity::ok)
+                          .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+    // Endpoint para obter o ID do buffet associado ao evento
+    @GetMapping("/{idEvento}/buffet")
+    public ResponseEntity<Long> obterIdBuffetDoEvento(@PathVariable Long idEvento) {
+        Optional<Formulario> formularioOpt = formularioRepository.findById(idEvento);
+        return formularioOpt.map(formulario -> ResponseEntity.ok(formulario.getIdBuffet()))
+                            .orElse(ResponseEntity.notFound().build());
+    }
 }

@@ -1,5 +1,6 @@
 package br.com.atenasbuffet.api.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,7 +22,16 @@ public class Feedback {
     private int avaliacaoEquipe;
     private int avaliacaoPratos;
     private String comentariosAdicionais;
-    private String respostaBuffet; // Novo campo para armazenar a resposta
+    private String respostaBuffet;
+
+    @Column(name = "id_evento")
+    private Long idEvento;
+
+    @Column(name = "id_buffet")
+    private Long idBuffet;
+
+    @Column(name = "id_cliente")
+    private Long idCliente;
 
     // Getters e Setters
     public Long getId_feedback() {
@@ -94,5 +104,29 @@ public class Feedback {
 
     public void setRespostaBuffet(String respostaBuffet) {
         this.respostaBuffet = respostaBuffet;
+    }
+
+    public Long getIdEvento() {
+        return idEvento;
+    }
+
+    public void setIdEvento(Long idEvento) {
+        this.idEvento = idEvento;
+    }
+
+    public Long getIdBuffet() {
+        return idBuffet;
+    }
+
+    public void setIdBuffet(Long idBuffet) {
+        this.idBuffet = idBuffet;
+    }
+
+    public Long getIdCliente() {
+        return idCliente;
+    }
+
+    public void setIdCliente(Long idCliente) {
+        this.idCliente = idCliente;
     }
 }

@@ -1,12 +1,13 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const urlParams = new URLSearchParams(window.location.search);
-  const idEvento = urlParams.get("idEvento"); // Captura o idEvento da URL
-  console.log("ID do Evento:", idEvento); // Log para verificar o idEvento da URL
+  const idEvento = urlParams.get("idEvento"); 
+  console.log("ID do Evento:", idEvento); 
+  const userId = localStorage.getItem("userId");
+  console.log("User ID do localStorage:", userId);
 
   let idBuffet = null;
 
   if (idEvento) {
-    // Tenta buscar o idBuffet associado ao idEvento
     try {
       const buffetResponse = await fetch(`http://localhost:8080/api/feedback/${idEvento}/buffet`);
       if (buffetResponse.ok) {
@@ -19,23 +20,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.error("Erro ao buscar idBuffet:", error);
     }
 
-    // Tenta carregar um feedback existente para o idEvento
     const feedbackExistente = await carregarFeedbackExistente(idEvento);
     if (feedbackExistente) {
       console.log("Feedback existente encontrado:", feedbackExistente); // Log para verificar os dados do feedback
-      inicializarEstrelas(false); // Inicializar as estrelas sem clique
-      preencherFormulario(feedbackExistente); // Preenche o formulário com os dados do feedback
-      tornarFormularioNaoEditavel(); // Torna o formulário não editável
+      inicializarEstrelas(false); 
+      preencherFormulario(feedbackExistente); 
+      tornarFormularioNaoEditavel(); 
     } else {
       console.log("Nenhum feedback encontrado para este ID de evento.");
-      inicializarEstrelas(true); // Inicializa as estrelas em modo editável para um novo feedback
+      inicializarEstrelas(true); 
     }
   } else {
     console.log("ID do Evento não fornecido.");
-    inicializarEstrelas(true); // Inicializa as estrelas em modo editável se não houver ID de evento
+    inicializarEstrelas(true); 
   }
 
-  // Enviar o formulário de feedback
   document.getElementById("feedbackForm").addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -47,12 +46,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       avaliacaoEquipe: getRatingValue("equipe"),
       avaliacaoPratos: getRatingValue("pratos"),
       comentariosAdicionais: document.getElementById("comentarios").value,
+      idBuffet: idBuffet ? parseInt(idBuffet) : null, // Inclua o idBuffet
       idEvento: idEvento ? parseInt(idEvento) : null, // Inclui o idEvento no feedback
-      idBuffet: idBuffet ? parseInt(idBuffet) : null  // Inclui o idBuffet no feedback, se disponível
+      idCliente: userId ? parseInt(userId) : null, // Inclui o userId no idCliente
     };
-
-    console.log("Feedback para envio:", feedback); // Log para verificar os dados do feedback antes do envio
-
+  
+    console.log("Feedback para envio:", feedback); // Log para verificar o payload enviado
+  
     try {
       const response = await fetch("http://localhost:8080/api/feedback", {
         method: "POST",
@@ -61,17 +61,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         },
         body: JSON.stringify(feedback),
       });
-
+  
       if (response.ok) {
         alert("Feedback enviado com sucesso!");
         document.getElementById("feedbackForm").reset();
-        resetRatings(); // Reinicializa o valor das estrelas
-        location.reload()
+        resetRatings(); // Reinicializa as estrelas
+        location.reload(); // Recarrega a página
       } else {
         alert("Erro ao enviar feedback.");
+        console.error("Erro na resposta do servidor:", response.statusText);
       }
     } catch (error) {
-      console.error("Erro de conexão:", error);
+      console.error("Erro de conexão ao enviar feedback:", error);
       alert("Erro ao conectar com o servidor.");
     }
   });

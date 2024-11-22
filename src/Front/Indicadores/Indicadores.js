@@ -1,152 +1,127 @@
 document.addEventListener("DOMContentLoaded", async () => {
-    const userId = localStorage.getItem("userId"); // Obtém o ID do buffet logado
+    const userId = localStorage.getItem("userId");
 
     if (!userId) {
         console.error("ID do usuário não encontrado no localStorage.");
         return;
     }
 
-    try {
-        // Renderiza o gráfico de orçamentos aceitos vs outros
-        await renderGraficoOrcamentos(userId);
+    // Renderiza os três gráficos ao carregar a página
+    await renderGraficoOrcamentos(userId);
+    await renderGraficoCandidaturas(userId);
+    await renderGraficoAvaliacoes(userId);
 
-        // Renderiza o gráfico de vagas com e sem candidaturas
-        await renderGraficoCandidaturas(userId);
-    } catch (error) {
-        console.error("Erro ao renderizar gráficos:", error);
+    async function renderGraficoOrcamentos(userId) {
+        const canvas = document.getElementById("graficoOrcamentos").getContext("2d");
+        const porcentagemDiv = document.getElementById("orcamentos-porcentagem");
+        const totalDiv = document.getElementById("orcamentos-total");
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/orcamentos/buffet?idBuffet=${userId}`);
+            if (!response.ok) throw new Error("Erro ao buscar dados de orçamentos.");
+            const data = await response.json();
+
+            let aceitos = 0, outros = 0;
+            data.forEach(orcamento => {
+                if (orcamento.status === "Aceito") aceitos++;
+                else outros++;
+            });
+
+            const total = aceitos + outros;
+            porcentagemDiv.innerHTML = `
+                <p>Aceitos: ${(aceitos / total * 100).toFixed(1)}%</p>
+                <p>Outros: ${(outros / total * 100).toFixed(1)}%</p>
+            `;
+            totalDiv.innerHTML = `<p>Total de Orçamentos: ${total}</p>`;
+
+            new Chart(canvas, {
+                type: "pie",
+                data: {
+                    labels: ["Aceitos", "Outros"],
+                    datasets: [{
+                        data: [aceitos, outros],
+                        backgroundColor: ["#36a2eb", "#ffce56"]
+                    }]
+                }
+            });
+        } catch (error) {
+            console.error("Erro ao renderizar gráfico de orçamentos:", error);
+        }
+    }
+
+    async function renderGraficoCandidaturas(userId) {
+        const canvas = document.getElementById("graficoCandidaturas").getContext("2d");
+        const porcentagemDiv = document.getElementById("candidaturas-porcentagem");
+        const totalDiv = document.getElementById("candidaturas-total");
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/vagas/vagas-com-candidaturas?idBuffet=${userId}`);
+            if (!response.ok) throw new Error("Erro ao buscar dados de candidaturas.");
+            const data = await response.json();
+
+            let comCandidatos = 0, semCandidatos = 0;
+            data.forEach(vaga => {
+                if (vaga.numeroCandidaturas > 0) comCandidatos++;
+                else semCandidatos++;
+            });
+
+            const total = comCandidatos + semCandidatos;
+            porcentagemDiv.innerHTML = `
+                <p>Com Candidatos: ${(comCandidatos / total * 100).toFixed(1)}%</p>
+                <p>Sem Candidatos: ${(semCandidatos / total * 100).toFixed(1)}%</p>
+            `;
+            totalDiv.innerHTML = `<p>Total de Vagas: ${total}</p>`;
+
+            new Chart(canvas, {
+                type: "pie",
+                data: {
+                    labels: ["Com Candidatos", "Sem Candidatos"],
+                    datasets: [{
+                        data: [comCandidatos, semCandidatos],
+                        backgroundColor: ["#4bc0c0", "#ff6384"]
+                    }]
+                }
+            });
+        } catch (error) {
+            console.error("Erro ao renderizar gráfico de candidaturas:", error);
+        }
+    }
+
+    async function renderGraficoAvaliacoes(userId) {
+        const canvas = document.getElementById("graficoAvaliacoes").getContext("2d");
+        const porcentagemDiv = document.getElementById("avaliacoes-porcentagem");
+        const totalDiv = document.getElementById("avaliacoes-total");
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/feedback/buffet?idBuffet=${userId}`);
+            if (!response.ok) throw new Error("Erro ao buscar dados de avaliações.");
+            const data = await response.json();
+
+            let maioresQue3 = 0, menoresOuIguaisA3 = 0;
+            data.forEach(avaliacao => {
+                if (avaliacao.avaliacao > 3) maioresQue3++;
+                else menoresOuIguaisA3++;
+            });
+
+            const total = maioresQue3 + menoresOuIguaisA3;
+            porcentagemDiv.innerHTML = `
+                <p>Maiores que 3: ${(maioresQue3 / total * 100).toFixed(1)}%</p>
+                <p>Menores ou Iguais a 3: ${(menoresOuIguaisA3 / total * 100).toFixed(1)}%</p>
+            `;
+            totalDiv.innerHTML = `<p>Total de Avaliações: ${total}</p>`;
+
+            new Chart(canvas, {
+                type: "pie",
+                data: {
+                    labels: ["Maiores que 3", "Menores ou Iguais a 3"],
+                    datasets: [{
+                        data: [maioresQue3, menoresOuIguaisA3],
+                        backgroundColor: ["#9966ff", "#ff9f40"]
+                    }]
+                }
+            });
+        } catch (error) {
+            console.error("Erro ao renderizar gráfico de avaliações:", error);
+        }
     }
 });
-
-async function renderGraficoOrcamentos(userId) {
-    const graficoCanvas = document.getElementById("graficoOrcamentos");
-    const porcentagensDiv = document.createElement("div"); // Div para exibir as porcentagens
-    porcentagensDiv.id = "porcentagens-orcamentos";
-    graficoCanvas.parentNode.appendChild(porcentagensDiv); // Insere abaixo do gráfico
-
-    try {
-        const response = await fetch(`http://localhost:8080/api/orcamentos/buffet?idBuffet=${userId}`);
-        if (!response.ok) {
-            throw new Error("Erro ao buscar dados de orçamentos do backend.");
-        }
-        const orcamentos = await response.json();
-
-        // Conta orçamentos aceitos e outros
-        let aceitos = 0;
-        let outros = 0;
-
-        orcamentos.forEach(orcamento => {
-            if (orcamento.status === "Aceito") {
-                aceitos++;
-            } else {
-                outros++;
-            }
-        });
-
-        const totalOrcamentos = aceitos + outros;
-        const porcentagemAceitos = ((aceitos / totalOrcamentos) * 100).toFixed(1);
-        const porcentagemOutros = ((outros / totalOrcamentos) * 100).toFixed(1);
-
-        // Atualiza as porcentagens no DOM
-        porcentagensDiv.innerHTML = `
-            <p>Orçamentos Aceitos: ${porcentagemAceitos}%</p>
-            <p>Outros Orçamentos: ${porcentagemOutros}%</p>
-        `;
-
-        // Configuração do gráfico
-        const ctx = graficoCanvas.getContext("2d");
-        new Chart(ctx, {
-            type: "pie",
-            data: {
-                labels: ["Aceitos", "Outros"],
-                datasets: [{
-                    data: [aceitos, outros],
-                    backgroundColor: ["rgba(54, 162, 235, 0.5)", "rgba(255, 206, 86, 0.5)"],
-                    borderColor: ["rgba(54, 162, 235, 1)", "rgba(255, 206, 86, 1)"],
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: "top",
-                    },
-                    tooltip: {
-                        enabled: true
-                    }
-                }
-            }
-        });
-    } catch (error) {
-        console.error("Erro ao renderizar gráfico de orçamentos:", error);
-    }
-}
-
-async function renderGraficoCandidaturas(userId) {
-    const graficoCanvas = document.getElementById("graficoCandidaturas");
-    const porcentagensDiv = document.createElement("div"); // Div para exibir as porcentagens
-    porcentagensDiv.id = "porcentagens-candidaturas";
-    graficoCanvas.parentNode.appendChild(porcentagensDiv); // Insere abaixo do gráfico
-
-    try {
-        const response = await fetch(`http://localhost:8080/api/vagas/vagas-com-candidaturas?idBuffet=${userId}`);
-        if (!response.ok) {
-            throw new Error("Erro ao buscar dados de vagas do backend.");
-        }
-        const vagas = await response.json();
-
-        // Conta vagas com e sem candidaturas
-        let vagasComCandidatos = 0;
-        let vagasSemCandidatos = 0;
-
-        vagas.forEach(vaga => {
-            if (vaga.numeroCandidaturas > 0) {
-                vagasComCandidatos++;
-            } else {
-                vagasSemCandidatos++;
-            }
-        });
-
-        const totalVagas = vagasComCandidatos + vagasSemCandidatos;
-        const porcentagemCom = ((vagasComCandidatos / totalVagas) * 100).toFixed(1);
-        const porcentagemSem = ((vagasSemCandidatos / totalVagas) * 100).toFixed(1);
-
-        // Atualiza as porcentagens no DOM
-        porcentagensDiv.innerHTML = `
-            <p>Vagas com Candidatos: ${porcentagemCom}%</p>
-            <p>Vagas sem Candidatos: ${porcentagemSem}%</p>
-        `;
-
-        // Configuração do gráfico
-        const ctx = graficoCanvas.getContext("2d");
-        new Chart(ctx, {
-            type: "pie",
-            data: {
-                labels: ["Vagas com Candidatos", "Vagas sem Candidatos"],
-                datasets: [{
-                    data: [vagasComCandidatos, vagasSemCandidatos],
-                    backgroundColor: ["rgba(75, 192, 192, 0.5)", "rgba(255, 99, 132, 0.5)"],
-                    borderColor: ["rgba(75, 192, 192, 1)", "rgba(255, 99, 132, 1)"],
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: "top",
-                    },
-                    tooltip: {
-                        enabled: true
-                    }
-                }
-            }
-        });
-    } catch (error) {
-        console.error("Erro ao renderizar gráfico de candidaturas:", error);
-    }
-}

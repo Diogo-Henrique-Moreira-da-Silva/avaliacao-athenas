@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.atenasbuffet.api.model.VagaGarcom;
+import br.com.atenasbuffet.api.repository.CandidaturaRepository;
 import br.com.atenasbuffet.api.repository.VagaGarcomRepository;
 
 @RestController
@@ -28,7 +29,10 @@ public class VagaGarcomController {
 
     @Autowired
     private VagaGarcomRepository vagaGarcomRepository;
-    
+
+    @Autowired
+    private CandidaturaRepository candidaturaRepository;
+
     @GetMapping("/todas")
     public List<Map<String, Object>> getTodasVagas() {
         List<Object[]> vagasWithBuffet = vagaGarcomRepository.findAllVagasWithBuffetName();
@@ -54,8 +58,8 @@ public class VagaGarcomController {
             vagaMap.put("bairro", vaga.getBairro());
             vagaMap.put("cep", vaga.getCep());
             vagaMap.put("jornadaTrabalho", vaga.getJornadaTrabalho());
-            vagaMap.put("nomeBuffet", nomeBuffet); 
-            vagaMap.put("status", vaga.getStatus()); 
+            vagaMap.put("nomeBuffet", nomeBuffet);
+            vagaMap.put("status", vaga.getStatus());
 
             resultado.add(vagaMap);
         }
@@ -82,4 +86,25 @@ public class VagaGarcomController {
             return ResponseEntity.ok("Vaga fechada com sucesso!");
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).body("Vaga não encontrada"));
     }
+
+    @GetMapping("/vagas-com-candidaturas")
+public List<Map<String, Object>> getVagasComCandidaturas(@RequestParam Long idBuffet) {
+    List<VagaGarcom> vagas = vagaGarcomRepository.findByIdBuffet(idBuffet);
+
+    List<Map<String, Object>> resultado = new ArrayList<>();
+
+    for (VagaGarcom vaga : vagas) {
+        long numeroCandidaturas = candidaturaRepository.countByIdVaga(vaga.getIdVaga());
+
+        Map<String, Object> vagaMap = new HashMap<>();
+        vagaMap.put("idVaga", vaga.getIdVaga());
+        vagaMap.put("cargo", vaga.getCargo());
+        vagaMap.put("numeroCandidaturas", numeroCandidaturas);
+
+        resultado.add(vagaMap);
+    }
+
+    return resultado;
+}
+
 }

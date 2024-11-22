@@ -1,18 +1,21 @@
 package br.com.atenasbuffet.api.controller;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.atenasbuffet.api.model.Feedback;
@@ -29,15 +32,20 @@ public class FeedbackController {
     private FeedbackRepository feedbackRepository;
     
     @Autowired
-    private FormularioRepository formularioRepository; // Injeção do FormularioRepository
+    private FormularioRepository formularioRepository; 
+
+    private static final Logger log = LoggerFactory.getLogger(FeedbackController.class);
 
     // Endpoint para salvar feedback
     @PostMapping
     public ResponseEntity<Feedback> salvarFeedback(@RequestBody Feedback feedback) {
         try {
+            feedback.calcularMediaAvaliacao();
             Feedback novoFeedback = feedbackRepository.save(feedback);
+            log.info("Feedback salvo com sucesso: {}", novoFeedback);
             return ResponseEntity.status(HttpStatus.CREATED).body(novoFeedback);
         } catch (Exception e) {
+            log.error("Erro ao salvar feedback", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
@@ -46,8 +54,11 @@ public class FeedbackController {
     @GetMapping
     public ResponseEntity<?> listarFeedbacks() {
         try {
-            return ResponseEntity.ok(feedbackRepository.findAll());
+            List<Feedback> feedbacks = feedbackRepository.findAll();
+            log.info("Lista de feedbacks carregada: {} itens encontrados", feedbacks.size());
+            return ResponseEntity.ok(feedbacks);
         } catch (Exception e) {
+            log.error("Erro ao listar feedbacks", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
@@ -55,56 +66,98 @@ public class FeedbackController {
     // Endpoint para buscar feedback por ID
     @GetMapping("/{id}")
     public ResponseEntity<Feedback> buscarFeedbackPorId(@PathVariable Long id) {
-        Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
-        return feedbackOpt.map(ResponseEntity::ok)
-                          .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
-    }
-
-    // Endpoint para deletar feedback por ID
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletarFeedback(@PathVariable Long id) {
-        if (feedbackRepository.existsById(id)) {
-            feedbackRepository.deleteById(id);
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Feedback não encontrado.");
+        try {
+            Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
+            if (feedbackOpt.isPresent()) {
+                log.info("Feedback encontrado com ID {}: {}", id, feedbackOpt.get());
+                return ResponseEntity.ok(feedbackOpt.get());
+            } else {
+                log.warn("Feedback com ID {} não encontrado", id);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            }
+        } catch (Exception e) {
+            log.error("Erro ao buscar feedback por ID {}", id, e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     // Endpoint para adicionar uma resposta ao feedback e atualizar o idEvento
     @PostMapping("/{id}/responder")
     public ResponseEntity<?> responderFeedback(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
-        Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
-        if (feedbackOpt.isPresent()) {
-            Feedback feedback = feedbackOpt.get();
-            feedback.setRespostaBuffet((String) payload.get("resposta"));
+        try {
+            Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
+            if (feedbackOpt.isPresent()) {
+                Feedback feedback = feedbackOpt.get();
+                feedback.setRespostaBuffet((String) payload.get("resposta"));
 
-            // Verifica se o payload contém o idEvento e atualiza se disponível
-            if (payload.get("idEvento") != null) {
-                Long idEvento = Long.valueOf(payload.get("idEvento").toString());
-                feedback.setIdEvento(idEvento);
+                if (payload.get("idEvento") != null) {
+                    Long idEvento = Long.valueOf(payload.get("idEvento").toString());
+                    feedback.setIdEvento(idEvento);
+                }
+
+                feedbackRepository.save(feedback);
+                log.info("Resposta adicionada ao feedback com ID {}: {}", id, feedback);
+                return ResponseEntity.ok("Resposta enviada com sucesso.");
+            } else {
+                log.warn("Feedback com ID {} não encontrado para resposta", id);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Feedback não encontrado.");
             }
-
-            feedbackRepository.save(feedback);
-            return ResponseEntity.ok("Resposta enviada com sucesso.");
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Feedback não encontrado.");
+        } catch (Exception e) {
+            log.error("Erro ao responder feedback com ID {}", id, e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     // Endpoint para buscar feedback por ID do evento
     @GetMapping("/evento/{idEvento}")
     public ResponseEntity<Feedback> buscarFeedbackPorIdEvento(@PathVariable Long idEvento) {
-        Optional<Feedback> feedbackOpt = feedbackRepository.findByIdEvento(idEvento);
-        return feedbackOpt.map(ResponseEntity::ok)
-                          .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        try {
+            Optional<Feedback> feedbackOpt = feedbackRepository.findByIdEvento(idEvento);
+            if (feedbackOpt.isPresent()) {
+                log.info("Feedback encontrado para evento com ID {}: {}", idEvento, feedbackOpt.get());
+                return ResponseEntity.ok(feedbackOpt.get());
+            } else {
+                log.warn("Feedback para evento com ID {} não encontrado", idEvento);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            }
+        } catch (Exception e) {
+            log.error("Erro ao buscar feedback para evento com ID {}", idEvento, e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     // Endpoint para obter o ID do buffet associado ao evento
     @GetMapping("/{idEvento}/buffet")
     public ResponseEntity<Long> obterIdBuffetDoEvento(@PathVariable Long idEvento) {
-        Optional<Formulario> formularioOpt = formularioRepository.findById(idEvento);
-        return formularioOpt.map(formulario -> ResponseEntity.ok(formulario.getIdBuffet()))
-                            .orElse(ResponseEntity.notFound().build());
+        try {
+            Optional<Formulario> formularioOpt = formularioRepository.findById(idEvento);
+            if (formularioOpt.isPresent()) {
+                Long idBuffet = formularioOpt.get().getIdBuffet();
+                log.info("ID do buffet encontrado para o evento com ID {}: {}", idEvento, idBuffet);
+                return ResponseEntity.ok(idBuffet);
+            } else {
+                log.warn("Nenhum formulário encontrado para evento com ID {}", idEvento);
+                return ResponseEntity.notFound().build();
+            }
+        } catch (Exception e) {
+            log.error("Erro ao buscar ID do buffet para o evento com ID {}", idEvento, e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
+
+    // Endpoint para listar avaliações por buffet
+    @GetMapping("/buffet")
+public ResponseEntity<List<Feedback>> listarAvaliacoesPorBuffet(@RequestParam Long idBuffet) {
+    try {
+        List<Feedback> avaliacoes = feedbackRepository.findAllByBuffet(idBuffet);
+        log.info("Avaliações encontradas para buffet com ID {}: {} itens", idBuffet, avaliacoes.size());
+        return ResponseEntity.ok(avaliacoes);
+    } catch (Exception e) {
+        log.error("Erro ao listar avaliações para buffet com ID {}", idBuffet, e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    }
+}
+
+
+    
 }

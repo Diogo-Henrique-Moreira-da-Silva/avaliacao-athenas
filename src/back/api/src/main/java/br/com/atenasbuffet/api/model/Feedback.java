@@ -17,21 +17,27 @@ public class Feedback {
 
     private String nome;
     private String email;
+    private Double avaliacao;
     private int avaliacaoGarcom;
     private int avaliacaoOrganizacao;
     private int avaliacaoEquipe;
     private int avaliacaoPratos;
     private String comentariosAdicionais;
     private String respostaBuffet;
-
     @Column(name = "id_evento")
     private Long idEvento;
-
     @Column(name = "id_buffet")
     private Long idBuffet;
-
     @Column(name = "id_cliente")
     private Long idCliente;
+
+    public void calcularMediaAvaliacao() {
+        int totalAvaliacoes = 4; // Número de critérios avaliados
+        this.avaliacao = (this.avaliacaoGarcom +
+                          this.avaliacaoOrganizacao +
+                          this.avaliacaoEquipe +
+                          this.avaliacaoPratos) / (double) totalAvaliacoes;
+    }
 
     // Getters e Setters
     public Long getId_feedback() {
@@ -128,5 +134,13 @@ public class Feedback {
 
     public void setIdCliente(Long idCliente) {
         this.idCliente = idCliente;
+    }
+
+    public Double getAvaliacao() {
+        return avaliacao;
+    }
+    
+    public void setAvaliacao(Double avaliacao) {
+        this.avaliacao = avaliacao;
     }
 }

@@ -98,4 +98,18 @@ public class OrcamentoRestauranteController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Orçamento não encontrado");
         }
     }
+    
+    @GetMapping("/orcamentos/buffet")
+public ResponseEntity<List<OrcamentoRestaurante>> getOrcamentosByBuffetId(@RequestParam Long idBuffet) {
+    List<OrcamentoRestaurante> orcamentos = orcamentoRestauranteRepository.findByIdBuffet(idBuffet);
+
+    if (orcamentos.isEmpty()) {
+        logger.info("Nenhum orçamento encontrado para o buffet com ID: {}", idBuffet);
+    } else {
+        logger.info("Orçamentos encontrados para o buffet com ID {}: {}", idBuffet, orcamentos);
+    }
+
+    return ResponseEntity.ok(orcamentos);
+}
+
 }

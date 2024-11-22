@@ -13,6 +13,7 @@ import br.com.atenasbuffet.api.model.Candidatura;
 public interface CandidaturaRepository extends JpaRepository<Candidatura, Long> {
     List<Candidatura> findByIdGarcom(Long idGarcom);
     List<Candidatura> findByIdVaga(Long idVaga); 
+    long countByIdVaga(Long idVaga);
     
     @Query("SELECT c, b.nomeEstabelecimento AS nomeBuffet " +
        "FROM Candidatura c " +

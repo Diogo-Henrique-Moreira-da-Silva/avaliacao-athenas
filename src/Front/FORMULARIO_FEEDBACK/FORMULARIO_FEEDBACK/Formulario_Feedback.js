@@ -1,38 +1,60 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const urlParams = new URLSearchParams(window.location.search);
-  const idEvento = urlParams.get("idEvento"); 
-  console.log("ID do Evento:", idEvento); 
+  const idEvento = urlParams.get("idEvento");
+  console.log("[INFO] ID do Evento obtido da URL:", idEvento);
+
   const userId = localStorage.getItem("userId");
-  console.log("User ID do localStorage:", userId);
+  console.log("[INFO] User ID obtido do localStorage:", userId);
 
   let idBuffet = null;
+
+  // Busca e preenche automaticamente os dados do usuário
+  if (userId) {
+    try {
+      const response = await fetch(`http://localhost:8080/api/feedback/cliente/${userId}`);
+      if (response.ok) {
+        const usuario = await response.json();
+        console.log("[INFO] Dados do usuário carregados:", usuario);
+
+        // Preenche os campos de nome e email automaticamente
+        document.getElementById("nome").value = usuario.nome || "";
+        document.getElementById("email").value = usuario.email || "";
+      } else {
+        console.warn("[WARN] Não foi possível carregar os dados do usuário.");
+      }
+    } catch (error) {
+      console.error("[ERROR] Erro ao buscar os dados do usuário:", error);
+    }
+  } else {
+    console.warn("[WARN] Nenhum userId encontrado no localStorage.");
+  }
 
   if (idEvento) {
     try {
       const buffetResponse = await fetch(`http://localhost:8080/api/feedback/${idEvento}/buffet`);
       if (buffetResponse.ok) {
         idBuffet = await buffetResponse.json();
-        console.log("ID do Buffet encontrado:", idBuffet); // Log para verificar o ID do buffet
+        console.log("[INFO] ID do Buffet encontrado:", idBuffet);
       } else {
-        console.warn("Nenhum idBuffet encontrado para este idEvento.");
+        console.warn("[WARN] Nenhum idBuffet encontrado para este idEvento.");
       }
     } catch (error) {
-      console.error("Erro ao buscar idBuffet:", error);
+      console.error("[ERROR] Erro ao buscar idBuffet:", error);
     }
 
     const feedbackExistente = await carregarFeedbackExistente(idEvento);
     if (feedbackExistente) {
-      console.log("Feedback existente encontrado:", feedbackExistente); // Log para verificar os dados do feedback
-      inicializarEstrelas(false); 
-      preencherFormulario(feedbackExistente); 
-      tornarFormularioNaoEditavel(); 
+      console.log("[INFO] Feedback existente encontrado:", feedbackExistente);
+      inicializarEstrelas(false);
+      preencherFormulario(feedbackExistente);
+      tornarFormularioNaoEditavel(feedbackExistente.respostaBuffet);
     } else {
-      console.log("Nenhum feedback encontrado para este ID de evento.");
-      inicializarEstrelas(true); 
+      console.log("[INFO] Nenhum feedback encontrado para este ID de evento.");
+      inicializarEstrelas(true);
     }
   } else {
-    console.log("ID do Evento não fornecido.");
-    inicializarEstrelas(true); 
+    console.log("[WARN] ID do Evento não fornecido.");
+    inicializarEstrelas(true);
   }
 
   document.getElementById("feedbackForm").addEventListener("submit", async function (event) {
@@ -46,13 +68,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       avaliacaoEquipe: getRatingValue("equipe"),
       avaliacaoPratos: getRatingValue("pratos"),
       comentariosAdicionais: document.getElementById("comentarios").value,
-      idBuffet: idBuffet ? parseInt(idBuffet) : null, // Inclua o idBuffet
-      idEvento: idEvento ? parseInt(idEvento) : null, // Inclui o idEvento no feedback
-      idCliente: userId ? parseInt(userId) : null, // Inclui o userId no idCliente
+      idBuffet: idBuffet ? parseInt(idBuffet) : null,
+      idEvento: idEvento ? parseInt(idEvento) : null,
+      idCliente: userId ? parseInt(userId) : null,
     };
-  
-    console.log("Feedback para envio:", feedback); // Log para verificar o payload enviado
-  
+
+    console.log("[INFO] Feedback a ser enviado:", feedback);
+
     try {
       const response = await fetch("http://localhost:8080/api/feedback", {
         method: "POST",
@@ -61,57 +83,55 @@ document.addEventListener("DOMContentLoaded", async () => {
         },
         body: JSON.stringify(feedback),
       });
-  
+
       if (response.ok) {
+        console.log("[INFO] Feedback enviado com sucesso!");
         alert("Feedback enviado com sucesso!");
         document.getElementById("feedbackForm").reset();
-        resetRatings(); // Reinicializa as estrelas
-        location.reload(); // Recarrega a página
+        resetRatings();
+        location.reload();
       } else {
+        console.error("[ERROR] Erro ao enviar feedback:", response.statusText);
         alert("Erro ao enviar feedback.");
-        console.error("Erro na resposta do servidor:", response.statusText);
       }
     } catch (error) {
-      console.error("Erro de conexão ao enviar feedback:", error);
+      console.error("[ERROR] Erro de conexão ao enviar feedback:", error);
       alert("Erro ao conectar com o servidor.");
     }
   });
 
-  // Função para carregar um feedback existente
   async function carregarFeedbackExistente(idEvento) {
     try {
       const response = await fetch(`http://localhost:8080/api/feedback/evento/${idEvento}`);
       if (response.ok) {
         const feedback = await response.json();
-        console.log("Dados de feedback carregados:", feedback); // Log para verificar os dados carregados
+        console.log("[INFO] Feedback carregado do servidor:", feedback);
         return feedback;
       } else if (response.status === 404) {
-        console.log("Feedback não encontrado para o ID de evento:", idEvento); // Log para feedback não encontrado
+        console.warn("[WARN] Feedback não encontrado para o ID de evento:", idEvento);
         return null;
       }
     } catch (error) {
-      console.error("Erro ao carregar feedback existente:", error);
+      console.error("[ERROR] Erro ao carregar feedback existente:", error);
     }
     return null;
   }
 
-  // Função para inicializar as estrelas, com possibilidade de desativar o clique
   function inicializarEstrelas(editavel = true) {
     const starsContainers = document.querySelectorAll(".stars");
     starsContainers.forEach((container) => {
       const category = container.getAttribute("data-category");
-      console.log("Inicializando estrelas para categoria:", category); // Log para verificar cada categoria de estrelas
+      console.log(`[INFO] Inicializando estrelas para categoria: ${category}`);
 
       for (let i = 1; i <= 5; i++) {
         const star = document.createElement("span");
         star.textContent = "★";
         star.setAttribute("data-value", i);
 
-        // Se for editável, permite o clique para definir a avaliação
         if (editavel) {
           star.addEventListener("click", () => {
             setRating(container, i);
-            container.setAttribute("data-rating", i); 
+            container.setAttribute("data-rating", i);
           });
         }
 
@@ -120,52 +140,70 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // Função para preencher o formulário com os dados do feedback
   function preencherFormulario(feedback) {
+    console.log("[INFO] Preenchendo formulário com os dados do feedback:", feedback);
+
     const nomeField = document.getElementById("nome");
     const emailField = document.getElementById("email");
     const comentariosField = document.getElementById("comentarios");
     const respostaBuffetField = document.getElementById("respostaBuffet");
+    const respostaContainer = document.getElementById("respostaContainer");
 
     if (nomeField) nomeField.value = feedback.nome;
     if (emailField) emailField.value = feedback.email;
     if (comentariosField) comentariosField.value = feedback.comentariosAdicionais;
-    if (respostaBuffetField) respostaBuffetField.value = feedback.respostaBuffet || "Ainda não há resposta";
 
-    console.log("Definindo avaliações para as estrelas"); // Log para indicar o início da marcação das estrelas
+    if (respostaBuffetField) {
+      respostaBuffetField.value = feedback.respostaBuffet || "Ainda não há resposta";
+      respostaBuffetField.setAttribute("readonly", true);
+
+      if (respostaContainer) {
+        respostaContainer.style.display = "block";
+        console.log("[INFO] Resposta do Buffet exibida no formulário:", respostaBuffetField.value);
+      } else {
+        console.warn("[WARN] Elemento respostaContainer não encontrado.");
+      }
+    } else {
+      console.warn("[WARN] Campo respostaBuffet não encontrado.");
+    }
+
+    // Preenche as estrelas
     setRating(document.querySelector(`.stars[data-category="garcom"]`), feedback.avaliacaoGarcom);
     setRating(document.querySelector(`.stars[data-category="organizacao"]`), feedback.avaliacaoOrganizacao);
     setRating(document.querySelector(`.stars[data-category="equipe"]`), feedback.avaliacaoEquipe);
     setRating(document.querySelector(`.stars[data-category="pratos"]`), feedback.avaliacaoPratos);
   }
 
-  // Função para tornar o formulário não editável
-  function tornarFormularioNaoEditavel() {
+  function tornarFormularioNaoEditavel(respostaBuffet) {
+    console.log("[INFO] Tornando o formulário não editável");
+
     const nomeField = document.getElementById("nome");
     const emailField = document.getElementById("email");
     const comentariosField = document.getElementById("comentarios");
-    const respostaBuffetField = document.getElementById("respostaBuffet");
+    const respostaContainer = document.getElementById("respostaContainer");
 
     if (nomeField) nomeField.setAttribute("readonly", true);
     if (emailField) emailField.setAttribute("readonly", true);
     if (comentariosField) comentariosField.setAttribute("readonly", true);
-    if (respostaBuffetField) respostaBuffetField.setAttribute("readonly", true);
 
-    console.log("Formulário definido como não editável"); // Log para indicar que o formulário foi tornado não editável
+    if (respostaContainer) {
+      respostaContainer.style.display = "block";
+      console.log("[INFO] Exibindo a resposta do Buffet na versão não editável. Resposta:", respostaBuffet);
+    } else {
+      console.warn("[WARN] Elemento respostaContainer não encontrado.");
+    }
 
-    // Ocultar botão de envio
     const submitButton = document.querySelector("button[type='submit']");
     if (submitButton) {
-      submitButton.style.display = "none"; // Usa display: none para ocultar completamente
-      console.log("Botão de envio ocultado"); // Log para confirmar ocultação do botão
+      submitButton.style.display = "none";
+      console.log("[INFO] Botão de envio ocultado");
     }
   }
 
-  // Função para marcar as estrelas até o valor clicado
   function setRating(container, value) {
-    const stars = container.querySelectorAll("span");
-    console.log(`Definindo ${value} estrelas para o container`, container); // Log para verificar quantas estrelas estão sendo definidas
+    console.log(`[INFO] Definindo ${value} estrelas para a categoria`, container.getAttribute("data-category"));
 
+    const stars = container.querySelectorAll("span");
     stars.forEach((star, index) => {
       if (index < value) {
         star.classList.add("active");
@@ -173,24 +211,28 @@ document.addEventListener("DOMContentLoaded", async () => {
         star.classList.remove("active");
       }
     });
+
+    // Atualiza o atributo `data-rating`
+    if (container) {
+      container.setAttribute("data-rating", value);
+    }
   }
 
-  // Função para obter o valor de avaliação de cada categoria
   function getRatingValue(category) {
     const container = document.querySelector(`.stars[data-category="${category}"]`);
     const rating = container ? parseInt(container.getAttribute("data-rating")) || 0 : 0;
-    console.log(`Valor de avaliação para ${category}:`, rating); // Log para verificar o valor de cada avaliação
+    console.log(`[INFO] Valor de avaliação para ${category}:`, rating);
     return rating;
   }
 
-  // Função para reiniciar as avaliações de estrelas após o envio
   function resetRatings() {
+    console.log("[INFO] Resetando estrelas");
+
     const starsContainers = document.querySelectorAll(".stars");
     starsContainers.forEach((container) => {
       container.setAttribute("data-rating", 0);
       const stars = container.querySelectorAll("span");
-      stars.forEach(star => star.classList.remove("active"));
+      stars.forEach((star) => star.classList.remove("active"));
     });
-    console.log("Estrelas reiniciadas"); // Log para confirmar o reset das estrelas
   }
 });

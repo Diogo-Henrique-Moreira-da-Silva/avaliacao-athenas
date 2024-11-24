@@ -79,6 +79,7 @@ public class FormularioController {
         String nomeCliente = (String) obj[1];
 
         FormularioDTO dto = new FormularioDTO();
+        dto.setIdCliente(formulario.getIdCliente());
         dto.setIdEvento(formulario.getIdEvento());
         dto.setTipoEvento(formulario.getTipoEvento());
         dto.setData(formulario.getDataEvento());
@@ -98,7 +99,7 @@ public class FormularioController {
         dto.setOrcamentoMaximo(formulario.getOrcamentoMaximo());
         dto.setOutrosServicos(formulario.getOutrosServicos());
         dto.setOrcamento(formulario.getOrcamento());
-
+        dto.setStatus(formulario.getStatus());
         return dto;
         }).collect(Collectors.toList());
     }

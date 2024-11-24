@@ -63,6 +63,8 @@ public class FormularioDTO {
 
     private String outrosServicos;
 
+    private Long idCliente; 
+
     // Getters e Setters
 
     public Double getOrcamento() {
@@ -223,5 +225,13 @@ public class FormularioDTO {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Long getIdCliente() {
+        return idCliente;
+    }
+
+    public void setIdCliente(Long idCliente) {
+        this.idCliente = idCliente;
     }
 }

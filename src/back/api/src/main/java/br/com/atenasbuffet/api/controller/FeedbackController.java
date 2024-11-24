@@ -18,8 +18,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.atenasbuffet.api.model.Cliente;
 import br.com.atenasbuffet.api.model.Feedback;
 import br.com.atenasbuffet.api.model.Formulario;
+import br.com.atenasbuffet.api.repository.ClienteRepository;
 import br.com.atenasbuffet.api.repository.FeedbackRepository;
 import br.com.atenasbuffet.api.repository.FormularioRepository;
 
@@ -33,6 +35,9 @@ public class FeedbackController {
     
     @Autowired
     private FormularioRepository formularioRepository; 
+
+    @Autowired
+    private ClienteRepository clienteRepository;
 
     private static final Logger log = LoggerFactory.getLogger(FeedbackController.class);
 
@@ -82,31 +87,23 @@ public class FeedbackController {
     }
 
     // Endpoint para adicionar uma resposta ao feedback e atualizar o idEvento
-    @PostMapping("/{id}/responder")
-    public ResponseEntity<?> responderFeedback(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
-        try {
-            Optional<Feedback> feedbackOpt = feedbackRepository.findById(id);
-            if (feedbackOpt.isPresent()) {
-                Feedback feedback = feedbackOpt.get();
-                feedback.setRespostaBuffet((String) payload.get("resposta"));
-
-                if (payload.get("idEvento") != null) {
-                    Long idEvento = Long.valueOf(payload.get("idEvento").toString());
-                    feedback.setIdEvento(idEvento);
-                }
-
-                feedbackRepository.save(feedback);
-                log.info("Resposta adicionada ao feedback com ID {}: {}", id, feedback);
-                return ResponseEntity.ok("Resposta enviada com sucesso.");
-            } else {
-                log.warn("Feedback com ID {} não encontrado para resposta", id);
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Feedback não encontrado.");
-            }
-        } catch (Exception e) {
-            log.error("Erro ao responder feedback com ID {}", id, e);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    @PostMapping("/evento/{idEvento}/responder")
+public ResponseEntity<?> responderFeedbackPorEvento(@PathVariable Long idEvento, @RequestBody Map<String, String> payload) {
+    try {
+        Optional<Feedback> feedbackOpt = feedbackRepository.findByIdEvento(idEvento);
+        if (feedbackOpt.isPresent()) {
+            Feedback feedback = feedbackOpt.get();
+            feedback.setRespostaBuffet(payload.get("resposta"));
+            feedbackRepository.save(feedback);
+            return ResponseEntity.ok("Resposta enviada com sucesso.");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Feedback para o evento não encontrado.");
         }
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erro ao processar a resposta.");
     }
+}
+
 
     // Endpoint para buscar feedback por ID do evento
     @GetMapping("/evento/{idEvento}")
@@ -156,8 +153,25 @@ public ResponseEntity<List<Feedback>> listarAvaliacoesPorBuffet(@RequestParam Lo
         log.error("Erro ao listar avaliações para buffet com ID {}", idBuffet, e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
     }
-}
+}   
 
-
-    
+     @GetMapping("/cliente/{idCliente}")
+    public ResponseEntity<?> buscarClientePorId(@PathVariable Long idCliente) {
+        try {
+            Optional<Cliente> clienteOpt = clienteRepository.findById(idCliente);
+            if (clienteOpt.isPresent()) {
+                Cliente cliente = clienteOpt.get();
+                return ResponseEntity.ok(cliente); // Retorna os dados do cliente
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Cliente não encontrado.");
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erro ao buscar cliente.");
+        }
+    }
+    @GetMapping("/existe")
+    public ResponseEntity<Map<String, Boolean>> verificarFeedback(@RequestParam Long eventoId) {
+        boolean existe = feedbackRepository.existsByIdEvento(eventoId);
+        return ResponseEntity.ok(Map.of("existe", existe));
+    }
 }

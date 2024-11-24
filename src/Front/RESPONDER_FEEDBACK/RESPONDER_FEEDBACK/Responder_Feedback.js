@@ -1,11 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
   const urlParams = new URLSearchParams(window.location.search);
-  const feedbackId = urlParams.get("id");
+  const eventId = urlParams.get("idEvento"); // Agora pega o ID do evento
 
-  if (feedbackId) {
-    loadFeedbackDetails(feedbackId);
+  if (eventId) {
+    loadFeedbackDetailsByEvent(eventId); // Função alterada para buscar com base no evento
   } else {
-    alert("ID do feedback não encontrado.");
+    alert("ID do evento não encontrado.");
   }
 
   // Função para enviar a resposta
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     if (resposta) {
       try {
-        const response = await fetch(`http://localhost:8080/api/feedback/${feedbackId}/responder`, {
+        const response = await fetch(`http://localhost:8080/api/feedback/evento/${eventId}/responder`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ resposta })
@@ -40,9 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-async function loadFeedbackDetails(id) {
+async function loadFeedbackDetailsByEvent(eventId) {
   try {
-    const response = await fetch(`http://localhost:8080/api/feedback/${id}`);
+    const response = await fetch(`http://localhost:8080/api/feedback/evento/${eventId}`); // Busca por ID do evento
     if (response.ok) {
       const feedback = await response.json();
       console.log("Feedback recebido:", feedback); // Verifique o conteúdo do feedback

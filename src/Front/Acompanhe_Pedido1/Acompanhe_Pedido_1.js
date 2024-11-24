@@ -47,7 +47,7 @@ function renderEventos(eventos) {
         return;
     }
 
-    container.innerHTML = ''; 
+    container.innerHTML = '';
 
     eventos.forEach(evento => {
         const eventoDiv = document.createElement('div');
@@ -58,6 +58,7 @@ function renderEventos(eventos) {
 
         let eventoContent = `
             <p><strong>Cliente:</strong> ${evento.nomeCliente || 'Não especificado'}</p>
+            <p><strong>Status:</strong> ${evento.status || 'Ativo'}</p>
             <p><strong>Horário:</strong> ${evento.horario || 'Não especificado'}</p>
             <p><strong>Data:</strong> ${evento.data || 'Não especificado'}</p>
             <p><strong>Tipo:</strong> ${evento.tipoEvento || 'Não especificado'}</p>
@@ -72,6 +73,33 @@ function renderEventos(eventos) {
 
         eventoDiv.innerHTML = eventoContent;
 
+        // Verificar se o feedback existe para o evento
+        verificarFeedback(evento.idEvento, eventoDiv);
+
+        container.appendChild(eventoDiv);
+
+
+
+function verificarFeedback(eventoId, eventoDiv) {
+    fetch(`http://localhost:8080/api/feedback/existe?eventoId=${eventoId}`)
+        .then(response => {
+            if (!response.ok) throw new Error(`Erro ao verificar feedback para o evento ID: ${eventoId}`);
+            return response.json();
+        })
+        .then(data => {
+            if (data.existe) {
+                const estrelaLink = document.createElement('a');
+                estrelaLink.href = `../RESPONDER_FEEDBACK/RESPONDER_FEEDBACK/Responder_Feedback.html?idEvento=${eventoId}`;
+                estrelaLink.className = 'estrela-avaliacao';
+                estrelaLink.innerHTML = '⭐';
+                estrelaLink.title = 'Avaliar Evento';
+                eventoDiv.appendChild(estrelaLink);
+            }
+        })
+        .catch(error => console.error('Erro ao verificar feedback:', error));
+}
+
+        // Exibir input de orçamento apenas se ainda não foi definido
         if (evento.orcamento === null || evento.orcamento === undefined || evento.orcamento === 0) {
             const orcamentoContainer = document.createElement('div');
             orcamentoContainer.className = 'orcamento-container';
@@ -97,23 +125,26 @@ function renderEventos(eventos) {
             eventoDiv.innerHTML += `<p><strong>Orçamento:</strong> R$${evento.orcamento.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>`;
         }
 
+        // Botão para enviar orçamento de menu
         if (evento.precisaOrcamentoMenu) {
             const orcamentoMenuButton = document.createElement('button');
             orcamentoMenuButton.className = "enviar-orcamento";
             orcamentoMenuButton.textContent = "Enviar Orçamento de Menu";
-            orcamentoMenuButton.onclick = () => redirecionarEnviarOrcamento(evento.idEvento);
+            orcamentoMenuButton.onclick = () => redirecionarEnviarOrcamento(evento.idEvento, evento.idCliente);
             eventoDiv.appendChild(orcamentoMenuButton);
         }
+    
 
         container.appendChild(eventoDiv);
     });
 }
 
 
-function redirecionarEnviarOrcamento(eventoId) {
-    console.log(`Redirecionando para Enviar Orçamento de Menu com eventoId: ${eventoId}`);
-    window.location.href = `../Enviar_Orçamento_Menu/Enviar_Orcamento_Menu.html?eventoId=${eventoId}`;
+function redirecionarEnviarOrcamento(eventoId, idCliente) {
+    console.log(`Redirecionando para Enviar Orçamento de Menu com eventoId: ${eventoId} e idCliente: ${idCliente}`);
+    window.location.href = `../Enviar_Orçamento_Menu/Enviar_Orcamento_Menu.html?eventoId=${eventoId}&idCliente=${idCliente}`;
 }
+
 
 function enviarOrcamento(eventoId) {
     const inputOrcamento = document.getElementById(`input-orcamento-${eventoId}`);

@@ -29,7 +29,8 @@
                     </label>
                 </div>
                 <button class="relatorios-button" onclick="window.location.href='../Indicadores/Indicadores.html'">📊 Relatórios</button>
-
+                <!-- Botão de Avaliações -->
+                <button class="avaliacoes-button" onclick="redirectToFeedback()">⭐ Ver Avaliações</button>
             </div>
 
             <div id="formEvent" class="form-box hidden">
@@ -63,6 +64,17 @@
         </div>
     </footer>
 
+    <script>
+        // Redireciona para a página de avaliações com o ID do buffet logado
+        function redirectToFeedback() {
+            const userId = localStorage.getItem('userId');
+            if (!userId) {
+                alert("Erro: ID do buffet não encontrado. Por favor, faça login.");
+                return;
+            }
+            window.location.href = `../VISUALIZAR_FEEDBACK/VISUALIZAR_FEEDBACK/Visualizar_Feedback.html?idBuffet=${userId}`;
+        }
+    </script>
     <script src="Acompanhe_Pedido_1.js"></script>
 </body>
 </html>

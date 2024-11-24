@@ -315,3 +315,14 @@ button.enviar-orcamento {
     transition: background-color 0.3s;
 }
 
+.estrela-avaliacao {
+    font-size: 2rem;
+    color: gold;
+    text-decoration: none;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.estrela-avaliacao:hover {
+    color: orange;
+}

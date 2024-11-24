@@ -15,4 +15,5 @@ public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
      @Query("SELECT f FROM Feedback f WHERE f.idBuffet = :idBuffet")
     List<Feedback> findAllByBuffet(@Param("idBuffet") Long idBuffet);
     List<Feedback> findAllByIdBuffet(Long idBuffet);
+    boolean existsByIdEvento(Long idEvento);    
 }

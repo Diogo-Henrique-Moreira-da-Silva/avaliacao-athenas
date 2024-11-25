@@ -44,7 +44,7 @@ public class FormularioDTO {
     private String cidade;
 
     @NotNull(message = "Duração do evento é obrigatória")
-    private Integer duracao;
+    private Double duracao;
 
     @Min(value = 1, message = "Número de convidados deve ser no mínimo 1")
     private int numeroConvidados;
@@ -171,11 +171,11 @@ public class FormularioDTO {
         this.cidade = cidade;
     }
 
-    public Integer getDuracao() {
+    public Double getDuracao() {
         return duracao;
     }
 
-    public void setDuracao(Integer duracao) {
+    public void setDuracao(Double duracao) {
         this.duracao = duracao;
     }
 

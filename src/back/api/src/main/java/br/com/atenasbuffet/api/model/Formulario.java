@@ -26,7 +26,7 @@ public class Formulario {
     private String tipoEvento;
     private LocalDate dataEvento;
     private LocalTime horario;
-    private Integer duracaoEvento;
+    private Double duracaoEvento;
     private Integer numeroConvidados;
     private String cep;
     private String logradouro;
@@ -101,11 +101,11 @@ public class Formulario {
         this.horario = horario;
     }
 
-    public Integer getDuracaoEvento() {
+    public Double getDuracaoEvento() {
         return duracaoEvento;
     }
 
-    public void setDuracaoEvento(Integer duracaoEvento) {
+    public void setDuracaoEvento(Double duracaoEvento) {
         this.duracaoEvento = duracaoEvento;
     }
 

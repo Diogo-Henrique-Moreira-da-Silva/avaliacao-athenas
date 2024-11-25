@@ -284,16 +284,20 @@ function fetchCandidatosPorVaga(idVaga, candidatosDiv) {
         })
         .then(candidatos => {
             console.log(`Candidatos para a vaga ${idVaga}:`, candidatos);
-            renderCandidatos(candidatos, candidatosDiv);
+            renderCandidatos(candidatos, candidatosDiv); 
         })
         .catch(error => {
             console.error(`Erro ao buscar candidatos para a vaga ${idVaga}:`, error);
         });
 }
 
+
 function renderCandidatos(candidatos, container) {
+    // Limpar o container antes de adicionar novos candidatos
+    container.innerHTML = "";
+
     if (candidatos.length === 0) {
-        container.innerHTML += "<p>Nenhum candidato aprovado para esta vaga.</p>";
+        container.innerHTML += "<p>Ainda nenhum candidato para esta vaga.</p>";
         return;
     }
 

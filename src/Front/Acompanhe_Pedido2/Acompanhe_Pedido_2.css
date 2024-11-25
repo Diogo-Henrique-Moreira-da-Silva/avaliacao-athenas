@@ -252,3 +252,15 @@ body {
 .novo-evento-btn:hover {
     background-color: #142234; /* Azul mais escuro */
 }
+
+.estrela-avaliacao {
+    font-size: 2rem;
+    color: gold;
+    text-decoration: none;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.estrela-avaliacao:hover {
+    color: orange;
+}

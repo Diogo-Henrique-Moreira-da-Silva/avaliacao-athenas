@@ -60,6 +60,35 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Nao possui cadastro | Realizar Cadastro              | default  |
 
 
+**Tela de Acompanhamenta**
+| Campo                      | Tipo            | Restrições  | Valor default |
+|----------------------------|-----------------|-------------|---------------|
+| Evento                     | Não editavel    |             |               |
+| Status                     | Não editavel    |             |               |
+| data                       | Não editavel    |             |               |
+| Horario                    | Não editavel    |             |               |
+| duração                    | Não editavel    |             |               |
+| convidados                 | Não editavel    |             |               |
+| Equipamento                | Não editavel    |             |               |
+| Orçamento Evento           | Não editavel    |             |               |
+| Orçamento Maximo           | Não editavel    |             |               |
+| Serviços Adicionais        | Não editavel    |             |               |
+| Orçamento para menu        | Não editavel    |             |               |
+| Endereço                   | Não editavel    |             |               |
+| Nome do Restaurante       | Caixa de Texto |  Não editavel             |               |
+| CNPJ                      | Número         |  Não editavel            |               |
+| Endereço do Restaurante   | Caixa de Texto |  Não editavel            |               |
+| Telefone do Restaurante   | Número         |  Não editavel            |               |
+| Preço                     | Número         |  Não editavel            |               |
+| Status                    | Número         |  Não editavel            |               |
+
+| Comandos        | Destino                        | Tipo     |
+|-----------------|--------------------------------|----------|
+| Novo Evento     | Redireciona para a Escolher buffe| default|
+| Concluido       | Muda os status do evento       | default  |
+| Cancelado       | Muda os status do evento       | default  |
+| Estrela         | Redireciona para a avalição do evento| default|
+
 
 
 **Escolher um buffet**
@@ -67,14 +96,12 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 |-----------------|-----------------|-------------------------------|---------------|
 | Nome            | Não editavel    |                               |               |
 | Endereço        | Não editavel    |                               |               |
-| Avaliação       | Não editavel    |                               |               |
+| Telefone        | Não editavel    |                               |               |
 
 
 | Comandos        | Destino                          | Tipo     |
 |-----------------|----------------------------------|----------|
 | selecionar      | Responder formulário de orçamento| default  |
-
-
 
 
 
@@ -95,12 +122,13 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | cidade                     | Caixa de Texto  | Mínimo de 2 caracteres         |               |
 | Equipamento e/ou estrutura | Seleção única   | Campo Obrigatorio              |               |
 | Orçamento Maximo           | Numero          | Campo Obrigatorio              |               |
+| Precisa de Orçamento Menu  | Seleção única   | "Sim, Não"                     |               |
 | Outro serviço              | Seleção única   | "Manobrista, Segurança, Fottografia, limpeza, Outro"|               |
 
 
 | Comandos        | Destino                        | Tipo     |
 |-----------------|--------------------------------|----------|
-| enviar          | Salva no BD                    | default  |
+| enviar          | Salva no BD e devolta ao acompanhe| default  |
 
 
 
@@ -109,6 +137,7 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 | Campo                      | Tipo            | Restrições  | Valor default |
 |----------------------------|-----------------|-------------|---------------|
 | Cliente                    | Não editavel    |             |               |
+| Status                     | Não editavel    |             |               |
 | Horario                    | Não editavel    |             |               |
 | data                       | Não editavel    |             |               |
 | Tipo                       | Não editavel    |             |               |
@@ -125,5 +154,12 @@ O processo de Solicitação de Orçamento visa fornecer ao cliente uma estimativ
 |-----------------|--------------------------------|----------|
 | enviar          | Salva no BD e deixa o orçamento nao editavel| default  |
 | enviar Orçamento de Menu| Formulario de orçamento de menu| default  |
-| busca           | Procura termo na pagina        | default  |
+| Estrela         | Redireciona para a avalição do evento| default  |
+| Relatorios      | Procura termo na pagina        | default  |
+| Avaliações      | Redireciona para a área de avalições | default  |
+| Formulários de Evento| Muda os dados exibidos na tela | default  |
+| Formulários de Menu| Muda os dados exibidos na tela | default  |
+| Vagas e Candidatos| Muda os dados exibidos na tela | default  |
+
+
 

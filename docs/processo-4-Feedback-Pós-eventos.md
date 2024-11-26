@@ -11,24 +11,27 @@ O processo de feedback pós-evento é uma etapa essencial para coletar informaç
 
 | **Campo**              | **Tipo**       | **Restrições**                        | **Valor default** |
 | ---------------------- | -------------- | ------------------------------------- | ----------------- |
-| Nome Completo          | Caixa de Texto | Obrigatório                           | -                 |
-| E-mail                 | Caixa de Texto | Obrigatório                           | -                 |
+| Nome Completo          | Não Editavel   |                            | -                 |
+| E-mail                 | Não Editavel  |                            | -                 |
 | Serviço de Garçom      | Número         | De 0 a 5                              | -                 |
 | Organização            | Número         | De 0 a 5                              | -                 |
 | Receptividade da Equipe| Número         | De 0 a 5                              | -                 |
 | Qualidade dos Pratos   | Número         | De 0 a 5                              | -                 |
 | Comentários            | Área de Texto  |                                       | -                 |
+| Resposta               | Não Editavel   |                                       |                   | 
+
 
 | **Comandos**      | **Destino**                    | **Tipo** |
 | ----------------- | ------------------------------ | -------- |
 | Enviar formulário | Atividade "Responder"          | default  |
 
-**Visualizar o feedback**
+**Visualizar os feedback**
 
 | **Campo**             | **Tipo**        | **Restrições**                        | **Valor default** |
 | ---------------       | --------------  | ------------------------------------- | ----------------- |
 | Nome do Cliente       | Não Editavel    |                                       | -                 |
 | E-mail                | Não Editavel    |                                       | -                 |
+| Respondido            | Não Editavel    |                                       | -                 |
 
 | **Comandos**      | **Destino**                    | **Tipo** |
 | ----------------- | ------------------------------ | -------- |

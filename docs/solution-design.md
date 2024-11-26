@@ -5,7 +5,7 @@
 _Apresente o modelo de dados por meio de um modelo relacional que contemple todos os conceitos e atributos apresentados na modelagem dos processos._ 
 
 
-![Diagrama Modelo de dados](https://github.com/user-attachments/assets/e876cd0c-541b-4b38-9990-7ee23e066973)
+![Diagrama Modelo de dados](https://github.com/user-attachments/assets/8cfd2473-1857-42de-9e20-271e27408511)
 
 
 ---
@@ -25,7 +25,7 @@ No projeto **Athenas Buffet**, utilizaremos uma combinação de tecnologias mode
 - **Java**: Será escolhido para a construção da lógica de negócios e gerenciamento de dados, garantindo uma aplicação robusta, segura e escalável.
 
 ### **Banco de dados:**
-- **MySQL**: Será utilizado para o armazenamento, gerenciamento e recuperação de dados de forma eficiente, garantindo integridade e performance no controle das informações do sistema.
+- **PostgreSQL**: Será utilizado para o armazenamento, gerenciamento e recuperação de dados de forma eficiente, garantindo integridade e performance no controle das informações do sistema.
 
 ### **IDE de Desenvolvimento:**
 - **Visual Studio Code**: Será a principal IDE utilizada para o desenvolvimento do front-end e back-end, oferecendo suporte a uma vasta gama de extensões e recursos que otimizam o fluxo de trabalho.
@@ -35,8 +35,8 @@ No projeto **Athenas Buffet**, utilizaremos uma combinação de tecnologias mode
 
 | **Dimensão**   | **Tecnologia**  |       **IDE**      | **Framework**| **Bibliotecas**|
 | ---            | ---             |  ---               | ---          | ---            |
-| SGBD           | MySQL           |     A decidir      |              |                |
-| Front end      | HTML+CSS+JS     | Visual Studio Code |   Bootstrap  |                |
+| SGBD           | PostgreSQL      |     A decidir      |              |                |
+| Front end      | HTML+CSS+JS     | Visual Studio Code |   Bootstrap  |  Chart.js      |
 | Back end       | Java SpringBoot | Visual Studio Code |              |                |
 | Deploy         | Github Pages    |                    |              |                |
 

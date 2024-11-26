@@ -73,10 +73,20 @@ public class VagaGarcomController {
     }
 
     @PostMapping
-    public ResponseEntity<VagaGarcom> criarVaga(@RequestBody VagaGarcom vaga) {
+public ResponseEntity<?> criarVaga(@RequestBody VagaGarcom vaga) {
+    try {
+        System.out.println("Recebendo vaga: " + vaga);
         VagaGarcom novaVaga = vagaGarcomRepository.save(vaga);
+        System.out.println("Vaga criada com sucesso: " + novaVaga);
         return new ResponseEntity<>(novaVaga, HttpStatus.CREATED);
+    } catch (Exception e) {
+        System.err.println("Erro ao criar vaga: " + e.getMessage());
+        e.printStackTrace();
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                             .body("Erro ao criar a vaga: " + e.getMessage());
     }
+}
+
 
     @PutMapping("/{id}/fechar")
     public ResponseEntity<?> fecharVaga(@PathVariable Long id) {

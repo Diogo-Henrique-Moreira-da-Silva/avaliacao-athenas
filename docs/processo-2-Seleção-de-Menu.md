@@ -57,8 +57,20 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 **Escolher Orçamentos**
 
-| Campo                     | Tipo           | Restrições               | Valor default |
-|---------------------------|----------------|--------------------------|---------------|
+| Campo                      | Tipo            | Restrições  | Valor default |
+|----------------------------|-----------------|-------------|---------------|
+| Evento                     | Não editavel    |             |               |
+| Status                     | Não editavel    |             |               |
+| data                       | Não editavel    |             |               |
+| Horario                    | Não editavel    |             |               |
+| duração                    | Não editavel    |             |               |
+| convidados                 | Não editavel    |             |               |
+| Equipamento                | Não editavel    |             |               |
+| Orçamento Evento           | Não editavel    |             |               |
+| Orçamento Maximo           | Não editavel    |             |               |
+| Serviços Adicionais        | Não editavel    |             |               |
+| Orçamento para menu        | Não editavel    |             |               |
+| Endereço                   | Não editavel    |             |               |
 | Nome do Restaurante       | Caixa de Texto |  Não editavel             |               |
 | CNPJ                      | Número         |  Não editavel            |               |
 | Endereço do Restaurante   | Caixa de Texto |  Não editavel            |               |
@@ -72,4 +84,8 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 |--------------------|---------------------------------------|----------|
 | Aceitar             | Muda Status no Banco de Dados        | default  |
 | Recusadar           | Muda Status no Banco de Dados        | default  |
+| Novo Evento     | Redireciona para a Escolher buffe| default|
+| Concluido       | Muda os status do evento       | default  |
+| Cancelado       | Muda os status do evento       | default  |
+| Estrela         | Redireciona para a avalição do evento| default|
 

@@ -80,25 +80,48 @@ function renderEventos(eventos) {
 
 
 
-function verificarFeedback(eventoId, eventoDiv) {
-    fetch(`http://localhost:8080/api/feedback/existe?eventoId=${eventoId}`)
-        .then(response => {
-            if (!response.ok) throw new Error(`Erro ao verificar feedback para o evento ID: ${eventoId}`);
-            return response.json();
-        })
-        .then(data => {
-            if (data.existe) {
-                const estrelaLink = document.createElement('a');
-                estrelaLink.href = `../RESPONDER_FEEDBACK/RESPONDER_FEEDBACK/Responder_Feedback.html?idEvento=${eventoId}`;
-                estrelaLink.className = 'estrela-avaliacao';
-                estrelaLink.innerHTML = '⭐';
-                estrelaLink.title = 'Avaliar Evento';
-                eventoDiv.appendChild(estrelaLink);
-            }
-        })
-        .catch(error => console.error('Erro ao verificar feedback:', error));
-}
-
+        function verificarFeedback(eventoId, eventoDiv) {
+            fetch(`http://localhost:8080/api/feedback/existe?eventoId=${eventoId}`)
+                .then(response => {
+                    if (!response.ok) throw new Error(`Erro ao verificar feedback para o evento ID: ${eventoId}`);
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.existe) {
+                        // Se o feedback existe, buscar os detalhes para obter a avaliação
+                        fetch(`http://localhost:8080/api/feedback/evento/${eventoId}`)
+                            .then(response => {
+                                if (!response.ok) throw new Error(`Erro ao buscar detalhes do feedback para o evento ID: ${eventoId}`);
+                                return response.json();
+                            })
+                            .then(feedback => {
+                                const estrelaContainer = document.createElement('div');
+                                estrelaContainer.className = 'estrela-container';
+        
+                                const avaliacaoSpan = document.createElement('span');
+                                avaliacaoSpan.className = 'avaliacao';
+                                avaliacaoSpan.textContent = feedback.avaliacao
+                                    ? feedback.avaliacao.toFixed(2) // Duas casas decimais
+                                    : 'N/A';
+        
+                                const estrelaLink = document.createElement('a');
+                                estrelaLink.href = `../RESPONDER_FEEDBACK/RESPONDER_FEEDBACK/Responder_Feedback.html?idEvento=${eventoId}`;
+                                estrelaLink.className = 'estrela-avaliacao';
+                                estrelaLink.innerHTML = '⭐';
+                                estrelaLink.title = 'Avaliar Evento';
+        
+                                // Adicionar avaliação primeiro e depois a estrela
+                                estrelaContainer.appendChild(avaliacaoSpan);
+                                estrelaContainer.appendChild(estrelaLink);
+        
+                                eventoDiv.appendChild(estrelaContainer);
+                            })
+                            .catch(error => console.error('Erro ao buscar detalhes do feedback:', error));
+                    }
+                })
+                .catch(error => console.error('Erro ao verificar feedback:', error));
+        }        
+        
         // Exibir input de orçamento apenas se ainda não foi definido
         if (evento.orcamento === null || evento.orcamento === undefined || evento.orcamento === 0) {
             const orcamentoContainer = document.createElement('div');

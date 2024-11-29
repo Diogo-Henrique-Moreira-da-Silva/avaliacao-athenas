@@ -65,13 +65,18 @@ function displayFeedbacks(feedbacks) {
       feedbackItem.innerHTML = `
         <p><strong>Nome:</strong> ${feedback.nome}</p>
         <p><strong>Email:</strong> ${feedback.email}</p>
-        <p><strong>Respondido:</strong> ${feedback.respostaBuffet ? "Sim" : "Não"}</p>
+        <p><strong>Status:</strong> ${
+          feedback.respostaBuffet && feedback.respostaBuffet !== "Não há resposta ainda" 
+            ? "Respondido" 
+            : "Não respondido"
+        }</p>
         <button onclick="redirectToDetails(${feedback.idEvento})">Ver mais</button>
       `;
       feedbackList.appendChild(feedbackItem);
     });
   }
 }
+
 
 function redirectToDetails(idEvento) {
   // Redireciona para a página de detalhes com o ID do evento na URL

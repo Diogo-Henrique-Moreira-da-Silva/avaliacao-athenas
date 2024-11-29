@@ -75,11 +75,12 @@ function displayFeedback(feedback) {
   const respostaBuffetField = document.getElementById("respostaBuffet");
   const submitButton = document.querySelector(".submit-btn");
 
-  if (feedback.respostaBuffet) {
+  if (feedback.respostaBuffet && feedback.respostaBuffet !== "Não há resposta ainda") {
     respostaBuffetField.value = feedback.respostaBuffet;
     respostaBuffetField.setAttribute("readonly", true); // Desativar campo de resposta
     submitButton.classList.add("hidden"); // Ocultar botão de envio
   } else {
+    respostaBuffetField.value = ""; // Limpa o campo caso seja "Não há resposta ainda"
     respostaBuffetField.removeAttribute("readonly"); // Permitir edição caso não haja resposta
     submitButton.classList.remove("hidden"); // Exibir botão de envio caso não haja resposta
   }

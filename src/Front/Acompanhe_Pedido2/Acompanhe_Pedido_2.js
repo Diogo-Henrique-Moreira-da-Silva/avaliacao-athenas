@@ -28,17 +28,17 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Elemento 'eventosContainer' não encontrado.");
             return;
         }
-
+    
         container.innerHTML = '';
-
+    
         eventos.forEach(evento => {
             const eventoDiv = document.createElement('div');
             eventoDiv.className = 'evento';
             eventoDiv.id = `evento-${evento.idEvento}`;
-
+    
             const precisaOrcamentoMenu = evento.precisaOrcamentoMenu ? 'Sim' : 'Não';
             const outrosServicos = evento.outrosServicos || "Nenhum serviço adicional";
-
+    
             let eventoContent = `
                 <h3>Evento: ${evento.tipoEvento || 'Não especificado'}</h3>
                 <p><strong>Status:</strong> ${evento.status || 'Ativo'}</p>
@@ -61,47 +61,92 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p><strong>Precisa de Orçamento de Menu:</strong> ${precisaOrcamentoMenu}</p>
                 <p><strong>Endereço:</strong> ${evento.logradouro}, ${evento.numero} ${evento.complemento || ''} - ${evento.bairro}, ${evento.cidade} - ${evento.estado}, CEP: ${evento.cep}</p>
             `;
-
+    
             eventoDiv.innerHTML = eventoContent;
-
-            // Condicional para botões de status e ícone de estrela
+    
+            // Condicional para botões de status
             if (evento.status !== 'Concluído' && evento.status !== 'Cancelado') {
                 const statusButtonsDiv = document.createElement('div');
                 statusButtonsDiv.className = 'status-buttons';
-
+    
                 const btnCancelar = document.createElement('button');
                 btnCancelar.className = 'cancelar';
                 btnCancelar.innerText = 'Cancelar';
                 btnCancelar.onclick = () => atualizarStatusEvento(evento.idEvento, 'Cancelado');
-
+    
                 const btnConcluido = document.createElement('button');
                 btnConcluido.className = 'concluido';
                 btnConcluido.innerText = 'Concluído';
                 btnConcluido.onclick = () => atualizarStatusEvento(evento.idEvento, 'Concluído');
-
+    
                 statusButtonsDiv.appendChild(btnCancelar);
                 statusButtonsDiv.appendChild(btnConcluido);
                 eventoDiv.appendChild(statusButtonsDiv);
             } else if (evento.status === 'Concluído') {
-                // Exibe a estrela de avaliação que redireciona para outra página
+                // Criar contêiner de feedback
+                const feedbackContainer = document.createElement('div');
+                feedbackContainer.className = 'feedback-container';
+    
+                // Adicionar placeholders para avaliação e resposta
+                const avaliacaoSpan = document.createElement('span');
+                avaliacaoSpan.className = 'avaliacao';
+                avaliacaoSpan.textContent = 'Carregando avaliação...';
+    
                 const estrelaLink = document.createElement('a');
                 estrelaLink.href = `../FORMULARIO_FEEDBACK/FORMULARIO_FEEDBACK/Formulario_Feedback.html?idEvento=${evento.idEvento}`;
                 estrelaLink.className = 'estrela-avaliacao';
-                estrelaLink.innerHTML = '⭐'; // Pode ser substituído por um ícone de estrela em HTML/CSS
-                eventoDiv.appendChild(estrelaLink);
+                estrelaLink.innerHTML = '⭐';
+    
+                const respostaSpan = document.createElement('span');
+                respostaSpan.className = 'resposta';
+                respostaSpan.textContent = 'Carregando resposta...';
+    
+                feedbackContainer.appendChild(avaliacaoSpan);
+                feedbackContainer.appendChild(estrelaLink);
+                feedbackContainer.appendChild(respostaSpan);
+                eventoDiv.appendChild(feedbackContainer);
+    
+                // Buscar avaliação e resposta do feedback
+                fetch(`http://localhost:8080/api/feedback/evento/${evento.idEvento}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Erro ao buscar avaliação para evento ID ${evento.idEvento}`);
+                        }
+                        return response.json();
+                    })
+                    .then(feedback => {
+                        if (feedback) {
+                            avaliacaoSpan.textContent = feedback.avaliacao 
+                                ? `Avaliação: ${feedback.avaliacao}` 
+                                : 'Avaliação Pendente';
+                            respostaSpan.textContent = feedback.respostaBuffet === 'Não há resposta ainda' 
+                                ? 'Não Respondido' 
+                                : 'Respondido';
+                        } else {
+                            avaliacaoSpan.textContent = 'Avaliação Pendente';
+                            respostaSpan.textContent = 'Não Respondido';
+                        }
+                    })
+                    .catch(error => {
+                        console.error(`Erro ao carregar avaliação para evento ID ${evento.idEvento}:`, error);
+                        avaliacaoSpan.textContent = 'Avaliação Pendente';
+                        respostaSpan.textContent = 'Não Respondido';
+                    });
             }
-
+    
             const orcamentosDiv = document.createElement('div');
             orcamentosDiv.id = `orcamentos-evento-${evento.idEvento}`;
             orcamentosDiv.className = 'orcamentos-container';
             orcamentosDiv.innerHTML = '<h4>Orçamentos de menu:</h4>';
-
+    
             eventoDiv.appendChild(orcamentosDiv);
             container.appendChild(eventoDiv);
-
+    
             console.log(`Div de orçamentos criada para evento ID: ${evento.idEvento}`);
         });
     }
+    
+    
 
     function atualizarStatusEvento(eventoId, novoStatus) {
         console.log(`Atualizando status do evento ID: ${eventoId} para: ${novoStatus}`);

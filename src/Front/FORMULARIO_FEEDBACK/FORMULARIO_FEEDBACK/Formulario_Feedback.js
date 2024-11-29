@@ -154,19 +154,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (comentariosField) comentariosField.value = feedback.comentariosAdicionais;
 
     if (respostaBuffetField) {
-      respostaBuffetField.value = feedback.respostaBuffet || "Ainda não há resposta";
+      respostaBuffetField.value = feedback.respostaBuffet || "Não há resposta ainda";
       respostaBuffetField.setAttribute("readonly", true);
-
+  
       if (respostaContainer) {
-        respostaContainer.style.display = "block";
-        console.log("[INFO] Resposta do Buffet exibida no formulário:", respostaBuffetField.value);
+          respostaContainer.style.display = "block";
+          console.log("[INFO] Resposta do Buffet exibida no formulário:", respostaBuffetField.value);
       } else {
-        console.warn("[WARN] Elemento respostaContainer não encontrado.");
+          console.warn("[WARN] Elemento respostaContainer não encontrado.");
       }
-    } else {
-      console.warn("[WARN] Campo respostaBuffet não encontrado.");
-    }
-
+  }
+  
     // Preenche as estrelas
     setRating(document.querySelector(`.stars[data-category="garcom"]`), feedback.avaliacaoGarcom);
     setRating(document.querySelector(`.stars[data-category="organizacao"]`), feedback.avaliacaoOrganizacao);

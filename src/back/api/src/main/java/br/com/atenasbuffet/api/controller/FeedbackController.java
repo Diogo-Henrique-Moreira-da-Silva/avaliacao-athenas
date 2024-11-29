@@ -45,6 +45,11 @@ public class FeedbackController {
     @PostMapping
     public ResponseEntity<Feedback> salvarFeedback(@RequestBody Feedback feedback) {
         try {
+            // Define o valor padrão para a resposta do buffet, se for null
+            if (feedback.getRespostaBuffet() == null || feedback.getRespostaBuffet().trim().isEmpty()) {
+                feedback.setRespostaBuffet("Não há resposta ainda");
+            }
+    
             feedback.calcularMediaAvaliacao();
             Feedback novoFeedback = feedbackRepository.save(feedback);
             log.info("Feedback salvo com sucesso: {}", novoFeedback);
@@ -54,6 +59,7 @@ public class FeedbackController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
+    
 
     // Endpoint para buscar todos os feedbacks
     @GetMapping
@@ -174,4 +180,33 @@ public ResponseEntity<List<Feedback>> listarAvaliacoesPorBuffet(@RequestParam Lo
         boolean existe = feedbackRepository.existsByIdEvento(eventoId);
         return ResponseEntity.ok(Map.of("existe", existe));
     }
+
+    @GetMapping("/evento/{idEvento}/avaliacao")
+public ResponseEntity<Map<String, Object>> buscarAvaliacaoERespostaPorIdEvento(@PathVariable Long idEvento) {
+    try {
+        Optional<Feedback> feedbackOpt = feedbackRepository.findByIdEvento(idEvento);
+        if (feedbackOpt.isPresent()) {
+            Feedback feedback = feedbackOpt.get();
+
+            // Retornar apenas a avaliação e a resposta
+            Map<String, Object> avaliacaoResposta = Map.of(
+                "avaliacao", feedback.getAvaliacao(),
+                "respostaBuffet", feedback.getRespostaBuffet() != null ? feedback.getRespostaBuffet() : "Não Respondido"
+            );
+
+            return ResponseEntity.ok(avaliacaoResposta);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(
+                "mensagem", "Feedback não encontrado para o evento",
+                "avaliacao", "N/A",
+                "respostaBuffet", "Não Respondido"
+            ));
+        }
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+            "mensagem", "Erro ao buscar avaliação e resposta"
+        ));
+    }
+}
+
 }

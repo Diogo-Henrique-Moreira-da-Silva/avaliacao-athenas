@@ -5,13 +5,21 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Função para verificar o estado de login e configurar o menu de opções
+// Função para verificar o estado de login e configurar o menu de opções
 function checkLoginStatus() {
     const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
     const clientAreaButton = document.getElementById('clientAreaButton');
     const clientOptions = document.getElementById('clientOptions');
 
-    clientAreaButton.onclick = () => {
-        window.location.href = "../Login/Login.html";
+    clientAreaButton.onclick = (event) => {
+        if (isLoggedIn) {
+            // Impede o redirecionamento se o usuário estiver logado
+            event.preventDefault();
+            console.log("Usuário está logado. Redirecionamento bloqueado.");
+        } else {
+            // Redireciona para a página de login caso não esteja logado
+            window.location.href = "../Login/Login.html";
+        }
     };
 
     if (isLoggedIn) {

@@ -154,6 +154,10 @@ _A sessão a seguir apresenta a descrição do produto de software desenvolvido.
 
 _Apresente aqui a conclusão do seu trabalho. Deve ser apresentada aqui uma discussão dos resultados obtidos no trabalho, local em que se verifica as observações pessoais de cada aluno. Essa seção poderá também apresentar sugestões de novas linhas de estudo._
 
+O projeto apresenta uma maneira de otimizar a gestão de eventos, facilitando processos como orçamentos, gestão de cardápios e seleção de profissionais. Durante o desenvolvimento, enfrentamos diversos desafios, tanto no trabalho em equipe quanto na aplicação prática dos conceitos aprendidos em aula. Esses obstáculos, embora desafiadores, foram fundamentais para fortalecer nossas habilidades técnicas, colaborativas e de resolução de problemas. Além disso, o projeto nos proporcionou a oportunidade de vivenciar o processo completo de desenvolvimento de um sistema, desde a concepção até a implementação. Essa experiência reforçou a importância da prática acadêmica para nossa formação, preparando-nos para demandas reais do mercado e destacando o valor do aprendizado contínuo.
+
+Diogo Henrique – Este trabalho foi bem enriquecedor, afinal me permitiu desenvolver novas habilidades tais como a implantação de um banco de dados e integração do front-end com o back-end. Além de poder ver o impacto que a parte mais teórica do curso, como a modelagem de processo, tem na parte pratica.
+
 # REFERÊNCIAS
 
 _Como um projeto de software não requer revisão bibliográfica, a inclusão das referências não é obrigatória. No entanto, caso você deseje incluir referências relacionadas às tecnologias, padrões, ou metodologias que serão usadas no seu trabalho, relacione-as de acordo com a ABNT._

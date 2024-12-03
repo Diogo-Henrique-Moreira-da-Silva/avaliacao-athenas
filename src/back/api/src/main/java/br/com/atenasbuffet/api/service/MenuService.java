@@ -12,17 +12,15 @@ import java.util.List;
 
 @Service
 public class MenuService {
-    @Service
-    public class MenuSelecionadoService {
-    
-        @Autowired
-        private MenuRepository repository;
-    
-        public Menu salvar(Menu menu) {
-            return repository.save(menu);
-        }
-    
-        public List<Menu> listarTodos() {
-            return repository.findAll();
-        }
+
+    @Autowired
+    private MenuRepository repository;
+
+    public Menu salvar(Menu menu) {
+        return repository.save(menu);
     }
+
+    public List<Menu> listarTodos() {
+        return repository.findAll();
+    }
+}

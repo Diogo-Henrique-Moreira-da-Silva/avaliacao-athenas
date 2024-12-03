@@ -29,7 +29,7 @@ function loadMenuSection(sectionId, items) {
     items.forEach(item => {
         const card = document.createElement("div");
         card.classList.add("card");
-        card.onclick = () => toggleSelection(card);
+        card.onclick = () => card.classList.toggle("selected");
 
         const img = document.createElement("img");
         img.src = item.imagem;
@@ -57,50 +57,30 @@ window.onload = () => {
     loadMenuSection("sobremesas", menuData.sobremesas);
 };
 
-// Função para alternar o estado selecionado
-function toggleSelection(card) {
-    card.classList.toggle("selected");
+// Função para obter os itens selecionados
+function getSelectedItems(sectionId) {
+    return Array.from(document.querySelectorAll(`#${sectionId} .card.selected`))
+        .map(card => card.querySelector("p").textContent.trim());
 }
 
+// Evento de envio
 document.getElementById("enviar").addEventListener("click", () => {
-    const comentarios = document.querySelector(".input-box textarea").value;
-    const restricoes = document.querySelectorAll(".input-box textarea")[0].value;
-
-    // Obter os itens selecionados
-    const entradasSelecionadas = Array.from(document.querySelectorAll("#entradas .card.selected")).map(card => card.textContent.trim());
-    const pratosSelecionados = Array.from(document.querySelectorAll("#pratos-principais .card.selected")).map(card => card.textContent.trim());
-    const acompanhamentosSelecionados = Array.from(document.querySelectorAll("#acompanhamentos .card.selected")).map(card => card.textContent.trim());
-    const bebidasSelecionadas = Array.from(document.querySelectorAll("#bebidas .card.selected")).map(card => card.textContent.trim());
-    const sobremesasSelecionadas = Array.from(document.querySelectorAll("#sobremesas .card.selected")).map(card => card.textContent.trim());
-
-    // Cria o objeto para enviar ao backend
-    const pedido = {
-        comentariosAdicionais: comentarios,
-        restricoesAlimentares: restricoes,
-        entradas: entradasSelecionadas,
-        pratosPrincipais: pratosSelecionados,
-        acompanhamentos: acompanhamentosSelecionados,
-        bebidas: bebidasSelecionadas,
-        sobremesas: sobremesasSelecionadas
+    const menu = {
+        entrada: getSelectedItems("entradas"),
+        pratoPrincipal: getSelectedItems("pratos-principais"),
+        acompanhamento: getSelectedItems("acompanhamentos"),
+        bebida: getSelectedItems("bebidas"),
+        sobremesa: getSelectedItems("sobremesas"),
+        restricoes: document.querySelectorAll(".input-box textarea")[0]?.value.trim() || "",
+        comentarios: document.querySelectorAll(".input-box textarea")[1]?.value.trim() || ""
     };
 
-    // Enviar os dados ao backend usando Fetch API
-    fetch("http://127.0.0.1:8080/menu", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(pedido)
+    fetch('http://localhost:8080/api/menu', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(menu)
     })
-        .then(response => {
-            if (!response.ok) throw new Error("Erro ao enviar o pedido.");
-            return response.json();
-        })
-        .then(data => {
-            alert("Pedido enviado com sucesso! ID do pedido: " + data.id);
-        })
-        .catch(error => {
-            console.error("Erro ao enviar pedido:", error);
-            alert("Erro ao enviar o pedido. Por favor, tente novamente.");
-        });
+    .then(response => response.json())
+    .then(data => alert('Menu enviado com sucesso!'))
+    .catch(error => console.error('Erro ao enviar:', error));
 });

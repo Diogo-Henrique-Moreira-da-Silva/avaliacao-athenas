@@ -5,12 +5,11 @@ _Visão geral da interação do usuário por meio das telas do sistema. Apresent
 
 ## 6.1. Tela principal do sistema
 
-_Descrição da tela principal do sistema._
+A página destaca os serviços oferecidos, depoimentos de clientes satisfeitos, e incentiva os visitantes a entrarem em contato para transformar seus eventos em momentos inesquecíveis. Além disso, há seções como "Sobre o Athenas," "Nossos Serviços," e "Depoimentos," alinhadas a um convite para explorar mais ou inscrever-se no serviço além de opções para redirecionar os usuários para login/registro ou para a área de acompanhamento, proporcionando uma navegação intuitiva e prática para diferentes necessidades dos clientes.
+![image](https://github.com/user-attachments/assets/69922482-e6dc-4a74-bfa4-89287cce9d56)
 
-Tela principal do sistema
 
-
-## 6.2. Telas do processo 1
+## 6.2. Telas do processo 1: Solicitação de Oraçamento
 
 **Tela de Visualizar pagina principal:**
 A página destaca os serviços oferecidos, depoimentos de clientes satisfeitos, e incentiva os visitantes a entrarem em contato para transformar seus eventos em momentos inesquecíveis. Além disso, há seções como "Sobre o Athenas," "Nossos Serviços," e "Depoimentos," alinhadas a um convite para explorar mais ou inscrever-se no serviço além de opções para redirecionar os usuários para login/registro ou para a área de acompanhamento, proporcionando uma navegação intuitiva e prática para diferentes necessidades dos clientes.
@@ -38,18 +37,17 @@ _Descrição da tela relativa à atividade 2._
 
 
 
-## 6.3. Telas do processo 2
+## 6.3. Telas do processo 2: Seleção de Menu
 
-_Descrição da tela relativa à atividade 1._
+**Tela de Envio de Orçamento de Menu:** Esta tela apresenta as informações do cliente pré-carregadas, permitindo que o buffet envie os orçamentos elaborados em parceria com os restaurantes diretamente para o cliente. 
+![image](https://github.com/user-attachments/assets/5e0809fa-f57e-437e-bd58-a18929041c7c)
 
-Tela da atividade 1
-
-_Descrição da tela relativa à atividade 2._
-
-Tela da atividade 2
+**Tela de Escolher Orçamento:** Nesta tela, o cliente pode visualizar os eventos cadastrados e os orçamentos de menu associados a eles. A interface permite que o cliente tome decisões, podendo aceitar ou recusar os orçamentos enviados pelo buffet de forma prática e direta, promovendo maior eficiência e interação no processo de negociação.
+![image](https://github.com/user-attachments/assets/2fb4106f-135e-499d-8785-3b3f6b76e63e)
 
 
-## 6.4. Telas do processo 3
+
+## 6.4. Telas do processo 3: Seleção de Garçom
 
 **Tela para Preencher Formulario de Procura:** Permite que o buffet preencha um formulário com detalhes sobre vagas disponíveis para funcionários, incluindo cargo, requisitos, horário de trabalho e remuneração, entre outros, facilitando o processo de recrutamento.
 ![image](https://github.com/user-attachments/assets/7fb59efb-251b-4f37-9edb-afa6d445533d)
@@ -61,7 +59,7 @@ Tela da atividade 2
 ![image](https://github.com/user-attachments/assets/c77f6245-33f1-4d37-ab3f-3009e8b36d8d)
 
 
-## 6.5. Telas do processo 4
+## 6.5. Telas do processo 4: Feedback Pós-Evento
 
 **Tela Preencher Feedback:** Nesta tela, os campos de Nome e E-mail são preenchidos automaticamente. O cliente pode avaliar o evento, atribuindo estrelas para critérios como serviço de garçom, organização, receptividade da equipe e qualidade dos pratos, além de deixar comentários adicionais. As avaliações são calculadas para gerar uma média, que é exibida tanto no acompanhamento do cliente quanto no do buffet. Tambem é possivel ver a resposta do buffet após ela ser feita.
 ![image](https://github.com/user-attachments/assets/78d33701-9277-4e54-98bb-b44c6159ad98)

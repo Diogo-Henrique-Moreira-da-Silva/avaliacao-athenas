@@ -32,8 +32,7 @@ _Instituto de Informática e Ciências Exatas – Pontifícia Universidade Cató
 
 ---
 
-_**Resumo**. Escrever aqui o resumo. O resumo deve contextualizar rapidamente o trabalho, descrever seu objetivo e, ao final, 
-mostrar algum resultado relevante do trabalho (até 10 linhas)._
+**Resumo**. Este projeto desenvolveu um sistema web para automatizar a gestão do Buffet Atenas, resolvendo problemas de desorganização causados pela dependência do WhatsApp. A plataforma integra funcionalidades como solicitação de orçamento, personalização de cardápio, seleção de garçons e coleta de feedback, otimizando processos administrativos e aprimorando a experiência do cliente. O sistema foi projetado com foco na otimização de processos, centralização de informações, acompanhamento em tempo real e flexibilidade, buscando diferenciar o Buffet Atenas em um mercado competitivo. Os resultados demonstram a eficácia da solução na resolução do problema proposto e o aprendizado prático da equipe no desenvolvimento de um sistema completo.
 
 ---
 
@@ -132,39 +131,40 @@ O site integrará essas funções de maneira prática, facilitando a gestão de 
 
 ## 4. Projeto da solução
 
-_O documento a seguir apresenta o detalhamento do projeto da solução. São apresentadas duas seções que descrevem, respectivamente: modelo relacional e tecnologias._
 
 [Projeto da solução](solution-design.md "Detalhamento do projeto da solução: modelo relacional e tecnologias.")
 
 
 ## 5. Indicadores de desempenho
 
-_O documento a seguir apresenta os indicadores de desempenho dos processos._
 
 [Indicadores de desempenho dos processos](performance-indicators.md)
 
 
 ## 6. Interface do sistema
 
-_A sessão a seguir apresenta a descrição do produto de software desenvolvido._ 
 
 [Documentação da interface do sistema](interface.md)
 
 ## 7. Conclusão
 
-_Apresente aqui a conclusão do seu trabalho. Deve ser apresentada aqui uma discussão dos resultados obtidos no trabalho, local em que se verifica as observações pessoais de cada aluno. Essa seção poderá também apresentar sugestões de novas linhas de estudo._
 
 O projeto apresenta uma maneira de otimizar a gestão de eventos, facilitando processos como orçamentos, gestão de cardápios e seleção de profissionais. Durante o desenvolvimento, enfrentamos diversos desafios, tanto no trabalho em equipe quanto na aplicação prática dos conceitos aprendidos em aula. Esses obstáculos, embora desafiadores, foram fundamentais para fortalecer nossas habilidades técnicas, colaborativas e de resolução de problemas. Além disso, o projeto nos proporcionou a oportunidade de vivenciar o processo completo de desenvolvimento de um sistema, desde a concepção até a implementação. Essa experiência reforçou a importância da prática acadêmica para nossa formação, preparando-nos para demandas reais do mercado e destacando o valor do aprendizado contínuo.
 
 Diogo Henrique – Este trabalho foi bem enriquecedor, afinal me permitiu desenvolver novas habilidades tais como a implantação de um banco de dados e integração do front-end com o back-end. Além de poder ver o impacto que a parte mais teórica do curso, como a modelagem de processo, tem na parte pratica.
 
+Rayssa Pierre - O projeto me proporcionou experiência prática no desenvolvimento web, desde a concepção até a implementação.
+
+Lorena Aparecida - O projeto me desafiou a buscar soluções criativas para problemas complexos, estimulando meu pensamento crítico.
+
+Débora Campos - Lidar com as dificuldades técnicas do projeto me tornou mais resiliente e persistente na busca por soluções.
+
+Matheus Felipe - O trabalho em equipe me ajudou a melhorar minha comunicação e a capacidade de receber feedback.
+
+Sofia Vasconcelos - A experiência me motivou a buscar novas oportunidades na área de desenvolvimento web.
+
 # REFERÊNCIAS
 
-_Como um projeto de software não requer revisão bibliográfica, a inclusão das referências não é obrigatória. No entanto, caso você deseje incluir referências relacionadas às tecnologias, padrões, ou metodologias que serão usadas no seu trabalho, relacione-as de acordo com a ABNT._
-
-_Verifique no link abaixo como devem ser as referências no padrão ABNT:_
-
-http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
 **[1.1]** - _ELMASRI, Ramez; NAVATHE, Sham. **Sistemas de banco de dados**. 7. ed. São Paulo: Pearson, c2019. E-book. ISBN 9788543025001._
 
@@ -180,9 +180,6 @@ http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
 
 # APÊNDICES
-
-
-_Atualizar os links e adicionar novos links para que a estrutura do código esteja corretamente documentada._
 
 
 ## Apêndice A - Código fonte

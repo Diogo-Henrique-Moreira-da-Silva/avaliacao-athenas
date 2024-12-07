@@ -6,12 +6,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class MenuService {
 
     @Autowired
     private MenuRepository repository;
+
+    public Optional<Menu> obterPorId(Long id) {
+        return repository.findById(id);
+    }
 
     public Menu salvar(Menu menu) {
         return repository.save(menu);
@@ -20,8 +25,4 @@ public class MenuService {
     public List<Menu> listarTodos() {
         return repository.findAll();
     }
-    public Optional<Menu> obterPorId(Long id) {
-        return repository.findById(id);
-    }
-    
 }

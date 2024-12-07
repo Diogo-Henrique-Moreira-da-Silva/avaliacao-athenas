@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @RestController
 @RequestMapping("/api/menu")
@@ -24,9 +25,10 @@ public class MenuController {
     public List<Menu> listarMenus() {
         return service.listarTodos();
     }
-    @GetMapping("/ultimo")
-public Menu obterUltimoMenu() {
-    List<Menu> menus = service.listarTodos();
-    return menus.isEmpty() ? null : menus.get(menus.size() - 1);
-}
+
+    @GetMapping("/{id}")
+    public Menu obterMenuPorId(@PathVariable Long id) {
+        return service.obterPorId(id)
+                .orElseThrow(() -> new NoSuchElementException("Menu não encontrado com ID: " + id));
+    }
 }

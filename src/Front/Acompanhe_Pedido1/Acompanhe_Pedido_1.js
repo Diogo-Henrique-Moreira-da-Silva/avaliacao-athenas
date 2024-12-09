@@ -10,12 +10,14 @@ function showForm(formType) {
     if (formType === "event") {
         document.getElementById("formEvent").classList.remove("hidden");
         fetchEventos();
-    } else if (formType === "menu") {
-        document.getElementById("formMenu").classList.remove("hidden");
     } else if (formType === "candidatos") {
         document.getElementById("formCandidatos").classList.remove("hidden");
         fetchVagas(); 
+    } else if (formType === "menu") {
+        document.getElementById("formMenu").classList.remove("hidden");
+        fetchMenus(); // Buscar menus
     }
+    
 }
 
 function fetchEventos() {
@@ -378,6 +380,80 @@ function atualizarStatus(idCandidatura, novoStatus) {
         alert(`Erro ao atualizar o status: ${error.message}`);
     });
 }
+
+function fetchMenus() {
+    console.log("Buscando menus vinculados ao buffet.");
+
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+        console.error("ID do buffet não encontrado no localStorage.");
+        alert("Erro: ID do buffet não encontrado.");
+        return;
+    }
+
+    fetch(`http://localhost:8080/api/menus/buffet/${userId}`)
+        .then(response => {
+            if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
+            return response.json();
+        })
+        .then(menus => {
+            console.log("Menus recebidos:", menus);
+            renderMenus(menus);
+        })
+        .catch(error => {
+            console.error('Erro ao buscar menus:', error);
+            alert("Erro ao buscar menus. Talvez você não tenha nenhuma requisição de menu ainda.");
+        });
+}
+
+function renderMenus(menus) {
+    const container = document.getElementById('menusContainer');
+    if (!container) {
+        console.error("Elemento 'menusContainer' não encontrado.");
+        return;
+    }
+
+    container.innerHTML = '';
+
+    if (menus.length === 0) {
+        container.innerHTML = "<p>Não há menus cadastrados para este buffet.</p>";
+        return;
+    }
+
+    menus.forEach(menu => {
+        const menuDiv = document.createElement('div');
+        menuDiv.className = 'menu-card';
+
+        const menuContent = `
+            <h3>Cliente: ${menu.nomeCliente}</h3>
+            <p><strong>Data do Evento:</strong> ${menu.dataEvento || 'Não especificado'}</p>
+            <p><strong>Tipo do Evento:</strong> ${menu.tipoEvento || 'Não especificado'}</p>
+            <p><strong>Prato Principal:</strong> ${menu.pratoPrincipal}</p>
+            <p><strong>Acompanhamento:</strong> ${menu.acompanhamento}</p>
+            <p><strong>Sobremesa:</strong> ${menu.sobremesa}</p>
+            <p><strong>Bebidas:</strong> ${menu.bebidas || 'Não especificado'}</p>
+            <p><strong>Entrada:</strong> ${menu.entrada || 'Não especificado'}</p>
+            <p><strong>Vegetariano:</strong> ${menu.vegetariano || 'Não especificado'}</p>
+            <p><strong>Orçamento Máximo:</strong> R$${menu.orcamentoMaximo.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+            <p><strong>Observações:</strong> ${menu.observacoes || 'Nenhuma'}</p>
+        `;
+        
+        menuDiv.innerHTML = menuContent;
+
+        // Botão para enviar orçamento de menu
+        const enviarOrcamentoMenuButton = document.createElement('button');
+        enviarOrcamentoMenuButton.className = "enviar-orcamento";
+        enviarOrcamentoMenuButton.textContent = "Enviar Orçamento de Menu";
+        enviarOrcamentoMenuButton.onclick = () => {
+            redirecionarEnviarOrcamento(menu.eventoId, menu.idCliente);
+        };
+
+        menuDiv.appendChild(enviarOrcamentoMenuButton);
+
+        container.appendChild(menuDiv);
+    });
+}
+
 
 function search() {
     const query = document.getElementById("searchBar").value.trim().toLowerCase(); 

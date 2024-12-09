@@ -35,7 +35,7 @@ No projeto **Athenas Buffet**, utilizaremos uma combinação de tecnologias mode
 
 | **Dimensão**   | **Tecnologia**  |       **IDE**      | **Framework**| **Bibliotecas**|
 | ---            | ---             |  ---               | ---          | ---            |
-| SGBD           | PostgreSQL      |     A decidir      |              |                |
+| SGBD           | PostgreSQL      |     PgAdmin        |              |                |
 | Front end      | HTML+CSS+JS     | Visual Studio Code |   Bootstrap  |  Chart.js      |
 | Back end       | Java SpringBoot | Visual Studio Code |              |                |
 | Deploy         | Github Pages    |                    |              |                |

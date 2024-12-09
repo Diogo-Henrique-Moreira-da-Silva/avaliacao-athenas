@@ -10,12 +10,15 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
-| Nome                      | Caixa de Texto |                          |               |
-| Descrição                 | Caixa de Texto | Não Editavel             |               |
-| Possui alguma restriçao   | Caixa de Texto |                          |               |
-| Comentrarios adicionais   | Caixa de Texto |                          |               |
-| +                         | Seleção única  |                          |   +1          |
-| -                         | Seleção única  |                          |   -1          |
+| Sobremesa                 | Caixa de Texto |                          |               |
+| Prato Principal           | Caixa de Texto |                          |               |
+| Acompanhamento            | Caixa de Texto |                          |               |
+| Bebidas                   | Caixa de Texto |                          |               |
+| Entrada                   | Seleção única  |                          |               |
+| Opções Vegetarianas       | Seleção única  |                          |               |
+| Orçamento Máximo          | Numero         |                          |               |
+| Observações               | Caixa de Texto |                          |               |
+
 
 **Comandos**:
 
@@ -28,10 +31,22 @@ O processo de Seleção do Menu é uma etapa fundamental na organização de eve
 
 | Campo                     | Tipo           | Restrições               | Valor default |
 |---------------------------|----------------|--------------------------|---------------|
-| Nome                      | Caixa de Texto |  Não editavel            |               |
-| Alguma restriçao          | Caixa de Texto |  Não editavel            |               |
-| Comentrarios adicionais   | Caixa de Texto |  Não editavel            |               |
-| Qts.                      | Número         |  Não editavel            |               |
+| Cliente                   | Não Editavel   |                          |               |
+| Data do Evento            | Não Editavel   |                          |               |
+| Tipo do Evento            | Não Editavel   |                          |               |
+| Prato Principal           | Não Editavel   |                          |               |
+| Acompanhamento            | Não Editavel   |                          |               |
+| Bebidas                   | Não Editavel   |                          |               |
+| Entrada                   | Não Editavel   |                          |               |
+| Opções Vegetarianas       | Não Editavel   |                          |               |
+| Orçamento Máximo          | Não Editavel   |                          |               |
+| Observações               | Não Editavel   |                          |               |
+
+**Comandos**:
+
+|    Nome do botão/link    | Atividade/processo de destino       | Tipo     |
+|--------------------------|-------------------------------------|----------|
+| Enviar Orçamento de menu | Redireciona para a tela envio de orçamento| default|
 
 
 **Enviar Orçamentos**

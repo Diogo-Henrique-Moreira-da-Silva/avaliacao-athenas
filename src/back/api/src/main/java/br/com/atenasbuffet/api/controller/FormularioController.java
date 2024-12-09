@@ -36,41 +36,47 @@ public class FormularioController {
     private FormularioRepository formularioRepository;
 
     @PostMapping("/criar")
-    public String criarFormulario(@RequestBody FormularioDTO formularioDTO,
-                                  @RequestParam("idBuffet") Long idBuffet,
-                                  @RequestHeader("userId") Long idCliente) {
-
-        Formulario formulario = new Formulario();
-        
-        formulario.setTipoEvento(formularioDTO.getTipoEvento());
-        formulario.setDataEvento(formularioDTO.getData());
-        formulario.setHorario(formularioDTO.getHorario());
-        formulario.setDuracaoEvento(formularioDTO.getDuracao());
-        formulario.setNumeroConvidados(formularioDTO.getNumeroConvidados());
-        formulario.setCep(formularioDTO.getCep());
-        formulario.setLogradouro(formularioDTO.getLogradouro());
-        formulario.setNumero(formularioDTO.getNumero());
-        formulario.setComplemento(formularioDTO.getComplemento());
-        formulario.setEstado(formularioDTO.getEstado());
-        formulario.setBairro(formularioDTO.getBairro());
-        formulario.setCidade(formularioDTO.getCidade());
-        formulario.setPrecisaOrcamentoMenu(formularioDTO.isPrecisaOrcamentoMenu());
-        formulario.setEquipamento(formularioDTO.getEquipamento());
-        formulario.setOrcamentoMaximo(formularioDTO.getOrcamentoMaximo());
-        
-        String outrosServicosConcatenados = String.join(", ", formularioDTO.getOutrosServicos());
-        formulario.setOutrosServicos(outrosServicosConcatenados);
-
-        formulario.setIdCliente(idCliente);
-        formulario.setIdBuffet(idBuffet);
-
-        formularioRepository.save(formulario);
-
-        logger.info("Formulário de evento criado com sucesso para cliente ID {} e buffet ID {}", idCliente, idBuffet);
-        
-        return "Formulário de evento criado com sucesso!";
-    }  
-   
+    public ResponseEntity<?> criarFormulario(@RequestBody FormularioDTO formularioDTO,
+                                             @RequestParam("idBuffet") Long idBuffet,
+                                             @RequestHeader("userId") Long idCliente) {
+        try {
+            Formulario formulario = new Formulario();
+            
+            formulario.setTipoEvento(formularioDTO.getTipoEvento());
+            formulario.setDataEvento(formularioDTO.getData());
+            formulario.setHorario(formularioDTO.getHorario());
+            formulario.setDuracaoEvento(formularioDTO.getDuracao());
+            formulario.setNumeroConvidados(formularioDTO.getNumeroConvidados());
+            formulario.setCep(formularioDTO.getCep());
+            formulario.setLogradouro(formularioDTO.getLogradouro());
+            formulario.setNumero(formularioDTO.getNumero());
+            formulario.setComplemento(formularioDTO.getComplemento());
+            formulario.setEstado(formularioDTO.getEstado());
+            formulario.setBairro(formularioDTO.getBairro());
+            formulario.setCidade(formularioDTO.getCidade());
+            formulario.setPrecisaOrcamentoMenu(formularioDTO.isPrecisaOrcamentoMenu());
+            formulario.setEquipamento(formularioDTO.getEquipamento());
+            formulario.setOrcamentoMaximo(formularioDTO.getOrcamentoMaximo());
+            
+            String outrosServicosConcatenados = String.join(", ", formularioDTO.getOutrosServicos());
+            formulario.setOutrosServicos(outrosServicosConcatenados);
+    
+            formulario.setIdCliente(idCliente);
+            formulario.setIdBuffet(idBuffet);
+    
+            // Salva no banco de dados
+            formularioRepository.save(formulario);
+    
+            logger.info("Formulário de evento criado com sucesso para cliente ID {} e buffet ID {}", idCliente, idBuffet);
+    
+            // Retorna o ID do evento recém-criado como JSON
+            return ResponseEntity.ok(Map.of("idEvento", formulario.getIdEvento()));
+        } catch (Exception e) {
+            logger.error("Erro ao criar o formulário de evento", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erro ao criar o formulário de evento.");
+        }
+    }
+     
     @GetMapping("/eventos")
     public List<FormularioDTO> buscarFormulariosPorBuffet(@RequestParam Long idBuffet) {
         List<Object[]> formulariosComCliente = formularioRepository.findEventosByBuffetWithClienteNome(idBuffet);

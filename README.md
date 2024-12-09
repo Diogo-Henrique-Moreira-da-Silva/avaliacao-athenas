@@ -1,7 +1,6 @@
 # Atenas Buffet
 
-Escreva um ou dois parágrafos resumindo o objetivo do seu projeto.
-
+O projeto “Atenas Buffet” visa solucionar problemas de desorganização enfrentados por buffets que utilizam métodos manuais ou limitados, como o WhatsApp, para gerenciar suas operações. Através de uma plataforma web moderna, o sistema integra processos essenciais, como solicitação de orçamento, personalização de cardápios, agendamento de eventos, seleção de garçons e coleta de feedback. Focado na eficiência, centralização de informações e personalização, o sistema melhora a experiência dos clientes e eleva a competitividade do Buffet Atenas no mercado de eventos.
 ## Integrantes
 
 * Rayssa Pierre da Silva Ramiro

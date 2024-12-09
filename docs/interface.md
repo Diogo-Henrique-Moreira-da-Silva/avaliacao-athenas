@@ -39,6 +39,12 @@ _Descrição da tela relativa à atividade 2._
 
 ## 6.3. Telas do processo 2: Seleção de Menu
 
+**Tela para Preencher Dados do Menu:** Se, na tela de preencher dados do evento, o cliente indicar interesse em um orçamento de menu, ele será direcionado para esta tela. Nela, o cliente poderá especificar o menu desejado para o evento.
+![image](https://github.com/user-attachments/assets/58b19f7c-56a0-4df5-bfa8-d20e49e3cabc)
+
+**Tela de Analise de Menu:** O buffet analisa o formulário preenchido pelo cliente para buscar restaurantes que ofereçam o melhor custo-benefício, atendendo às necessidades do cliente.
+![image](https://github.com/user-attachments/assets/b5e7c14f-7dd8-4ae0-af77-ce448d82ef4f)
+
 **Tela de Envio de Orçamento de Menu:** Esta tela apresenta as informações do cliente pré-carregadas, permitindo que o buffet envie os orçamentos elaborados em parceria com os restaurantes diretamente para o cliente. 
 ![image](https://github.com/user-attachments/assets/5e0809fa-f57e-437e-bd58-a18929041c7c)
 

@@ -64,14 +64,29 @@ document.getElementById('eventForm').addEventListener('submit', async function(e
         console.log("Resposta do servidor:", response);
 
         if (response.ok) {
+            const responseBody = await response.json();
+            console.log("Formulário enviado com sucesso.", responseBody);
+        
+            if (!responseBody.idEvento) {
+                console.error("ID do evento não encontrado na resposta do servidor.");
+                alert("Erro ao processar o evento. Contate o suporte.");
+                return;
+            }
+        
             alert("Formulário enviado com sucesso!");
-            console.log("Formulário enviado com sucesso.");
-            window.location.href = '../Acompanhe_Pedido2/Acompanhe_Pedido_2.html';
+        
+            if (data.precisaOrcamentoMenu) {
+                const eventoId = responseBody.idEvento;
+                window.location.href = `../Menu/Menu.html?buffetId=${buffetId}&eventoId=${eventoId}`;
+            } else {
+                window.location.href = '../Acompanhe_Pedido2/Acompanhe_Pedido_2.html';
+            }
         } else {
             const errorText = await response.text();
             console.error("Erro ao enviar o formulário:", errorText);
             alert("Erro ao enviar o formulário. Detalhes: " + errorText);
         }
+        
     } catch (error) {
         console.error("Erro ao enviar os dados:", error);
         alert("Erro ao enviar os dados. Verifique o console para mais detalhes.");

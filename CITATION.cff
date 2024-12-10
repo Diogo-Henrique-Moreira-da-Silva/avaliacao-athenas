@@ -10,7 +10,7 @@ authors:
     given-names: Lorena 
   - family-names: Felipe Correa da Silva
     given-names: Matheus
-- family-names: Pierre da Silva Ramiro
+  - family-names: Pierre da Silva Ramiro
     given-names: Rayssa
   - family-names: Vasconcelos Moreira e Silva
     given-names: Sofia
@@ -25,12 +25,8 @@ authors:
     given-names: Juliana Amaral 
   - name-suffix: Professora
     affiliation: PUC Minas
-    family-names: De Brito
-    given-names: Aline Norberta
-  - name-suffix: Professora
-    affiliation: PUC Minas
-    family-names: Ribeiro De Souza
-    given-names: Joana Gabriela
+    family-names: Norberta de Brito
+    given-names: Aline
     
 keywords:
     - 

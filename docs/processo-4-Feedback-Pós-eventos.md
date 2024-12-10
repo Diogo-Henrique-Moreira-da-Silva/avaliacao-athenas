@@ -18,7 +18,6 @@ O processo de feedback pós-evento é uma etapa essencial para coletar informaç
 | Receptividade da Equipe| Número         | De 0 a 5                              | -                 |
 | Qualidade dos Pratos   | Número         | De 0 a 5                              | -                 |
 | Comentários            | Área de Texto  |                                       | -                 |
-| Resposta               | Não Editavel   |                                       |                   | 
 
 
 | **Comandos**      | **Destino**                    | **Tipo** |

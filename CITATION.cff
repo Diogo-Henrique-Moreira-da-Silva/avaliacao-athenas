@@ -1,6 +1,6 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title: 
+title: Atenas Buffet
 authors:
   - family-names: Moreira da Silva
     given-names: Diogo Henrique 
@@ -29,8 +29,8 @@ authors:
     given-names: Aline
     
 keywords:
-    - 
+    - Buffet
 repository-code: 
 license: CC-BY-4.0
 version: 1.0.0
-date-released:2024-12-09
+date-released: 2024-12-09

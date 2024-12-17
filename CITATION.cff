@@ -21,7 +21,7 @@ authors:
     given-names: Eveline 
   - name-suffix: Professora
     affiliation: PUC Minas
-    family-names: Baroni De Carvalho
+    family-names: Baroni de Carvalho
     given-names: Juliana Amaral 
   - name-suffix: Professora
     affiliation: PUC Minas
@@ -30,7 +30,7 @@ authors:
     
 keywords:
     - Buffet
-repository-code: 
+repository-code: https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2024-2-ti2-3687100-atenasbuffet/
 license: CC-BY-4.0
 version: 1.0.0
 date-released: 2024-12-09

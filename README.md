@@ -48,3 +48,4 @@ Após baixar e extrair o projeto do GitHub, abra-o em sua IDE de preferência, r
     * Revisão e Atualização da documentação
   
 
+<!-- Placeholder para PR de revisão -->
